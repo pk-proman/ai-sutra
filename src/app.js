@@ -87,13 +87,13 @@ const LAYERS = [
  ['Data & AI','An enriched databank, AI agents that do the repetitive work, and AI models that forecast and plan.','Work done faster, decisions made sharper.']
 ];
 const OFFER = [
- ['Discovery & roadmap','We review, refine and align your business and operating procedures, processes, software and data across every function, and turn them into a roadmap in three phases: Optimise, Build and Scale.','₹2.5 lakh · indicative'],
+ ['Discovery & roadmap','We review, refine and align your business and operating procedures, processes, software and data across every function, and turn them into a roadmap in three phases: Optimise, Build and Scale.','Fixed scope · about 6 weeks'],
  ['Process optimisation','Faster turnaround across functions: fewer dependencies, faster approvals, stricter gated approvals where they matter, and SOPs people actually follow.','Priced after Discovery'],
  ['AI agents & automation','AI agents and process automations that take repetitive tasks off your people, so they review and approve instead of doing everything.','Priced after Discovery'],
  ['AI-led scale models','Sales forecasting, design automation, production forecasting and planning, and end-to-end IT ownership on the FABRIVIA platform.','Priced after Discovery']
 ];
 const ENGAGE = [
- ['Discovery','₹2.5 lakh','indicative, fixed scope, about 6 weeks',['Review of business and operating procedures across functions','Review of processes, turnaround times and approval paths','Review of software, IT and data flow','Baseline and roadmap: Optimise, Build and Scale, with cost and expected impact'],true],
+ ['Discovery','Fixed scope','agreed upfront, about 6 weeks',['Review of business and operating procedures across functions','Review of processes, turnaround times and approval paths','Review of software, IT and data flow','Baseline and roadmap: Optimise, Build and Scale, with cost and expected impact'],true],
  ['Optimise & Build','Scoped to you','priced after Discovery',['Refined, aligned SOPs and processes','Faster, gated approvals','AI agents and process automation, as prioritized','Integrated systems on the FABRIVIA platform'],false],
  ['Scale & grow','Scoped to you','priced after Discovery',['AI-led sales forecasting, design automation and production planning','Managed FABRIVIA platform subscription','End-to-end IT ownership: software, hardware, licences','Quarterly value reviews against the baseline'],false]
 ];
@@ -123,11 +123,12 @@ const FAQ = [
  ['Where do we start?','With Discovery. We review your business and operating procedures, processes, software and data across every function, refine and align them, and turn the findings into a roadmap in three phases: Optimise, Build and Scale. You decide what to take forward.'],
  ['Does automation replace our people?','No. The aim is to multiply output with the team you already have. Agents take on the repetitive tasks, and your people move from doing everything to reviewing and approving, with more time for customers, quality and growth.'],
  ['Do we have to replace our current ERP or accounting system?','Not by default. Discovery reviews the software you already use, and we consolidate only where it pays. The FABRIVIA platform runs on an ERPNext core, trimmed to what you need, with bridges from Tally or other systems so there is no big-bang switch.'],
- ['What does it cost to start?','Discovery is indicatively ₹2.5 lakh for a fixed scope, quoted in your currency outside India. It ends with a costed roadmap. Everything after it is priced on your specific needs, so you only commit to what the roadmap justifies.'],
+ ['What does it cost to start?','Discovery is a fixed-scope engagement of about six weeks, and its fee is agreed with you before we start. It ends with a costed roadmap. Everything after it is priced on your specific needs, so you only commit to what the roadmap justifies.'],
  ['How soon will we see results?','Optimising processes and turnaround brings the first gains, typically within about 90 days. The overall target is a 3x to 10x performance improvement with the same team over 12 to 24 months, measured against the baseline set in Discovery.'],
  ['Is our data safe with AI?','Your data stays on a dedicated site, hosted in India or your region, with role-based access. Agents act through approvals, every action is logged, and sensitive steps use private or zero-retention models.'],
  ['Who is this built for?','MSMEs and growing mid-sized companies anywhere in the world that want to multiply output without growing headcount at the same pace. Our roots are in manufacturing, especially equipment and engineered products.']
 ];
+const OFFICE = 'FABRIVIA Solutions Private Limited\nBidadi Industrial Area, BLR-MSR HWY\nBengaluru, KA 562109';
 const CATS = ['All','Platform','AI agent','App','Dashboard','Service'];
 const SEGS = ['Sales','Execution','Finance','Support','Closure','Cross-cycle'];
 const STATUSES = ['In pilot','In build','Planned'];
@@ -282,7 +283,7 @@ function Roadmap(){
       <div className="glass glow-card p-6 min-w-0" style=${{borderColor:'var(--teal)'}}>
         <p className="mono text-teal">Discovery reviews</p>
         <ul className="mt-4 flex flex-col gap-2.5 text-ink">${REVIEW.map(r=>html`<li key=${r} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span>${r}</li>`)}</ul>
-        <div className="mt-6 pt-4 border-t border-line"><p className="price font-extrabold text-2xl grad-text">₹2.5 lakh</p><p className="text-mute text-sm">indicative, fixed scope</p></div>
+        <div className="mt-6 pt-4 border-t border-line"><p className="price font-extrabold text-2xl grad-text">Fixed scope</p><p className="text-mute text-sm">about 6 weeks, agreed upfront</p></div>
       </div>
       <div className="grid md:grid-cols-3 gap-4 min-w-0">${HORIZONS.map((h,i)=>html`<article key=${h[0]} className="glass lift p-6 flex flex-col gap-3 min-w-0">
         <div className="flex items-center justify-between gap-2"><p className="mono text-mute">Phase ${i+1}</p><span className="text-xs rounded-full border border-line px-2.5 py-0.5 text-mute">${h[1]}</span></div>
@@ -543,6 +544,45 @@ function Offer(){
   </section>`;
 }
 
+/* ---------- FABRIVIA products: FAB-Agent, FAB-OrgTwin, FAB-Sales ---------- */
+const FAB = [
+ { id:'FAB-Agent', short:'Agent', color:'var(--gold)', tag:'Workflow automation', line:'Automate workflows, multi-step processes and repetitive tasks, in a few clicks.', points:[
+   'Build an automation in a few clicks: choose a trigger, add the steps, set who approves',
+   'Runs multi-step processes end to end, across functions and systems',
+   'Takes repetitive work off people: data entry, matching, follow-ups, reminders and reports',
+   'Approval gates and a full log of every action keep people in control',
+   'Ready-made agents for sales, purchase, finance and service to start from'], outcome:'Your team moves from doing everything to reviewing and approving.' },
+ { id:'FAB-OrgTwin', short:'OrgTwin', color:'var(--violet)', tag:'Digital brain of your organisation', line:'One live model of your organisation: every process, data flow and workflow on one platform.', points:[
+   'Connects every process, data flow and workflow into one platform',
+   'Ask in plain language and get insight from live data in seconds',
+   'Builds relevant, meaningful presentations from your real-time data, instantly',
+   'Live dashboards from the shop floor to the boardroom',
+   'Flags bottlenecks and risks before they become surprises'], outcome:'Decisions made on live facts, not last month\'s reports.' },
+ { id:'FAB-Sales', short:'Sales', color:'var(--pink)', tag:'Complete sales platform', line:'Everything sales needs, from first lead to paid invoice, in one place.', points:[
+   'CRM: leads, accounts, pipeline and follow-ups',
+   'Field-force management: visit plans, check-ins and visit reports on mobile',
+   'Quotations priced from live costs, with gated approvals',
+   'Sales orders that flow straight into planning and dispatch',
+   'Customer communication on WhatsApp and email, all in one record',
+   'Invoicing and collections, with AI sales forecasts on top'], outcome:'Faster quotes, more wins, and cash in sooner.' }
+];
+const FabName = ({p}) => html`<span className="fabname"><span className="fab">FAB-</span>${p.short}<sup>™</sup></span>`;
+function FabProducts({enquire}){
+  return html`<section id="products" className="wrap py-20">
+    <${Head} eyebrow="FABRIVIA products" title="Three products. One connected platform." sub="Start with the one you need most. All three share the same data, approvals and AI layer on the FABRIVIA platform, so each one you add makes the others stronger."/>
+    <div className="grid lg:grid-cols-3 gap-4 mt-10">${FAB.map(p=>html`<article key=${p.id} className="glass lift p-6 sm:p-7 flex flex-col gap-4 min-w-0" style=${{borderTop:'3px solid '+p.color}}>
+      <div><p className="mono" style=${{color:p.color}}>${p.tag}</p>
+        <h3 className="display font-extrabold text-3xl text-ink mt-3"><${FabName} p=${p}/></h3>
+        <p className="text-ink font-semibold mt-3">${p.line}</p></div>
+      <ul className="flex flex-col gap-2.5 text-[.95rem] text-ink border-t border-line pt-4">${p.points.map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${t}</span></li>`)}</ul>
+      <div className="mt-auto pt-4 border-t border-line flex flex-col gap-4">
+        <p className="text-mute text-[.95rem]"><span className="mono block mb-1" style=${{color:p.color}}>The result</span>${p.outcome}</p>
+        <button className="btn btn-ghost justify-center" onClick=${()=>enquire({name:p.id})}>Ask about ${p.id} <${Arrow}/></button></div>
+    </article>`)}</div>
+    <p className="text-mute text-xs mt-4">FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ are trademarks of Fabrivia Solutions Pvt. Ltd.</p>
+  </section>`;
+}
+
 /* ---------- Platform teaser for the home page ---------- */
 function PlatformTeaser({products, openProduct}){
   const top=products.slice(0,3);
@@ -552,7 +592,7 @@ function PlatformTeaser({products, openProduct}){
         <${Eyebrow}>The FABRIVIA platform<//>
         <h2 className="display font-bold text-ink mt-4 text-[clamp(1.55rem,3.3vw,2.4rem)]">One simple application for every role. A proven ERP underneath.</h2>
         <p className="text-mute mt-4">The ${SA} platform brings a CRM, role-based homepages, simpler screens, gated approvals, AI agents, AI-led models and live dashboards together, on an ERPNext core trimmed to what you need.</p>
-        <div className="flex flex-wrap gap-2 mt-5">${['Role-based homepages','Gated approvals','AI agent layer','AI-led models','ERPNext core','Management cockpit'].map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-ink">${t}</span>`)}</div>
+        <div className="flex flex-wrap gap-2 mt-5">${['FAB-Agent™','FAB-OrgTwin™','FAB-Sales™','Role-based homepages','Gated approvals','ERPNext core'].map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-ink">${t}</span>`)}</div>
         <div className="mt-7"><a href="/platform" className="btn btn-primary">Explore the platform and catalogue <${Arrow}/></a></div>
       </div>
       <div className="flex flex-col gap-3 min-w-0">
@@ -580,7 +620,7 @@ function Method({full}){
       ${full && html`<p className="text-mute text-[.93rem]">${T(w[3])}</p><p className="text-ink text-[.93rem]"><span className="mono block text-mute mb-1">Deliverable</span>${T(w[4])}</p>`}
       <p className="mt-auto pt-3 border-t border-line text-ink font-semibold text-[.93rem]">${w[5]}</p></li>`)}</ol>
     <div className="grid md:grid-cols-5 gap-3 mt-3" aria-hidden="true">
-      <div className="md:col-span-2 rounded-full border border-line px-4 py-2 text-center text-sm text-ink" style=${{background:'var(--panel)'}}>Discovery · ₹2.5 lakh indicative</div>
+      <div className="md:col-span-2 rounded-full border border-line px-4 py-2 text-center text-sm text-ink" style=${{background:'var(--panel)'}}>Discovery · fixed scope, about 6 weeks</div>
       <div className="md:col-span-3 rounded-full border border-line px-4 py-2 text-center text-sm text-mute">Optimise, Build and Scale · priced after Discovery</div>
     </div>
   </section>`;
@@ -632,7 +672,7 @@ function Trust(){
 /* ---------- Ways to engage and pricing ---------- */
 function Engage(){
   return html`<section id="engage" className="wrap py-20">
-    <${Head} eyebrow="Ways to engage" title="Start with a clear price. Commit to the rest on evidence." sub="Discovery has an indicative fixed fee. Optimise, Build and Scale are each scoped to your specific needs, from the roadmap Discovery produces."/>
+    <${Head} eyebrow="Ways to engage" title="Start with a clear scope. Commit to the rest on evidence." sub="Discovery has a fixed, agreed scope. Optimise, Build and Scale are each scoped to your specific needs, from the roadmap Discovery produces."/>
     <div className="grid lg:grid-cols-3 gap-4 mt-10">${ENGAGE.map((e,i)=>html`<article key=${e[0]} className=${'glass p-7 flex flex-col gap-4 min-w-0'+(e[4]?' glow-card':'')} style=${e[4]?{borderColor:'var(--pink)'}:null}>
       <div className="flex items-center justify-between gap-2"><p className="mono" style=${{color:e[4]?'var(--pink)':'var(--mute)'}}>Step ${i+1}</p>${e[4] && html`<span className="text-xs rounded-full px-2.5 py-0.5 font-bold" style=${{background:'var(--grad)',color:'var(--on)'}}>Start here</span>`}</div>
       <h3 className="display font-bold text-2xl text-ink">${e[0]}</h3>
@@ -640,7 +680,7 @@ function Engage(){
       <ul className="flex flex-col gap-2 text-[.95rem] text-ink border-t border-line pt-4">${e[3].map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${T(t)}</span></li>`)}</ul>
       ${e[4] && html`<a href="#contact" className="btn btn-primary justify-center mt-auto">Book a Discovery <${Arrow}/></a>`}
     </article>`)}</div>
-    <p className="text-mute text-sm mt-4">Indicative fee, excluding taxes; quoted in your currency outside India. The final Discovery scope is confirmed in a short call before we start.</p>
+    <p className="text-mute text-sm mt-4">The Discovery scope and fee are agreed with you in a short call before we start.</p>
   </section>`;
 }
 function Value(){
@@ -721,12 +761,12 @@ function Contact({interest, setInterest, products, site}){
       <div className="min-w-0">
         <${Eyebrow}>Start with Discovery<//>
         <h2 className="display font-extrabold text-ink mt-4 text-[clamp(2rem,4.4vw,3.4rem)]">Let's find <span className="grad-text">your 3x–10x.</span></h2>
-        <p className="text-mute mt-4 max-w-md">Tell us where your business slows down. We will set up an executive conversation and confirm the scope of a fixed-fee Discovery, wherever you are.</p>
+        <p className="text-mute mt-4 max-w-md">Tell us where your business slows down. We will set up an executive conversation and agree the scope of a Discovery, wherever you are.</p>
         <dl className="mt-8 flex flex-col gap-3 text-ink">
           ${site.email && html`<div><dt className="mono text-mute">Email</dt><dd>${/@/.test(site.email)&&!/\[/.test(site.email)?html`<a className="text-ink hover:text-teal" href=${'mailto:'+site.email}>${site.email}</a>`:site.email}</dd></div>`}
           ${site.phone && html`<div><dt className="mono text-mute">Phone</dt><dd>${/\d{6}/.test(site.phone.replace(/\D/g,''))?html`<a className="text-ink hover:text-teal" href=${'tel:'+site.phone.replace(/[^\d+]/g,'')}>${site.phone}</a>`:site.phone}</dd></div>`}
           ${site.whatsapp_number && html`<div><dt className="mono text-mute">WhatsApp</dt><dd><a className="text-teal font-semibold" href=${'https://wa.me/'+site.whatsapp_number.replace(/\D/g,'')} target="_blank" rel="noopener">Chat with us on WhatsApp</a></dd></div>`}
-          ${site.office && html`<div><dt className="mono text-mute">Office</dt><dd>${site.office}</dd></div>`}
+          ${site.office && html`<div><dt className="mono text-mute">Address</dt><dd style=${{whiteSpace:'pre-line'}}>${site.office}</dd></div>`}
         </dl>
       </div>
       <form className="grid sm:grid-cols-2 gap-3 min-w-0" onSubmit=${submit}>
@@ -735,7 +775,7 @@ function Contact({interest, setInterest, products, site}){
         <input id="c-email" type="email" className="field" placeholder="Work email" required value=${f.email} onChange=${set('email')} aria-label="Work email"/>
         <input id="c-phone" className="field" placeholder="Phone" value=${f.phone} onChange=${set('phone')} aria-label="Phone"/>
         <select id="c-interest" className="field sm:col-span-2" value=${interest} onChange=${e=>setInterest(e.target.value)} aria-label="I am interested in">
-          <option value="Discovery">Discovery (₹2.5 lakh indicative): review my whole business</option>
+          <option value="Discovery">Discovery: review my whole business</option><option value="FAB-Agent">FAB-Agent: workflow automation</option><option value="FAB-OrgTwin">FAB-OrgTwin: digital brain of the organisation</option><option value="FAB-Sales">FAB-Sales: complete sales platform</option>
           ${products.map(p=>html`<option key=${p.id} value=${p.name}>${p.name}</option>`)}
           <option value="Something else">Something else</option></select>
         <textarea id="c-message" className="field sm:col-span-2" rows="4" placeholder="Where does your business slow down today?" value=${f.message} onChange=${set('message')} aria-label="Message"></textarea>
@@ -758,7 +798,7 @@ const META = {
   '/': ['FABRIVIA | Connecting Processes. Creating Value. Multiplying Growth.','FABRIVIA helps MSMEs and growing companies worldwide multiply performance: review and align procedures, optimise turnaround, build AI agents and scale with AI-led models. 3x–10x with the same team.'],
   '/solutions': ['Solutions by function | FABRIVIA','What changes in marketing, sales, operations, finance, service, people, R&D and leadership, and how each process moves from as-is to measurable value.'],
   '/platform': ['FABRIVIA platform and product catalogue','The FABRIVIA platform: role-based apps, gated approvals, AI agents and AI-led models on an ERPNext core. Browse the product catalogue.'],
-  '/how': ['How we work: the WEAVE method | FABRIVIA','Discovery from ₹2.5 lakh (indicative), then the WEAVE method: review and align, then Optimise turnaround, Build AI agents and automation, and Scale with AI-led models.'],
+  '/how': ['How we work: the WEAVE method | FABRIVIA','A fixed-scope Discovery, then the WEAVE method: review and align, then Optimise turnaround, Build AI agents and automation, and Scale with AI-led models.'],
   '/company': ['Company and leadership | FABRIVIA','FABRIVIA is founded by an industrialist and a technologist, with Proman Group as client zero.'],
   '/privacy': ['Privacy policy | FABRIVIA','How FABRIVIA collects, uses and protects personal data shared through this website.']
 };
@@ -792,7 +832,7 @@ function Privacy(){
     <${H}>How long we keep it<//>
     <p>For as long as needed to respond and, if we work together, for the duration of that relationship and any period the law requires. You can ask us to delete it sooner.</p>
     <${H}>Your rights<//>
-    <p>You can ask to see, correct or erase the personal data we hold about you, withdraw your consent, or raise a grievance. Write to our Grievance Officer at <a className="text-teal" href="mailto:pk@fabrivia.in">pk@fabrivia.in</a>. We will respond within a reasonable time and in any case within the period set by law. If you are not satisfied, you may approach the Data Protection Board of India.</p>
+    <p>You can ask to see, correct or erase the personal data we hold about you, withdraw your consent, or raise a grievance. Write to our Grievance Officer at <a className="text-teal" href="mailto:enquiry@fabrivia.in">enquiry@fabrivia.in</a>. We will respond within a reasonable time and in any case within the period set by law. If you are not satisfied, you may approach the Data Protection Board of India.</p>
     <${H}>Changes<//>
     <p>We may update this policy; the date above shows the latest version.</p>
     <p className="mt-6"><a href="/" className="text-teal font-semibold">Back to home</a></p>
@@ -804,7 +844,7 @@ function App(){
   const [active,setActiveRaw]=useState(0); const touched=useRef(false);
   const [products,setProducts]=useState([]); const [dbState,setDbState]=useState('loading');
   const [modal,setModal]=useState(null); const [interest,setInterest]=useState('Discovery');
-  const [site,setSite]=useState({email:'pk@fabrivia.in',phone:'+91 96632 01264',whatsapp_number:'',office:'Bengaluru, India'});
+  const [site,setSite]=useState({email:'enquiry@fabrivia.in',phone:'+91 96632 01264',whatsapp_number:'',office:OFFICE});
   useEffect(()=>{ fetch('/content/site.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j) setSite(j); }).catch(()=>{}); },[]);
   const setActive=(i,user)=>{ if(user) touched.current=true; setActiveRaw(i); };
   useEffect(()=>{ let dead=false;
@@ -829,7 +869,7 @@ function App(){
   const pages={
     '/': html`<${React.Fragment}><${Hero}/><${Strip}/><${Gaps}/><${Roadmap}/><${Model}/><${Engine}/><${Departments}/><${Offer}/><${PlatformTeaser} products=${products} openProduct=${setModal}/><${Method}/><${Proof}/><${Leaders}/><${Trust}/><${Engage}/><${Faq}/>${contact}<//>`,
     '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, and how each step of your operating cycle moves from how it runs today to measurable business value."/><${Departments} full=${true}/><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
-    '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform combines a simple application for every role, gated approvals, an AI agent layer, AI-led models and an enriched databank on a proven ERPNext core. Deploy one product at a time, or the whole platform."/><${Platform}/><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/>${contact}<//>`,
+    '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${FabProducts} enquire=${enquire}/><${Platform}/><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/>${contact}<//>`,
     '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="The WEAVE method: review, refine and align, then Optimise, Build and Scale, for a 3x–10x performance lift with the same team, one evidence-backed stage at a time."/><${Roadmap}/><${Method} full=${true}/><${Engage}/><${Value}/><${Faq}/>${contact}<//>`,
     '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Proof}/><${Trust}/>${contact}<//>`,
     '/privacy': html`<${Privacy}/>`
