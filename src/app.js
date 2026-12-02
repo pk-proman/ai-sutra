@@ -585,6 +585,35 @@ function ErpCore(){
   </section>`;
 }
 
+/* ---------- One partner for every IT need: digital, AI, software, hardware and cloud ---------- */
+const IT_PILLARS = [
+ ['Cloud hosting & storage','var(--teal)',['Managed cloud servers, hosted in India or your region','Secure storage with automated, tested backups','Monitoring, security patching and disaster recovery','Capacity that scales up as the business grows']],
+ ['AI models','var(--pink)',['Right-sized AI models chosen for each job','Private or zero-retention models for sensitive data','Agents and forecasting models tuned on your own data','Usage and cost tracked, so AI spend stays in check']],
+ ['Software','var(--violet)',['ERPNext, the FABRIVIA platform and FAB products','Business and productivity licences sourced and managed','Integrations with the apps you already use','Upgrades, user access and renewals handled for you']],
+ ['Hardware','var(--gold)',['Laptops, desktops, servers and networking','Shop-floor devices: tablets, scanners, label printers, sensors','Sourced, set up and covered under maintenance','Asset register, so you know what you own and where']],
+ ['Digital','var(--teal)',['Websites, customer portals and WhatsApp Business','Digital workflows that replace paper and spreadsheets','Cyber-security basics: access control, backups, awareness','Training so every team uses the tools well']]
+];
+const IT_ONE = [
+ ['One point of contact','One team answers for every system, so problems never bounce between vendors.'],
+ ['One plan, one bill','Digital, AI, software, hardware and cloud planned together and billed together.'],
+ ['Agreed service levels','Support with clear response times, and regular reviews of what is working.'],
+ ['Built to grow with you','Start with what you need today, and add capacity, users and AI as you scale.']
+];
+function ItPartner(){
+  return html`<section id="it-partner" className="wrap py-12">
+    <div className="glass glow-card p-6 sm:p-10" style=${{borderColor:'var(--violet)'}}>
+      <div className="flex flex-wrap items-center gap-2"><span className="text-xs rounded-full px-2.5 py-0.5 font-bold" style=${{background:'var(--grad)',color:'var(--on)'}}>New</span><p className="mono text-teal">Cloud hosting, storage and end-to-end IT</p></div>
+      <h2 className="display font-extrabold text-ink mt-4 text-[clamp(1.75rem,3.6vw,2.7rem)] max-w-4xl">One partner for all your <span className="grad-text">Digital, AI, Software, Hardware and Cloud</span> needs.</h2>
+      <p className="text-mute mt-4 text-lg max-w-3xl">${SA} takes care of your whole IT estate, from the laptop on a desk and the scanner on the shop floor to the cloud servers, software and AI models behind them. You run the business; we keep the technology working, secure and ready to grow.</p>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-8">${IT_PILLARS.map(p=>html`<article key=${p[0]} className="rounded-2xl border border-line p-5 min-w-0 flex flex-col gap-3" style=${{background:'var(--panel)',borderTop:'3px solid '+p[1]}}>
+        <h3 className="display font-bold text-lg" style=${{color:p[1]}}>${p[0]}</h3>
+        <ul className="flex flex-col gap-2 text-[.93rem] text-ink">${p[2].map(t=>html`<li key=${t} className="flex gap-2"><i className="inline-block w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style=${{background:p[1]}}></i><span>${t}</span></li>`)}</ul></article>`)}</div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-line">${IT_ONE.map(w=>html`<div key=${w[0]} className="flex gap-3 min-w-0"><span className="shrink-0 mt-0.5"><${Check}/></span><div><p className="text-ink font-semibold">${w[0]}</p><p className="text-mute text-[.93rem]">${w[1]}</p></div></div>`)}</div>
+      <div className="mt-7 flex flex-wrap items-center gap-3"><a href="#contact" className="btn btn-primary">Talk to us about your IT <${Arrow}/></a><p className="text-mute text-sm">Take one service, or hand us the whole estate.</p></div>
+    </div>
+  </section>`;
+}
+
 /* ---------- FABRIVIA products: FAB-Agent, FAB-OrgTwin, FAB-Sales ---------- */
 const FAB = [
  { id:'FAB-Agent', short:'Agent', color:'var(--gold)', tag:'Workflow automation', line:'Automate workflows, multi-step processes and repetitive tasks, in a few clicks.', points:[
@@ -816,7 +845,7 @@ function Contact({interest, setInterest, products, site}){
         <input id="c-email" type="email" className="field" placeholder="Work email" required value=${f.email} onChange=${set('email')} aria-label="Work email"/>
         <input id="c-phone" className="field" placeholder="Phone" value=${f.phone} onChange=${set('phone')} aria-label="Phone"/>
         <select id="c-interest" className="field sm:col-span-2" value=${interest} onChange=${e=>setInterest(e.target.value)} aria-label="I am interested in">
-          <option value="Discovery">Discovery: review my whole business</option><option value="FAB-Agent">FAB-Agent: workflow automation</option><option value="FAB-OrgTwin">FAB-OrgTwin: digital brain of the organisation</option><option value="FAB-Sales">FAB-Sales: complete sales platform</option>
+          <option value="Discovery">Discovery: review my whole business</option><option value="FAB-Agent">FAB-Agent: workflow automation</option><option value="FAB-OrgTwin">FAB-OrgTwin: digital brain of the organisation</option><option value="FAB-Sales">FAB-Sales: complete sales platform</option><option value="IT, cloud & hardware">Cloud hosting, storage and IT services</option>
           ${products.map(p=>html`<option key=${p.id} value=${p.name}>${p.name}</option>`)}
           <option value="Something else">Something else</option></select>
         <textarea id="c-message" className="field sm:col-span-2" rows="4" placeholder="Where does your business slow down today?" value=${f.message} onChange=${set('message')} aria-label="Message"></textarea>
@@ -909,7 +938,7 @@ function App(){
   const contact=html`<${Contact} interest=${interest} setInterest=${setInterest} products=${products} site=${site}/>`;
   const pages={
     '/': html`<${React.Fragment}><${Hero}/><${Strip}/><${Gaps}/><${Roadmap}/><${Model}/><${Engine}/><${Departments}/><${Offer}/><${PlatformTeaser} products=${products} openProduct=${setModal}/><${Method}/><${Proof}/><${Leaders}/><${Trust}/><${Engage}/><${Faq}/>${contact}<//>`,
-    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, how each step of your operating cycle moves from how it runs today to measurable business value, and the ERPNext core that runs underneath."/><${ErpCore}/><${Departments} full=${true}/><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
+    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, how each step of your operating cycle moves from how it runs today to measurable business value, and the ERPNext core that runs underneath."/><${ErpCore}/><${ItPartner}/><${Departments} full=${true}/><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
     '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${FabProducts} enquire=${enquire}/><${Platform}/><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/>${contact}<//>`,
     '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="The WEAVE method: review, refine and align, then Optimise, Build and Scale, for a 3x–10x performance lift with the same team, one evidence-backed stage at a time."/><${Roadmap}/><${Method} full=${true}/><${Engage}/><${Value}/><${Faq}/>${contact}<//>`,
     '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Proof}/><${Trust}/>${contact}<//>`,
