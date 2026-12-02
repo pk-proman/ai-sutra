@@ -610,6 +610,7 @@ function Method({full}){
 }
 
 /* ---------- Proof: Proman as client zero ---------- */
+const CLIENTS = ['PISPL','ACE','QMS Pro','Glazier Tekno Castings','ProShank','ProMax'];
 function Proof(){
   return html`<section id="proof" className="wrap py-20">
     <${Head} eyebrow="Proof" title="Built and running in our own factory first." sub="Before we offer anything to a client, we build it and run it at Proman Group, a multi-division industrial equipment manufacturer. Proman is our client zero."/>
@@ -619,10 +620,10 @@ function Proof(){
         <p className="text-mute mt-2">Crushing, screening and mineral-processing equipment · Bengaluru</p>
         <p className="mono text-teal mt-6">Running today</p>
         <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mt-3 text-ink text-[.95rem]">${PROMAN.map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span>${t}</li>`)}</ul>
-        <div className="grid grid-cols-3 gap-3 mt-6">${['[Result 1]','[Result 2]','[Result 3]'].map(r=>html`<div key=${r} className="rounded-2xl border border-dashed border-line p-4"><p className="display font-bold text-lg text-mute">${r}</p><p className="text-mute text-xs mt-1">[measure]</p></div>`)}</div>
+        <div className="mt-6 rounded-2xl border border-line p-4 flex items-center gap-3" style=${{background:'var(--panel)'}}><span className="shrink-0"><${Check}/></span><p className="text-ink font-semibold">${AS} is a member of the Proman Group of Companies.</p></div>
       </article>
       <div className="flex flex-col gap-4 min-w-0">
-        ${[1,2].map(n=>html`<div key=${n} className="glass p-6"><p className="display font-bold text-lg text-mute">[Client name]</p><p className="text-mute text-sm mt-2">[One line on the engagement and its result]</p></div>`)}
+        <div className="glass p-6"><p className="mono text-teal">Clients</p><p className="text-mute text-sm mt-2">Companies already working with us across the Proman group.</p><div className="flex flex-wrap gap-2 mt-4">${CLIENTS.map(c=>html`<span key=${c} className="text-sm rounded-full border border-line px-3 py-1.5 text-ink font-semibold">${c}</span>`)}</div></div>
         <a href="#contact" className="glass lift p-6 flex-1 flex flex-col justify-center" style=${{borderColor:'var(--teal)'}}><p className="mono text-teal">Early-client programme</p><p className="display font-bold text-lg text-ink mt-2">Your company could be next.</p><p className="text-mute text-sm mt-2">We are welcoming a few early clients, in India and abroad, with the founders closely involved in delivery.</p><span className="text-teal font-semibold inline-flex items-center gap-1.5 mt-3">Talk to us <${Arrow}/></span></a>
       </div>
     </div>
@@ -687,7 +688,7 @@ function Value(){
   </section>`;
 }
 const FOUNDERS = [
- { ini:'P', name:'Prashant [Surname]', role:'Co-founder · Technology & Delivery', years:'20+', unit:'years in enterprise technology',
+ { ini:'P', name:'Prashant Kumar', role:'Co-founder · Technology & Delivery', years:'20+', unit:'years in enterprise technology',
    bio:'Two decades delivering enterprise technology, including four years as COO of Cognizer leading AI research and operations, and earlier roles at Accenture, Sonata Software and NIIT Technologies. Today he leads AI-led transformation across the Proman group, from process standardization to ERP and AI automation.',
    tags:['Enterprise AI & GenAI products','ERP implementation','Digital transformation','IT delivery at scale'] },
  { ini:'R', name:'R S Raghavan', role:'Co-founder · Industry & Governance', years:'35', unit:'years in industrial operations',
@@ -772,7 +773,7 @@ function Footer(){
   return html`<footer className="wrap pb-12 pt-4"><div className="border-t border-line pt-8 grid md:grid-cols-[1.2fr_1fr_auto] gap-6 items-start">
     <div><${Logo}/><p className="text-ink text-sm mt-3 max-w-sm font-semibold">${TAGLINE}</p><p className="text-mute text-sm mt-1 max-w-sm">Process excellence and AI that help MSMEs and growing companies multiply output with the same team, on the ${SA} platform.</p></div>
     <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer">${[['Home','/']].concat(LINKS).concat([['Contact','#contact'],['Privacy','/privacy']]).map(l=>html`<a key=${l[1]} href=${l[1]} className="navlink">${T(l[0])}</a>`)}</nav>
-    <p className="text-mute text-sm">© 2026 ${AS}</p></div></footer>`;
+    <p className="text-mute text-sm">© 2026 Fabrivia Solutions Pvt. Ltd.<br/>A member of the Proman Group of Companies</p></div></footer>`;
 }
 
 /* ---------- App ---------- */
@@ -804,7 +805,7 @@ function Privacy(){
   return html`<section className="wrap py-16"><div className="max-w-3xl text-mute leading-relaxed flex flex-col gap-3">
     <${Eyebrow}>Privacy policy<//>
     <h1 className="display font-extrabold text-ink text-[clamp(2rem,4.4vw,3rem)] mt-3">How we handle your information</h1>
-    <p>Last updated: [date]. This policy explains how [Company legal name] ("FABRIVIA", "we") collects and uses personal data shared through this website, in line with India's Digital Personal Data Protection Act, 2023 and other data-protection laws that apply to you.</p>
+    <p>Last updated: 2 December 2026. This policy explains how Fabrivia Solutions Pvt. Ltd. ("FABRIVIA", "we") collects and uses personal data shared through this website, in line with India's Digital Personal Data Protection Act, 2023 and other data-protection laws that apply to you.</p>
     <${H}>What we collect<//>
     <p>Only what you type into our enquiry form: your name, company, work email, phone number (optional), the product or service you are interested in, and your message. We also keep the date and time of the enquiry and the page you sent it from. The website does not use advertising or tracking cookies.</p>
     <${H}>Why we use it<//>
@@ -814,7 +815,7 @@ function Privacy(){
     <${H}>How long we keep it<//>
     <p>For as long as needed to respond and, if we work together, for the duration of that relationship and any period the law requires. You can ask us to delete it sooner.</p>
     <${H}>Your rights<//>
-    <p>You can ask to see, correct or erase the personal data we hold about you, withdraw your consent, or raise a grievance. Write to our Grievance Officer at [privacy@yourdomain.com]. We will respond within a reasonable time and in any case within the period set by law. If you are not satisfied, you may approach the Data Protection Board of India.</p>
+    <p>You can ask to see, correct or erase the personal data we hold about you, withdraw your consent, or raise a grievance. Write to our Grievance Officer at <a className="text-teal" href="mailto:pk@fabrivia.in">pk@fabrivia.in</a>. We will respond within a reasonable time and in any case within the period set by law. If you are not satisfied, you may approach the Data Protection Board of India.</p>
     <${H}>Changes<//>
     <p>We may update this policy; the date above shows the latest version.</p>
     <p className="mt-6"><a href="/" className="text-teal font-semibold">Back to home</a></p>
@@ -826,7 +827,7 @@ function App(){
   const [active,setActiveRaw]=useState(0); const touched=useRef(false);
   const [products,setProducts]=useState([]); const [dbState,setDbState]=useState('loading');
   const [modal,setModal]=useState(null); const [interest,setInterest]=useState('Discovery');
-  const [site,setSite]=useState({email:'[email@yourdomain.com]',phone:'[+91 _____ _____]',whatsapp_number:'',office:'Bengaluru, India'});
+  const [site,setSite]=useState({email:'pk@fabrivia.in',phone:'+91 96632 01264',whatsapp_number:'',office:'Bengaluru, India'});
   useEffect(()=>{ fetch('/content/site.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j) setSite(j); }).catch(()=>{}); },[]);
   const setActive=(i,user)=>{ if(user) touched.current=true; setActiveRaw(i); };
   useEffect(()=>{ let dead=false;
