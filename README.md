@@ -1,6 +1,6 @@
-# AI Sutra website
+# FABRIVIA website
 
-The AI Sutra website (AI Sutra™: The Neural Fabric for Industrial Excellence), built with React, Vite and Tailwind. Every push to `main` builds the site and deploys it to the Hostinger VPS automatically through GitHub Actions.
+The FABRIVIA website (FABRIVIA: Connecting Processes. Creating Value. Multiplying Growth.), built with React, Vite and Tailwind. Logo files are in `public/brand/`. Every push to `main` builds the site and deploys it to the Hostinger VPS automatically through GitHub Actions.
 
 ```
 Edit on GitHub ──► commit to main ──► GitHub Actions builds the site ──► copies it to the VPS over SSH (rsync)

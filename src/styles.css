@@ -2,26 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Layout concept: dark-first, vibrant coral/pink/violet/mint gradients on deep indigo; the automation engine (signals in, three forces, outcomes out) is the signature visual. */
+/* Layout concept: FABRIVIA brand, crimson-to-purple gradients taken from the logo's woven-thread mark, on deep plum (dark) or soft white (light); the automation engine (signals in, four forces, outcomes out) is the signature visual. */
 :root{
   color-scheme:dark;
-  --bg:#090818; --bg2:#12102B; --panel:rgba(255,255,255,.05); --panel2:rgba(255,255,255,.09);
-  --line:rgba(255,255,255,.12); --ink:#F4F2FF; --mute:#ADA9D0; --gold:#FF6A3D; --pink:#FF3D9A; --violet:#9B7BFF; --teal:#1FE3C9;
-  --glow1:rgba(155,123,255,.26); --glow2:rgba(255,106,61,.20); --glow3:rgba(31,227,201,.16); --on:#16081F; --shadow:rgba(0,0,0,.5);
+  --bg:#0C0916; --bg2:#161126; --panel:rgba(255,255,255,.05); --panel2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.12); --ink:#F5F2FA; --mute:#B0A8C6; --gold:#FF4775; --pink:#E64BAA; --violet:#A879FF; --teal:#2ED8BE;
+  --glow1:rgba(168,121,255,.24); --glow2:rgba(255,71,117,.18); --glow3:rgba(46,216,190,.10); --on:#170A16; --shadow:rgba(0,0,0,.5);
   --grad:linear-gradient(100deg,var(--gold),var(--pink) 48%,var(--violet));
   --display:'Unbounded','Trebuchet MS',sans-serif; --body:'Manrope',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
 }
 @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
   color-scheme:light;
-  --bg:#FAF8FF; --bg2:#F0ECFB; --panel:rgba(255,255,255,.72); --panel2:rgba(255,255,255,.95);
-  --line:rgba(30,20,70,.14); --ink:#17132E; --mute:#5A557A; --gold:#D93A14; --pink:#D61F7A; --violet:#6B3FF2; --teal:#0B8A7C;
-  --glow1:rgba(107,63,242,.16); --glow2:rgba(217,58,20,.13); --glow3:rgba(11,138,124,.12); --on:#FFFFFF; --shadow:rgba(30,20,70,.16);
+  --bg:#FBF9FC; --bg2:#F3EEF7; --panel:rgba(255,255,255,.74); --panel2:rgba(255,255,255,.96);
+  --line:rgba(40,20,60,.14); --ink:#1B1530; --mute:#5C5675; --gold:#D21E55; --pink:#A8247F; --violet:#5E2B8C; --teal:#0B8A7C;
+  --glow1:rgba(94,43,140,.14); --glow2:rgba(210,30,85,.11); --glow3:rgba(11,138,124,.08); --on:#FFFFFF; --shadow:rgba(40,20,60,.16);
 }}
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#FAF8FF; --bg2:#F0ECFB; --panel:rgba(255,255,255,.72); --panel2:rgba(255,255,255,.95);
-  --line:rgba(30,20,70,.14); --ink:#17132E; --mute:#5A557A; --gold:#D93A14; --pink:#D61F7A; --violet:#6B3FF2; --teal:#0B8A7C;
-  --glow1:rgba(107,63,242,.16); --glow2:rgba(217,58,20,.13); --glow3:rgba(11,138,124,.12); --on:#FFFFFF; --shadow:rgba(30,20,70,.16);
+  --bg:#FBF9FC; --bg2:#F3EEF7; --panel:rgba(255,255,255,.74); --panel2:rgba(255,255,255,.96);
+  --line:rgba(40,20,60,.14); --ink:#1B1530; --mute:#5C5675; --gold:#D21E55; --pink:#A8247F; --violet:#5E2B8C; --teal:#0B8A7C;
+  --glow1:rgba(94,43,140,.14); --glow2:rgba(210,30,85,.11); --glow3:rgba(11,138,124,.08); --on:#FFFFFF; --shadow:rgba(40,20,60,.16);
 }
 html{scroll-behavior:smooth}
 section{scroll-margin-top:96px}
@@ -100,3 +100,16 @@ input[type=range]{accent-color:var(--pink);width:100%}
 
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px;flex-shrink:0}
+
+/* FABRIVIA brand: wordmark in Montserrat, VIA in the brand crimson; the mark has a light and a dark version */
+.wordmark{font-family:'Montserrat',var(--body);font-weight:800;font-size:1.28rem;letter-spacing:.01em;color:var(--ink);line-height:1;white-space:nowrap}
+.wordmark .via,.brand .via{color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.brand{font-family:'Montserrat',var(--body);font-weight:800;letter-spacing:.01em;white-space:nowrap;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.mono .brand{letter-spacing:.06em}
+.btn.btn-primary .brand,.btn.btn-primary .brand .via,.pill.on .brand,.pill.on .brand .via{color:inherit;-webkit-text-fill-color:currentColor}
+.mark{display:inline-block;position:relative}
+.mark img{height:100%;width:100%;display:block}
+.mark .mark-l{display:none}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]) .mark .mark-l{display:block} :root:not([data-theme="dark"]) .mark .mark-d{display:none} }
+:root[data-theme="light"] .mark .mark-l{display:block} :root[data-theme="light"] .mark .mark-d{display:none}
+:root[data-theme="dark"] .mark .mark-l{display:none} :root[data-theme="dark"] .mark .mark-d{display:block}

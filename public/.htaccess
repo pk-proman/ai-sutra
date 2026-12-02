@@ -1,4 +1,4 @@
-# AI Sutra website: Apache settings for Hostinger
+# FABRIVIA website: Apache settings for Hostinger
 Options -Indexes
 DirectoryIndex index.html index.php
 

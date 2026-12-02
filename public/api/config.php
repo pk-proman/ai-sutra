@@ -1,6 +1,6 @@
 <?php
 /*
- * AI Sutra website: enquiry settings.
+ * FABRIVIA website: enquiry settings.
  * Edit this file on GitHub (public/api/config.php) and commit: the site redeploys automatically.
  * On the server it lives at /var/www/aisutra/public/api/config.php.
  * Passwords and API keys never go here. Add them as GitHub secrets (SMTP_PASSWORD, ERPNEXT_API_KEY,
@@ -12,14 +12,14 @@ $config = [
     'to_email' => 'prashant.c.kumar@gmail.com',
 
     // Subject line prefix for enquiry emails.
-    'subject_prefix' => 'AI Sutra website enquiry',
+    'subject_prefix' => 'FABRIVIA website enquiry',
 
     // How email is sent. On a VPS there is no built-in mail server, so use 'smtp'.
     //   'smtp' = send through an email account (default: Gmail with an app password).
     //   'mail' = the server's own PHP mail(); only works if the VPS has a mail server set up.
     'mode' => 'smtp',
 
-    'from_name' => 'AI Sutra Website',
+    'from_name' => 'FABRIVIA Website',
     'from_email' => 'no-reply@yourdomain.com',   // only used in 'mail' mode
 
     // SMTP account that sends the enquiry emails.

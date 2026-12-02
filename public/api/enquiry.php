@@ -1,6 +1,6 @@
 <?php
 /*
- * AI Sutra website: receives the contact form, emails it, and optionally creates an ERPNext Lead.
+ * FABRIVIA website: receives the contact form, emails it, and optionally creates an ERPNext Lead.
  * Settings live in config.php beside this file.
  */
 declare(strict_types=1);
@@ -74,7 +74,7 @@ if (!empty($config['keep_copy'])) {
 
 // ---- Email ----
 $subject = ($config['subject_prefix'] ?? 'Website enquiry') . ': ' . $f['company'] . ' (' . $f['name'] . ')';
-$body = "New enquiry from the AI Sutra website\n\n"
+$body = "New enquiry from the FABRIVIA website\n\n"
       . "Name:       {$f['name']}\n"
       . "Company:    {$f['company']}\n"
       . "Email:      {$f['email']}\n"
@@ -107,7 +107,7 @@ if ($mode === 'smtp') {
         $m->Body = $body;
         $sent = $m->send();
     } catch (Throwable $e) {
-        error_log('AI Sutra enquiry SMTP error: ' . $e->getMessage());
+        error_log('FABRIVIA enquiry SMTP error: ' . $e->getMessage());
     }
 } else {
     $from = $config['from_email'] ?? 'no-reply@localhost';
@@ -145,7 +145,7 @@ if (!empty($erp['enabled']) && !empty($erp['url']) && function_exists('curl_init
         $note = "Website enquiry ({$when})\nInterested in: {$f['interest']}\n\n{$f['message']}";
         $call('/api/resource/Comment', ['comment_type' => 'Comment', 'reference_doctype' => 'Lead', 'reference_name' => $res['data']['name'], 'content' => nl2br(htmlspecialchars($note))]);
     } else {
-        error_log('AI Sutra enquiry ERPNext error: HTTP ' . $code);
+        error_log('FABRIVIA enquiry ERPNext error: HTTP ' . $code);
     }
 }
 

@@ -5,114 +5,120 @@ import './styles.css';
 const html = htm.bind(React.createElement);
 
 /* ---------- Content (site copy; the catalogue itself lives in the content store) ---------- */
-const BRAND = 'AI Sutra';
-const TAGLINE = 'The Neural Fabric for Industrial Excellence.';
+const BRAND = 'FABRIVIA';
+const TAGLINE = 'Connecting Processes. Creating Value. Multiplying Growth.';
 const SEGMENTS = [
- { id:'sales', n:'01', name:'Sales', line:'From first lead to a confirmed, funded order', outcome:'Quotes in hours, higher win rate, protected margin', rows:[
+ { id:'sales', n:'01', name:'Sales', line:'From first lead to a confirmed, funded order', outcome:'Quotes in hours, sharper forecasts, protected margin', rows:[
   ['Lead','Leads scattered across calls, WhatsApp, expos and diaries','AI captures, de-duplicates and scores every lead in one CRM','No lead lost; sales time on best-fit buyers'],
   ['Enquiry','Specs arrive as emails and drawings; clarifications drag on','AI agent reads enquiries, extracts specs and flags gaps instantly','Faster response; fewer back-and-forth rounds'],
-  ['Quotation','Excel costing on old rates; quotes take days','Quote engine prices from live BOM, material and labour costs','Quotes out in hours, margin protected'],
+  ['Quotation','Spreadsheet costing on old rates; quotes take days','Quote engine prices from live BOM, material and labour costs','Quotes out in hours, margin protected'],
   ['Negotiation','Discounts given on instinct; revisions lost in email','Version-controlled quotes showing margin impact of every discount','Pricing decided on margin, not pressure'],
-  ['Approval','Approvals chase the MD by phone; deals stall','Rule-based approvals on mobile, with full deal context','Faster sign-off, clear accountability'],
-  ['Sales order & advance','SO re-keyed into ERP; advance checked by hand','Approved quote converts to SO; advance matched automatically','Zero re-entry; production starts on confirmed cash'] ]},
- { id:'execution', n:'02', name:'Execution', line:'From plan to shipped product, on time', outcome:'On-time delivery, higher utilization, less rework', rows:[
-  ['Production plan','Plans built in Excel, reshuffled daily','AI-assisted plan from order book, capacity and due dates','Realistic delivery dates; fewer firefights'],
+  ['Approval','Approvals chase the owner by phone; deals stall','Gated, rule-based approvals on mobile, with full deal context','Faster sign-off, clear accountability'],
+  ['Sales order & advance','Order re-keyed into the ERP; advance checked by hand','Approved quote converts to a sales order; advance matched automatically','Zero re-entry; production starts on confirmed cash'],
+  ['Sales forecast','Targets set on gut feel; the pipeline is seen too late','AI-led sales forecast from pipeline, history and seasonality','Plans built on a number you can trust'] ]},
+ { id:'execution', n:'02', name:'Execution', line:'From design to shipped product, on time', outcome:'On-time delivery, higher utilization, less rework', rows:[
+  ['Design & BOM','Every custom job re-drawn and re-costed from scratch','Design automation reuses proven designs and builds the BOM','New designs out faster; early, accurate cost'],
+  ['Production plan','Plans built in spreadsheets, reshuffled daily','AI-led production forecast and plan from order book, capacity and due dates','Realistic delivery dates; fewer firefights'],
   ['Manpower','Shifts allocated from memory and phone calls','Skill-mapped manpower plan linked to the production plan','Right people on the right jobs; less overtime'],
   ['Resources','Machine load unknown until a job is late','Live machine-load view with bottleneck alerts','Higher utilization; bottlenecks caught early'],
   ['Work orders','Paper job cards; status by walking the floor','Digital work orders with real-time status','Instant WIP visibility for every order'],
   ['Materials','Shortages found at the machine; urgent buying','MRP agent nets BOM against stock and raises requisitions','Fewer stock-outs; no urgent-purchase premium'],
   ['Quality plan','Inspection criteria live in people\'s heads','Quality plan auto-attached to every work order','Consistent quality, first time right'],
-  ['Procurement','RFQs by email; PO follow-ups and GRN matching by hand','Procurement agent runs RFQs, comparison, POs, follow-ups, GRN match','Lower buying cost; materials on time'],
+  ['Procurement','RFQs by email; PO follow-ups and goods-receipt matching by hand','Procurement agent runs RFQs, comparison, POs, follow-ups and receipt matching','Lower buying cost; materials on time'],
   ['Manufacturing','Output, scrap and downtime logged late, if at all','Shop-floor capture of output, scrap and downtime per job','Higher throughput; true cost per job'],
   ['Quality','Inspection on paper; NCRs rarely closed','Digital inspection, NCR and CAPA with photo evidence','Less rework; audit-ready records'],
-  ['Dispatch','Packing list, invoice and e-way bill prepared separately','One-click dispatch documents; customer notified','On-time, error-free dispatch'] ]},
+  ['Dispatch','Packing list, invoice and shipping papers prepared separately','One-click dispatch documents; customer notified','On-time, error-free dispatch'] ]},
  { id:'finance', n:'03', name:'Finance', line:'Cash, costs and profit, visible every day', outcome:'Healthier cash, lower DSO, live P&L', rows:[
-  ['Invoicing','Invoices typed after dispatch; GST errors cause disputes','Dispatch triggers a GST-compliant e-invoice','Invoiced the same day; fewer disputes'],
-  ['Payments','Supplier bills matched to PO and GRN by hand','Invoice agent reads bills, 3-way matches, schedules payment','Accurate payables; supplier trust'],
-  ['Receivables','Collections chased from an Excel ageing','AI collections agent: reminders, promises, escalations','Lower DSO; stronger cash flow'],
+  ['Invoicing','Invoices typed after dispatch; tax errors cause disputes','Dispatch triggers a tax-compliant e-invoice','Invoiced the same day; fewer disputes'],
+  ['Payments','Supplier bills matched to PO and goods receipt by hand','Invoice agent reads bills, 3-way matches, schedules payment','Accurate payables; supplier trust'],
+  ['Receivables','Collections chased from a spreadsheet ageing','AI collections agent: reminders, promises, escalations','Lower DSO; stronger cash flow'],
   ['Accounting','Month-end close takes weeks','Every transaction auto-posts; AI reconciles bank statements','Books closed in days, not weeks'],
   ['Stock management','Book stock rarely matches the store','Live stock by location, batch and age with reorder alerts','Less working capital locked in inventory'],
   ['P&L','Profit known only after the audit','Live P&L by order, product and customer','Decisions on margin, every week'] ]},
  { id:'support', n:'04', name:'Support', line:'After the sale, service becomes a revenue engine', outcome:'Faster resolution, higher uptime, service revenue', rows:[
   ['Installation & commissioning','Site visits planned by phone; reports on paper','Scheduled visits with digital checklists and sign-off','Faster handover; clean start to warranty'],
   ['Service requests','Complaints by phone and WhatsApp; no ticket, no SLA','AI support agent logs, triages and routes every request','Faster resolution; SLAs met'],
-  ['AMC & warranty','Warranty and AMC renewals tracked in Excel','Automatic warranty check; renewal reminders and quotes','Recurring service revenue protected'],
+  ['AMC & warranty','Warranty and AMC renewals tracked in spreadsheets','Automatic warranty check; renewal reminders and quotes','Recurring service revenue protected'],
   ['Preventive maintenance & spares','Breakdowns drive visits; spares are guesswork','PM schedules from machine history; AI spares forecast','Higher customer uptime; spares revenue'] ]},
  { id:'closure', n:'05', name:'Closure', line:'Close every order cleanly, and win the next one', outcome:'Repeat orders, cash released at closure', rows:[
   ['Customer feedback','Feedback is informal and rarely recorded','Automated feedback at delivery and after service, AI-summarized','Voice of the customer drives improvement'],
   ['Order closure','Orders close with loose ends: retention, documents, dues','Closure checklist: dues, documents, retention, sign-off','Cash released; no loose ends'],
   ['Lessons & repeat business','Learnings lost; repeat opportunities missed','Closure insights feed quoting, design and CRM follow-ups','Sharper next quote; more repeat orders'] ]}
 ];
-const PLATFORM = 'AISutra';
-/* AISutra is a trademark: always rendered in exactly this case, never uppercased by styles. */
-const SA = html`<span className="tm">AISutra</span>`;
-const AS = html`<span className="tm">AI Sutra<sup>™</sup></span>`;
-const SATM = html`<span className="tm">AISutra<sup>™</sup></span>`;
-const T = s => typeof s!=='string' ? s : s.split(/(AISutra|AI Sutra)/).map((p,i)=>p==='AISutra' ? html`<span key=${i} className="tm">AISutra</span>` : p==='AI Sutra' ? html`<span key=${i} className="tm">AI Sutra<sup>™</sup></span>` : p);
-const METHOD = 'WEAVE';
-/* WEAVE method: [letter, name, timing, what happens, deliverable, outcome] */
-/* Sanskrit pair for each WEAVE stage, read in order they spell सूत्र (Sutra): [initial, word, transliteration, meaning] */
-const SANS = [
- ['S','समीक्षा','Samiksha','thorough review'],
- ['U','उपाय','Upaya','the right means'],
- ['T','तन्त्र','Tantra','the loom, the framework'],
- ['R','रचना','Rachana','creation, construction'],
- ['A','अभ्युदय','Abhyudaya','rising prosperity']
+const PLATFORM = 'FABRIVIA platform';
+/* FABRIVIA is always written in capitals. In copy it renders as FABRI + VIA, matching the logo. */
+const Brand = ({k}) => html`<span key=${k} className="brand">FABRI<span className="via">VIA</span></span>`;
+const SA = html`<${Brand}/>`;
+const AS = html`<${Brand}/>`;
+const SATM = html`<${Brand}/>`;
+const T = s => typeof s!=='string' ? s : s.split(/(FABRIVIA)/).map((p,i)=>p==='FABRIVIA' ? html`<${Brand} key=${i}/>` : p);
+/* The method, offered in two versions while the founders choose:
+   'robs'  = Review · Optimise · Build · Scale
+   'weave' = WEAVE (Witness, Envision, Assemble, Vitalise, Evolve), mapped to the same story */
+const METHOD_DEFAULT = 'robs';
+const PREVIEW = false;
+const METHOD_COMPARE = typeof location!=='undefined' && /[?&]compare\b/.test(location.search);
+/* [key, name, timing, what happens, deliverable, outcome, colour] */
+const ROBS = [
+ ['R','Review','Weeks 1–6 · Discovery','We review your business and operating procedures, processes, software and data across every function, then refine and align them so they are cohesive, relevant, easy to use, connected and integrated.','A baseline for every function and a three-phase roadmap','One aligned way of working, mapped','var(--teal)'],
+ ['O','Optimise','Phase 1 · 0–6 months','We cut turnaround time across functions: fewer dependencies between teams, faster approvals, stricter gated approvals where risk is high, and procedures people actually follow.','Optimised processes, SOPs and approval paths','Faster turnaround, higher efficiency','var(--gold)'],
+ ['B','Build','Phase 2 · 6–12 months','We build AI agents and process automations that knock repetitive tasks off people’s desks. Teams move from doing everything to reviewing and approving.','AI agents and automations, live dashboards','People review and approve; agents do the rest','var(--pink)'],
+ ['S','Scale','Phase 3 · 12–24 months','We scale output with AI-led models such as sales forecasting, design automation, and production forecasting and planning, and keep extending them against the baseline.','AI-led models and quarterly value reviews','3x–10x performance, same team','var(--violet)']
 ];
 const WEAVE = [
- ['W','Witness','Weeks 1–6 · Discovery','We review your as-is processes, operating procedures, software, IT infrastructure and how data moves between them.','As-is review and a value baseline for every department','The truth, quantified'],
- ['E','Envision','End of Discovery','We consolidate the findings into a three-phase roadmap on AISutra: Stabilise, Build and Scale, with priorities, costs and KPIs.','Roadmap: Stabilise, Build and Scale','A plan worth funding'],
- ['A','Assemble','Months 2–9','Improved processes and SOPs, consolidated software and IT infrastructure, and integrated data and process flow on AISutra.','One connected business on AISutra','Everything typed once'],
- ['V','Vitalise','Months 4–15','Automation and AI agents switched on where the roadmap prioritizes them, with live dashboards and trained teams.','Prioritized automation, live dashboards','Automation where it pays most'],
- ['E','Evolve','Months 12–24','We run, measure and extend AISutra: managed IT ownership, new automations and quarterly value reviews against the baseline.','Quarterly value reviews','Compounding toward 3x–5x']
+ ['W','Witness','Weeks 1–6 · Discovery','We review your business and operating procedures, processes, software and data across every function, and set a baseline for each.','A baseline for every function','The truth, quantified','var(--teal)'],
+ ['E','Envision','End of Discovery','We refine and align the findings into one cohesive, connected way of working, and a roadmap in three phases: Optimise, Build and Scale.','Roadmap: Optimise, Build and Scale','A plan worth funding','var(--teal)'],
+ ['A','Assemble','Optimise · 0–6 months','We cut turnaround time across functions: fewer dependencies, faster approvals, stricter gated approvals where risk is high.','Optimised processes, SOPs and approval paths','Faster turnaround, higher efficiency','var(--gold)'],
+ ['V','Vitalise','Build · 6–12 months','AI agents and process automations take repetitive tasks off people, who move from doing everything to reviewing and approving.','AI agents and automations, live dashboards','People review and approve','var(--pink)'],
+ ['E','Evolve','Scale · 12–24 months','AI-led models such as sales forecasting, design automation, and production forecasting and planning multiply output.','AI-led models and quarterly value reviews','3x–10x performance, same team','var(--violet)']
 ];
 /* Departments: [name, colour, promise, what changes, KPIs we move] */
 const DEPTS = [
  ['Marketing','var(--gold)','Every lead captured, scored and followed up',['Leads from expos, web, calls and WhatsApp land in one CRM','AI scores and routes each lead within minutes','Campaign return visible by product and region'],['Qualified leads','Cost per lead','Response time']],
- ['Sales','var(--pink)','Quotes in hours, margins protected',['Enquiry agent reads specs and drawings','Quote engine prices from live costs','Approvals on mobile, with full deal context'],['Quote turnaround','Win rate','Margin per order']],
- ['Operations','var(--violet)','Plans the factory can keep',['AI-assisted production plan and MRP','Procurement agent runs RFQ to goods receipt','Shop-floor capture of output, scrap and downtime'],['On-time delivery','Utilization','Rework and scrap']],
- ['Finance','var(--teal)','Cash and profit, visible every day',['E-invoice on dispatch; bills read and 3-way matched','Collections agent follows up on every due','Live P&L by order, product and customer'],['Days sales outstanding','Days to close books','Margin visibility']],
+ ['Sales','var(--pink)','Quotes in hours, forecasts you can trust',['Enquiry agent reads specs and drawings','Quote engine prices from live costs, with gated approvals on mobile','AI-led sales forecast from pipeline and history'],['Quote turnaround','Win rate','Forecast accuracy']],
+ ['Operations','var(--violet)','Plans the factory can keep',['AI-led production forecast, plan and MRP','Procurement agent runs RFQ to goods receipt','Shop-floor capture of output, scrap and downtime'],['On-time delivery','Utilization','Turnaround time']],
+ ['Finance','var(--teal)','Cash and profit, visible every day',['E-invoice on dispatch; bills read and 3-way matched','Collections agent follows up on every due','Live P&L by order, product and customer'],['Days sales outstanding','Days to close books','Approval turnaround']],
  ['Service','var(--gold)','After-sales becomes a revenue line',['WhatsApp service desk with AI triage','Warranty, AMC and spares tracked automatically','Preventive maintenance from machine history'],['Customer uptime','SLAs met','Service revenue']],
  ['People','var(--pink)','The right skills, growing with the business',['Skill matrix linked to the production plan','Onboarding, attendance and payroll inputs automated','AI literacy programme so every team uses the tools'],['Time to productivity','Skill coverage','Hours freed from admin']],
- ['Innovation & R&D','var(--violet)','New products and custom designs, faster',['Drawings, BOMs and past jobs searchable as one databank','AI finds reusable designs and estimates cost early','Field and customer feedback flows back into design'],['Design reuse','New-design cycle time','Early cost accuracy']],
- ['Leadership','var(--teal)','Vision turned into a plan everyone works to',['Annual plan cascaded into department targets','One live cockpit: plan versus actual, every week','Agents flag risks before they become surprises'],['Plan-vs-actual visibility','Review cycle time','Decision lead time']]
+ ['Innovation & R&D','var(--violet)','New products and custom designs, faster',['Drawings, BOMs and past jobs searchable as one databank','Design automation reuses proven designs and costs them early','Field and customer feedback flows back into design'],['Design reuse','New-design cycle time','Early cost accuracy']],
+ ['Leadership','var(--teal)','Vision turned into a plan everyone works to',['Annual plan cascaded into function targets','One live cockpit: plan versus actual, every week','Agents flag risks before they become surprises'],['Plan-vs-actual visibility','Review cycle time','Decision lead time']]
 ];
 const GAPS = [
- ['Vision stays in the boardroom','Targets are set once a year and rarely reach daily work on the floor.'],
- ['Systems that do not talk','Tally, Excel, WhatsApp and a half-used ERP. Every hand-off is typed again.'],
- ['Knowledge lives in people','Costing, process know-how and customer history walk out when people do.'],
- ['Numbers arrive too late','Profit, stock and delivery truth surface at month-end, after the damage.'],
- ['Skilled people doing clerical work','Engineers and managers lose hours to chasing, copying and reconciling.'],
- ['Decisions on instinct','Without one version of the truth, every review becomes a debate.']
+ ['Procedures that don\'t fit the work','SOPs are outdated, inconsistent between functions, or ignored because they are hard to follow.'],
+ ['Long turnaround, slow approvals','Work waits in inboxes and on phones; every function depends on another to move.'],
+ ['Systems that do not talk','Spreadsheets, chat apps and a half-used ERP. Every hand-off is typed again.'],
+ ['Skilled people doing repetitive work','Engineers and managers lose hours to chasing, copying and reconciling.'],
+ ['Numbers arrive too late','Sales, stock and delivery truth surface at month-end, after the damage.'],
+ ['Growth means more headcount','Without automation, every new order needs another pair of hands.']
 ];
 const LAYERS = [
- ['Vision & plans','Management\'s vision becomes an annual plan, department targets and weekly measures.','Everyone knows the number they move.'],
- ['People','Roles, skills and approvals designed around the new way of working, with training built in.','Teams that use the system, not work around it.'],
- ['Processes','Every process from lead to closure standardized once and run the same way every time.','Fewer hand-offs, nothing lost between teams.'],
- ['Systems','The ERPNext core, AISutra apps and integrations: one connected flow where data is typed once.','One version of the truth.'],
- ['Data & AI','An enriched databank, and AI agents that act on it while people approve what matters.','Work done faster, decisions made sharper.']
+ ['Vision & plans','Management\'s vision becomes an annual plan, function targets and weekly measures.','Everyone knows the number they move.'],
+ ['People','Roles, skills and gated approvals designed around the new way of working, with training built in.','Teams that review and approve, not chase.'],
+ ['Processes','Business and operating procedures reviewed, refined and aligned across functions: cohesive, relevant and easy to use.','Fewer hand-offs, faster turnaround.'],
+ ['Systems','The FABRIVIA platform on an ERPNext core, with integrations: one connected flow where data is typed once.','One version of the truth.'],
+ ['Data & AI','An enriched databank, AI agents that do the repetitive work, and AI models that forecast and plan.','Work done faster, decisions made sharper.']
 ];
 const OFFER = [
- ['Discovery & roadmap','We review your as-is processes, operating procedures, software and IT systems, and consolidate it all into a three-phase roadmap on AISutra: Stabilise, Build and Scale.','₹2.5 lakh · indicative'],
- ['Ready-made AI & automation','AI chatbots and support agents, custom agents, analytics and insights, and document and knowledge portals, deployed where your roadmap prioritizes them.','Priced after Discovery'],
- ['Department solutions','Finance agents, operations automation, and people and R&D tools, built on AISutra around each department\'s targets.','Priced after Discovery'],
- ['End-to-end IT ownership','Consolidated software, hardware, licences and AI agents on AISutra, run by one accountable partner.','Priced after Discovery']
+ ['Discovery & roadmap','We review, refine and align your business and operating procedures, processes, software and data across every function, and turn them into a roadmap in three phases: Optimise, Build and Scale.','₹2.5 lakh · indicative'],
+ ['Process optimisation','Faster turnaround across functions: fewer dependencies, faster approvals, stricter gated approvals where they matter, and SOPs people actually follow.','Priced after Discovery'],
+ ['AI agents & automation','AI agents and process automations that take repetitive tasks off your people, so they review and approve instead of doing everything.','Priced after Discovery'],
+ ['AI-led scale models','Sales forecasting, design automation, production forecasting and planning, and end-to-end IT ownership on the FABRIVIA platform.','Priced after Discovery']
 ];
 const ENGAGE = [
- ['Discovery','₹2.5 lakh','indicative, fixed scope, about 6 weeks',['Review of as-is processes and operating procedures','Review of software, IT infrastructure and data flow','Value baseline for every department','Roadmap on AISutra: Stabilise, Build and Scale, with cost and expected impact'],true],
- ['Build & roll-out','Scoped to you','priced after Discovery',['Improved processes and SOPs','Consolidated software and IT infrastructure on AISutra','Integrated data and process flow','Automation and AI agents, as prioritized'],false],
- ['Run & grow','Scoped to you','priced after Discovery',['Managed AISutra subscription','End-to-end IT ownership: software, hardware, licences','New agents as the business grows','Quarterly value reviews against the baseline'],false]
+ ['Discovery','₹2.5 lakh','indicative, fixed scope, about 6 weeks',['Review of business and operating procedures across functions','Review of processes, turnaround times and approval paths','Review of software, IT and data flow','Baseline and roadmap: Optimise, Build and Scale, with cost and expected impact'],true],
+ ['Optimise & Build','Scoped to you','priced after Discovery',['Refined, aligned SOPs and processes','Faster, gated approvals','AI agents and process automation, as prioritized','Integrated systems on the FABRIVIA platform'],false],
+ ['Scale & grow','Scoped to you','priced after Discovery',['AI-led sales forecasting, design automation and production planning','Managed FABRIVIA platform subscription','End-to-end IT ownership: software, hardware, licences','Quarterly value reviews against the baseline'],false]
 ];
-const REVIEW = ['As-is processes','Operating procedures (SOPs)','Software in use','IT infrastructure and devices','Data, reports and how they flow','Roles, skills and approvals'];
+const REVIEW = ['Business and operating procedures (SOPs)','Processes and hand-offs across functions','Turnaround times and approval paths','Software, IT and data flow','Repetitive tasks ready for automation','Roles and skills'];
 const HORIZONS = [
- ['Stabilise','0–6 months','Fix the foundations',['Improved processes and SOPs','Quick wins on the most painful steps','Clean masters: customers, items, BOMs'],'var(--gold)'],
- ['Build','6–12 months','Connect the business',['Consolidated software and IT infrastructure on AISutra','Integrated data and process flow, end to end','Role-based homepages and live dashboards'],'var(--pink)'],
- ['Scale','12–24 months','Automate and compound',['Automation and AI agents, as prioritized','Management cockpit and predictive insight','Continuous improvement toward 3x–5x'],'var(--violet)']
+ ['Optimise','0–6 months','Faster, leaner processes',['Processes and SOPs refined and aligned across functions','Turnaround time cut by removing dependencies','Faster approvals, with stricter gated approvals where risk is high'],'var(--gold)'],
+ ['Build','6–12 months','Automate the repetitive',['AI agents and process automation take repetitive tasks off people','Teams move from doing everything to review and approve','Integrated systems: data typed once, flowing end to end'],'var(--pink)'],
+ ['Scale','12–24 months','Multiply output',['AI-led sales forecasting','Design automation','Production forecasting and planning, and more'],'var(--violet)']
 ];
-const LEVERS = ['Improved processes & SOPs','Consolidated software & IT infrastructure','Integrated data & process flow','Automation, as prioritized'];
+const LEVERS = ['Reviewed, refined & aligned procedures','Optimised processes & turnaround','AI agents & automation','AI-led forecasting & planning'];
 const PROMAN = ['ERPNext running across divisions, trimmed to how each one works','Leads synced automatically into the ERP','AI-drafted proposals and quotations','Purchase-invoice automation','Custom approval workflows, such as transport cost control','Knowledge portals for each division','A 90-day AI literacy programme for staff'];
 const TRUST = [
- ['Your data, your ownership','A dedicated instance hosted in India. Export everything, any time.'],
+ ['Your data, your ownership','A dedicated instance, hosted in India or in your region. Export everything, any time.'],
  ['No lock-in','An open-source ERPNext core and standard data formats.'],
  ['Agents act, people approve','Prices, payments and dispatch always pass a human approval. Every action is logged.'],
  ['Right-sized AI','The lightest model that does the job; private or zero-retention models for sensitive steps.'],
@@ -122,17 +128,17 @@ const TRUST = [
 const WHY = [
  ['Operator DNA','35 years of industrial operating leadership, paired with 20+ years of IT delivery and enterprise-AI leadership.'],
  ['Proven on the shop floor','AI-led transformation already running in a multi-division manufacturing group.'],
- ['Reusable IP','Agent templates and playbooks, so your deployment starts from proven patterns.'],
+ ['Reusable IP','Agent templates, AI models and playbooks, so your deployment starts from proven patterns.'],
  ['Outcome-accountable','Phased delivery with milestone-based ROI tracking against an agreed baseline.']
 ];
 const FAQ = [
- ['Where do we start?','With Discovery. We review your as-is processes, operating procedures, software and IT systems, and consolidate the findings into a three-phase roadmap on AISutra: Stabilise, Build and Scale. You decide what to take forward.'],
- ['Do we have to replace our current ERP or Tally?','Not by default. Discovery reviews the software you already use, and we consolidate only where it pays. AISutra runs on an ERPNext core, trimmed to what you need, with a bridge from Tally or other systems so there is no big-bang switch.'],
- ['What does it cost to start?','Discovery is indicatively ₹2.5 lakh for a fixed scope. It ends with a costed roadmap. Everything after it is priced on your specific needs, so you only commit to what the roadmap justifies.'],
- ['How soon will we see results?','Improved processes and SOPs bring the first gains, typically within about 90 days. The overall target is a 3x to 5x productivity improvement over 12 to 24 months, measured against the baseline set in Discovery.'],
- ['Is this only for operations?','No. AISutra covers every department: marketing, sales, operations, finance, service, people, innovation and R&D, and leadership, because the gains come from all of them working as one.'],
- ['Is our data safe with AI?','Your data stays on a dedicated site hosted in India with role-based access. Agents act through approvals, every action is logged, and sensitive steps use private or zero-retention models.'],
- ['Who is this built for?','Manufacturing MSMEs that want to grow output without growing headcount at the same pace, especially equipment and engineered-product manufacturers.']
+ ['Where do we start?','With Discovery. We review your business and operating procedures, processes, software and data across every function, refine and align them, and turn the findings into a roadmap in three phases: Optimise, Build and Scale. You decide what to take forward.'],
+ ['Does automation replace our people?','No. The aim is to multiply output with the team you already have. Agents take on the repetitive tasks, and your people move from doing everything to reviewing and approving, with more time for customers, quality and growth.'],
+ ['Do we have to replace our current ERP or accounting system?','Not by default. Discovery reviews the software you already use, and we consolidate only where it pays. The FABRIVIA platform runs on an ERPNext core, trimmed to what you need, with bridges from Tally or other systems so there is no big-bang switch.'],
+ ['What does it cost to start?','Discovery is indicatively ₹2.5 lakh for a fixed scope, quoted in your currency outside India. It ends with a costed roadmap. Everything after it is priced on your specific needs, so you only commit to what the roadmap justifies.'],
+ ['How soon will we see results?','Optimising processes and turnaround brings the first gains, typically within about 90 days. The overall target is a 3x to 10x performance improvement with the same team over 12 to 24 months, measured against the baseline set in Discovery.'],
+ ['Is our data safe with AI?','Your data stays on a dedicated site, hosted in India or your region, with role-based access. Agents act through approvals, every action is logged, and sensitive steps use private or zero-retention models.'],
+ ['Who is this built for?','MSMEs and growing mid-sized companies anywhere in the world that want to multiply output without growing headcount at the same pace. Our roots are in manufacturing, especially equipment and engineered products.']
 ];
 const CATS = ['All','Platform','AI agent','App','Dashboard','Service'];
 const SEGS = ['Sales','Execution','Finance','Support','Closure','Cross-cycle'];
@@ -141,21 +147,15 @@ const STATUSES = ['In pilot','In build','Planned'];
 /* ---------- Small pieces ---------- */
 const Arrow = () => html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
 const Check = () => html`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="var(--teal)" strokeWidth="1.5"/><path d="M5.5 9.2l2.3 2.3 4.7-5" stroke="var(--teal)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
-const Logo = () => html`<a href="/" className="flex items-center gap-3" aria-label="Home">
-  <${Mark} size=${38}/>
-  <span className="font-display font-extrabold text-[1.05rem] tracking-tight">${AS}</span></a>`;
-/* AI Sutra mark (concept A, Neural Gear): a gear framing a small neural network, with a rising arrow breaking out */
-let markN=0;
+const ASSET = '/brand/';
+const Logo = () => html`<a href="/" className="flex items-center gap-2.5" aria-label="FABRIVIA home">
+  <${Mark} size=${36}/>
+  <span className="wordmark">FABRI<span className="via">VIA</span></span></a>`;
+/* FABRIVIA mark: the woven-thread symbol from the logo. A lighter version is used on dark backgrounds. */
 function Mark({size}){
-  const id=useMemo(()=>'mk'+(++markN),[]);
-  const g='url(#'+id+')';
-  return html`<svg width=${size} height=${size} viewBox="0 0 120 120" aria-hidden="true" className="shrink-0">
-    <defs><linearGradient id=${id} x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="var(--gold)"/><stop offset=".5" stopColor="var(--pink)"/><stop offset="1" stopColor="var(--violet)"/></linearGradient></defs>
-    <g fill=${g}>${[0,90,135,180,225,270,315].map(r=>html`<rect key=${r} x="55.5" y="13" width="9" height="11" rx="2" transform=${'rotate('+r+' 60 60)'}/>`)}</g>
-    <circle cx="60" cy="60" r="34" fill="none" stroke=${g} strokeWidth="8" strokeDasharray="183.9 29.7" transform="rotate(-20 60 60)"/>
-    <path d="M44 72 L56 58 L68 64 L92 30 M81 30 L92 30 L92 41" fill="none" stroke=${g} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
-    <g fill="var(--ink)"><circle cx="44" cy="72" r="5"/><circle cx="56" cy="58" r="5"/><circle cx="68" cy="64" r="5"/></g>
-  </svg>`;
+  return html`<span className="mark shrink-0" style=${{height:size+'px',width:Math.round(size*1.246)+'px'}} aria-hidden="true">
+    <img className="mark-l" src=${ASSET+'fabrivia-mark.png'} alt="" width=${Math.round(size*1.246)} height=${size}/>
+    <img className="mark-d" src=${ASSET+'fabrivia-mark-dark.png'} alt="" width=${Math.round(size*1.246)} height=${size}/></span>`;
 }
 const Eyebrow = ({children}) => html`<p className="mono text-teal">${Array.isArray(children)?children.map(T):T(children)}</p>`;
 const Head = ({eyebrow, title, sub}) => html`<div className="max-w-3xl">
@@ -164,7 +164,7 @@ const Head = ({eyebrow, title, sub}) => html`<div className="max-w-3xl">
   ${sub && html`<p className="text-mute mt-4 text-lg max-w-2xl">${T(sub)}</p>`}</div>`;
 
 /* ---------- Nav ---------- */
-const LINKS = [['Solutions','/solutions'],['AISutra platform','/platform'],['How we work','/how'],['Company','/company']];
+const LINKS = [['Solutions','/solutions'],['Platform','/platform'],['How we work','/how'],['Company','/company']];
 function Nav({route}){
   const [open,setOpen] = useState(false);
   const links = LINKS;
@@ -184,10 +184,11 @@ function Nav({route}){
 
 /* ---------- Hero: outcome-led, with the department lift board ---------- */
 const DRIVERS = [
- ['Optimised & relevant operating procedures','var(--gold)'],
- ['Integrated systems & process flow','var(--violet)'],
- ['AISutra platform','var(--pink)',true],
- ['Digital Transformation','var(--violet)'],
+ ['Reviewed, refined & aligned procedures','var(--teal)'],
+ ['Optimised turnaround & gated approvals','var(--gold)'],
+ ['AI agents & automation','var(--pink)'],
+ ['AI-led forecasting & planning','var(--violet)'],
+ ['FABRIVIA platform','var(--gold)',true],
  ['Enriched databank','var(--teal)']
 ];
 const LIFT = [
@@ -204,14 +205,14 @@ function Hero(){
     <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
       <div className="min-w-0">
         <p className="text-[1.02rem] text-ink font-semibold">${AS}<span className="text-mute font-medium">: ${TAGLINE}</span></p>
-        <h1 className="display font-extrabold text-ink mt-5 text-[clamp(2.1rem,5.2vw,4.2rem)]">Your whole business, woven into <span className="grad-text">one growth engine.</span></h1>
-        <p className="text-mute text-lg mt-6 max-w-xl">We start by understanding how your business runs today: processes, operating procedures, software and IT systems. Then we build a three-phase roadmap on the ${SA} platform: Stabilise, Build and Scale, and lift performance step by step through sharper SOPs, consolidated systems, integrated data and process flow, and automation where it pays most.</p>
+        <h1 className="display font-extrabold text-ink mt-5 text-[clamp(2.1rem,5.2vw,4.2rem)]">Multiply your output, <span className="grad-text">with the team you already have.</span></h1>
+        <p className="text-mute text-lg mt-6 max-w-xl">${AS} helps MSMEs and growing companies around the world multiply performance. We review, refine and align your business and operating procedures across every function, so they are cohesive, relevant, easy to use, connected and integrated. Then we <b className="text-ink">Optimise</b> turnaround, <b className="text-ink">Build</b> AI agents and automation, and <b className="text-ink">Scale</b> output with AI-led forecasting and planning.</p>
         <div className="flex flex-wrap gap-3 mt-8">
           <a href="#contact" className="btn btn-primary">Book a Discovery <${Arrow}/></a>
           <a href="#roadmap" className="btn btn-ghost">See how we start</a>
         </div>
         <dl className="grid grid-cols-3 gap-3 mt-10 max-w-xl">
-          ${[['3x–5x','productivity target'],['~90 days','to first results'],['12–24','months to full impact']].map(k=>html`<div key=${k[1]} className="glass p-4"><dt className="display font-bold text-xl sm:text-2xl grad-text">${k[0]}</dt><dd className="text-mute text-sm mt-1">${k[1]}</dd></div>`)}
+          ${[['3x–10x','performance, same team'],['~90 days','to first results'],['12–24','months to full impact']].map(k=>html`<div key=${k[1]} className="glass p-4"><dt className="display font-bold text-xl sm:text-2xl grad-text">${k[0]}</dt><dd className="text-mute text-sm mt-1">${k[1]}</dd></div>`)}
         </dl>
       </div>
       <div className="glass glow-card p-6 sm:p-7 min-w-0">
@@ -231,7 +232,7 @@ function Hero(){
   </section>`;
 }
 function Strip(){
-  const items=['AISutra platform','Optimised SOPs','Consolidated software & IT','Integrated process flow','Enriched databank','Automation where it pays','Sales growth','Operational excellence','Financial control','Live management cockpit'];
+  const items=['Review','Refine','Align','Optimise','Build','Scale','Faster turnaround','Gated approvals','AI agents','Sales forecasting','Design automation','Production planning','3x–10x, same team'];
   const row = items.concat(items);
   return html`<div className="relative z-[1] border-y border-line overflow-hidden py-4" aria-hidden="true"><div className="marquee">${row.map((t,i)=>html`<span key=${i} className="mono text-mute flex items-center gap-10">${T(t)}<span className="grad-text">◆</span></span>`)}</div></div>`;
 }
@@ -246,7 +247,7 @@ function PageHero({eyebrow,title,sub,children}){
   </section>`;
 }
 
-/* ---------- Why growth stalls: disconnected today, woven together with AISutra ---------- */
+/* ---------- Why growth stalls: disconnected today, connected with FABRIVIA ---------- */
 const NODES = ['Vision','Plans','People','Processes','Systems','Data'];
 const APART = [[86,44],[300,168],[430,58],[84,262],[248,322],[438,290]];
 const WOVEN = [[260,52],[396,116],[396,244],[260,308],[124,244],[124,116]];
@@ -260,23 +261,23 @@ function Gaps(){
     <${Head} eyebrow="Why growth stalls" title="Most businesses don't lack effort. They lose it in the gaps." sub="Between the boardroom and the shop floor, between one system and the next, between what people know and what the business can see."/>
     <div className="grid lg:grid-cols-[1fr_1.05fr] gap-4 mt-10 items-stretch">
       <div className="glass glow-card p-5 sm:p-6 min-w-0 flex flex-col">
-        <div className="flex gap-2" role="group" aria-label="Compare today with AISutra">
+        <div className="flex gap-2" role="group" aria-label="Compare today with FABRIVIA">
           <button className=${'pill '+(!woven?'on':'')} aria-pressed=${!woven} onClick=${()=>pick(false)}>Today</button>
-          <button className=${'pill '+(woven?'on':'')} aria-pressed=${woven} onClick=${()=>pick(true)}>Woven with ${SA}</button>
+          <button className=${'pill '+(woven?'on':'')} aria-pressed=${woven} onClick=${()=>pick(true)}>Connected with ${SA}</button>
         </div>
-        <svg viewBox="0 0 520 360" className="w-full mt-4" role="img" aria-label=${woven?'Vision, plans, people, processes, systems and data connected through AISutra':'Vision, plans, people, processes, systems and data scattered and disconnected'}>
+        <svg viewBox="0 0 520 360" className="w-full mt-4" role="img" aria-label=${woven?'Vision, plans, people, processes, systems and data connected through FABRIVIA':'Vision, plans, people, processes, systems and data scattered and disconnected'}>
           <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stopColor="var(--gold)"/><stop offset=".5" stopColor="var(--pink)"/><stop offset="1" stopColor="var(--violet)"/></linearGradient></defs>
           <g className="fade" style=${{opacity:woven?1:0}}>
             ${WOVEN.map((p,i)=>html`<path key=${'r'+i} d=${'M260 180 L'+p[0]+' '+p[1]} stroke="var(--violet)" strokeWidth="2" className="flow" strokeOpacity=".75" fill="none"/>`)}
             <path d=${'M'+WOVEN.map(p=>p.join(' ')).join(' L')+' Z'} stroke="url(#gg)" strokeWidth="2" fill="none" strokeOpacity=".55"/>
             <circle cx="260" cy="180" r="44" fill="var(--bg2)" stroke="var(--pink)" strokeWidth="2"/>
-            <text x="260" y="186" textAnchor="middle" fill="var(--pink)" style=${{font:'800 16px var(--body)'}}>AISutra</text>
+            <text x="260" y="185" textAnchor="middle" fill="var(--ink)" style=${{font:'800 13.5px Montserrat, var(--body)',letterSpacing:'.02em'}}>FABRI<tspan fill="var(--gold)">VIA</tspan></text>
           </g>
           ${NODES.map((n,i)=>html`<g key=${n} className="node" style=${{transform:'translate('+pos[i][0]+'px,'+pos[i][1]+'px)'}}>
             <rect x="-56" y="-20" width="112" height="40" rx="12" fill="var(--bg2)" stroke=${woven?'var(--teal)':'var(--line)'} strokeDasharray=${woven?'0':'5 5'}/>
             <text y="5" textAnchor="middle" fill=${woven?'var(--ink)':'var(--mute)'} style=${{font:'700 14px var(--body)'}}>${n}</text></g>`)}
         </svg>
-        <p className="text-mute text-sm mt-auto pt-3">${woven?'One ecosystem: every part pulls toward the same vision.':'Disconnected: every part works hard, in a different direction.'}</p>
+        <p className="text-mute text-sm mt-auto pt-3">${woven?'Connected: every function pulls toward the same plan.':'Disconnected: every function works hard, in a different direction.'}</p>
       </div>
       <div className="grid sm:grid-cols-2 gap-3 min-w-0">${GAPS.map((g,i)=>html`<div key=${g[0]} className="glass lift p-5 min-w-0">
         <p className="mono" style=${{color:i%2?'var(--pink)':'var(--gold)'}}>Gap ${String(i+1).padStart(2,'0')}</p>
@@ -285,10 +286,10 @@ function Gaps(){
   </section>`;
 }
 
-/* ---------- Discovery first, then a three-horizon roadmap on AISutra ---------- */
+/* ---------- Discovery first, then a three-phase roadmap: Optimise, Build, Scale ---------- */
 function Roadmap(){
   return html`<section id="roadmap" className="wrap py-20">
-    <${Head} eyebrow="How we start" title="First we understand how your business runs today." sub="Discovery reviews your as-is processes, operating procedures, software and IT systems, and consolidates it all into one roadmap on AISutra, in three phases: Stabilise, Build and Scale. Performance then rises gradually, one proven step at a time."/>
+    <${Head} eyebrow="How we start" title="First we review how your business really runs." sub="Discovery reviews your business and operating procedures, processes, software and data across every function. We refine and align them into one cohesive, easy-to-use way of working, and turn the findings into a roadmap in three phases: Optimise, Build and Scale."/>
     <div className="grid lg:grid-cols-[.8fr_2.2fr] gap-4 mt-10">
       <div className="glass glow-card p-6 min-w-0" style=${{borderColor:'var(--teal)'}}>
         <p className="mono text-teal">Discovery reviews</p>
@@ -303,7 +304,7 @@ function Roadmap(){
       </article>`)}</div>
     </div>
     <div className="glass p-6 sm:p-7 mt-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="display font-bold text-lg text-ink">Performance rises step by step</p><p className="text-mute text-sm">Each step builds on the one before, all on ${SA}.</p></div>
+      <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="display font-bold text-lg text-ink">Performance rises step by step, to <span className="grad-text">3x–10x with the same team</span></p><p className="text-mute text-sm">Each step builds on the one before, all on the ${SA} platform.</p></div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5 items-end">${LEVERS.map((l,i)=>html`<div key=${l} className="flex flex-col gap-2 min-w-0">
         <div className="rounded-2xl" style=${{height:(48+i*30)+'px',background:'var(--grad)',opacity:.35+i*.2}}></div>
         <p className="text-ink font-semibold text-sm"><span className="mono text-mute block">Step ${i+1}</span>${l}</p></div>`)}</div>
@@ -311,10 +312,10 @@ function Roadmap(){
   </section>`;
 }
 
-/* ---------- The AISutra model: five layers on one thread ---------- */
+/* ---------- The FABRIVIA model: five layers on one thread ---------- */
 function Model(){
   return html`<section id="model" className="wrap py-20">
-    <${Head} eyebrow=${'The '+PLATFORM+' model'} title="One integrated business, aligned from vision to data." sub="We work through five layers, in this order. When all five pull in one direction, productivity multiplies instead of adding up."/>
+    <${Head} eyebrow="The FABRIVIA model" title="Connecting processes, from vision to data." sub="We work through five layers, in this order. When all five pull in one direction, performance multiplies instead of adding up."/>
     <div className="relative mt-10">
       <div className="thread hidden sm:block" aria-hidden="true"><i></i></div>
       <ol className="flex flex-col gap-3">${LAYERS.map((l,i)=>html`<li key=${l[0]} className="glass lift p-5 sm:pl-20 relative grid md:grid-cols-[.8fr_1.6fr_1.1fr] gap-x-6 gap-y-2 items-center min-w-0">
@@ -329,29 +330,29 @@ function Model(){
 /* ---------- The automation engine: signals in, three forces, outcomes out ---------- */
 const SIGNALS = ['Leads & enquiries','Orders & drawings','Shop-floor events','Bills & payments','Service calls'];
 const OUTS = [['Sales','Quotes out faster'],['Operations','Delivered on time'],['Finance','Cash visible daily'],['Service','Higher uptime'],['Leadership','One live cockpit']];
-/* The four forces AISutra brings together: [name, colour, role, description, diagram lines] */
+/* The four forces FABRIVIA brings together: [name, colour, role, description, diagram lines] */
 const FORCES = [
- ['Optimised SOPs','var(--gold)','The right way to work','Operating procedures reviewed, simplified and made relevant, so every team runs each process the same, better way.',['Optimised','SOPs']],
- ['Integrated systems & flow','var(--violet)','Everything connected','Consolidated software and IT infrastructure, with data and process flowing end to end, so nothing is typed twice.',['Integrated','systems & flow']],
- ['Enriched databank','var(--teal)','Smarter every day','Orders, drawings, costs, suppliers and service history, cleaned and linked. Every decision draws on the full picture.',['Enriched','databank']],
- ['AI agents & automation','var(--pink)','Work done for you','Agents read, draft, match and follow up where the roadmap prioritizes them. People approve what matters.',['AI agents &','automation']]
+ ['Aligned procedures','var(--gold)','The right way to work','Business and operating procedures reviewed, refined and aligned, so every function runs each process the same, better way.',['Aligned','procedures']],
+ ['Integrated systems & flow','var(--violet)','Everything connected','Consolidated software and IT, with data and process flowing end to end, so nothing is typed twice.',['Integrated','systems & flow']],
+ ['AI-led models','var(--teal)','See what comes next','Sales forecasting, design automation, and production forecasting and planning, built on an enriched databank.',['AI-led','models']],
+ ['AI agents & automation','var(--pink)','Work done for you','Agents read, draft, match and follow up. People review and approve what matters.',['AI agents &','automation']]
 ];
 const SCENARIOS = [
- ['A new enquiry arrives',[['Agent','Enquiry agent reads the email and drawing and extracts the specs'],['Databank','Finds similar past jobs, live material costs and stock'],['AISutra','Quote follows the standard costing SOP, with margin shown'],['Person','Sales head approves on mobile'],['Outcome','Quote goes out the same day']]],
- ['An order is confirmed',[['AISutra','Advance receipt is matched to the sales order'],['Databank','Capacity, BOMs and open purchase orders are checked'],['Agent','Planning and MRP agents schedule the job and raise requisitions'],['Person','Planner approves the plan and the purchase orders'],['Outcome','A delivery date the factory can keep']]],
- ['A supplier bill lands',[['Agent','Invoice agent reads the bill'],['Databank','Matches it to the purchase order and goods receipt'],['AISutra','The entry posts to the books and payment is scheduled'],['Person','Finance approves the payment run'],['Outcome','Accurate payables, books always current']]],
- ['A customer reports a breakdown',[['Agent','Support agent logs the ticket from WhatsApp'],['Databank','Pulls the serial number, warranty and service history'],['AISutra','Service SOP assigns an engineer and reserves the spares'],['Person','Service head confirms the visit'],['Outcome','Faster fix, and failure data feeds quality']]]
+ ['A new enquiry arrives',[['Agent','Enquiry agent reads the email and drawing and extracts the specs'],['Databank','Finds similar past jobs, live material costs and stock'],['Platform','Quote follows the standard costing SOP, with margin shown'],['Person','Sales head approves on mobile'],['Outcome','Quote goes out the same day']]],
+ ['An order is confirmed',[['Platform','Advance receipt is matched to the sales order'],['Databank','Capacity, BOMs and open purchase orders are checked'],['Agent','Planning and MRP agents schedule the job and raise requisitions'],['Person','Planner approves the plan and the purchase orders'],['Outcome','A delivery date the factory can keep']]],
+ ['A supplier bill lands',[['Agent','Invoice agent reads the bill'],['Databank','Matches it to the purchase order and goods receipt'],['Platform','The entry posts to the books and payment is scheduled'],['Person','Finance approves the payment run'],['Outcome','Accurate payables, books always current']]],
+ ['A customer reports a breakdown',[['Agent','Support agent logs the ticket from WhatsApp'],['Databank','Pulls the serial number, warranty and service history'],['Platform','Service SOP assigns an engineer and reserves the spares'],['Person','Service head confirms the visit'],['Outcome','Faster fix, and failure data feeds quality']]]
 ];
-const ACTOR = {Agent:'var(--gold)',Databank:'var(--teal)',AISutra:'var(--violet)',Person:'var(--ink)',Outcome:'var(--pink)'};
-/* Hub-and-satellite layout: AISutra at the centre, four forces around it. All labels sit well inside their circles. */
+const ACTOR = {Agent:'var(--gold)',Databank:'var(--teal)',Platform:'var(--violet)',Person:'var(--ink)',Outcome:'var(--pink)'};
+/* Hub-and-satellite layout: FABRIVIA at the centre, four forces around it. All labels sit well inside their circles. */
 const HUB = [550,250]; const SAT = [[480,110],[620,110],[620,390],[480,390]]; const SR = 64;
 function EngineDiagram(){
   const still = useMemo(()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
   const cy = i => 90+i*80;
   const lp = i => 'M240 '+cy(i)+' C 330 '+cy(i)+', 380 250, 466 250';
   const rp = i => 'M634 250 C 720 250, 770 '+cy(i)+', 860 '+cy(i);
-  const order=[0,1,3,2]; /* SOPs top-left, systems top-right, agents bottom-right, databank bottom-left */
-  return html`<svg viewBox="0 0 1100 500" className="w-full hidden lg:block" role="img" aria-label="Signals from across the business flow into the AISutra platform, where optimised SOPs, integrated systems and flow, an enriched databank and AI agents work together, and come out as outcomes for each department">
+  const order=[0,1,3,2]; /* procedures top-left, systems top-right, agents bottom-right, AI-led models bottom-left */
+  return html`<svg viewBox="0 0 1100 500" className="w-full hidden lg:block" role="img" aria-label="Signals from across the business flow into the FABRIVIA platform, where aligned procedures, integrated systems and flow, AI-led models and AI agents work together, and come out as outcomes for each function">
     <defs>
       <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stopColor="var(--gold)"/><stop offset="1" stopColor="var(--violet)"/></linearGradient>
       <linearGradient id="gr" x1="0" x2="1"><stop offset="0" stopColor="var(--violet)"/><stop offset="1" stopColor="var(--teal)"/></linearGradient>
@@ -381,8 +382,8 @@ function EngineDiagram(){
       <circle cx=${HUB[0]} cy=${HUB[1]} r="84" fill="var(--bg2)" stroke="url(#gb)" strokeWidth="3"/>
     </g>
     <text x=${HUB[0]} y=${HUB[1]-22} textAnchor="middle" fill="var(--mute)" style=${{font:'600 10px var(--mono)',letterSpacing:'.12em'}}>PLATFORM</text>
-    <text x=${HUB[0]} y=${HUB[1]+9} textAnchor="middle" fill="url(#gb)" style=${{font:'800 30px var(--body)',letterSpacing:'-.02em'}}>AISutra</text>
-    <text x=${HUB[0]} y=${HUB[1]+32} textAnchor="middle" fill="var(--mute)" style=${{font:'600 11px var(--body)'}}>Digital Transformation</text>
+    <text x=${HUB[0]} y=${HUB[1]+9} textAnchor="middle" fill="var(--ink)" style=${{font:'800 25px Montserrat, var(--body)',letterSpacing:'.01em'}}>FABRI<tspan fill="var(--gold)">VIA</tspan></text>
+    <text x=${HUB[0]} y=${HUB[1]+32} textAnchor="middle" fill="var(--mute)" style=${{font:'600 11px var(--body)'}}>Connecting processes</text>
   </svg>`;
 }
 function Engine(){
@@ -391,7 +392,7 @@ function Engine(){
   const pick=i=>{ setSc(i); setStep(0); paused.current=false; };
   const steps=SCENARIOS[sc][1];
   return html`<section id="engine" className="wrap py-20">
-    <${Head} eyebrow="The AISutra engine" title="One platform. Every process in sync." sub="Signals from every corner of the business flow into AISutra. Optimised SOPs set the right way to work, integrated systems carry it end to end, the enriched databank keeps it accurate, and AI agents automate where it pays most."/>
+    <${Head} eyebrow="The FABRIVIA engine" title="One platform. Every process in sync." sub="Signals from every function flow into the FABRIVIA platform. Aligned procedures set the right way to work, integrated systems carry it end to end, AI agents take on the repetitive work, and AI-led models forecast what comes next."/>
     <div className="glass glow-card p-4 sm:p-8 mt-10">
       <${EngineDiagram}/>
       <div className="lg:hidden flex flex-col items-center gap-3">
@@ -401,7 +402,7 @@ function Engine(){
         <div className="w-full rounded-2xl border-2 p-5 text-center hub-glow" style=${{borderColor:'var(--pink)',background:'var(--bg2)'}}>
           <p className="mono text-mute">Platform</p>
           <p className="display font-extrabold text-3xl mt-1">${SA}</p>
-          <p className="text-mute text-sm mt-1">Digital Transformation</p>
+          <p className="text-mute text-sm mt-1">Connecting processes</p>
           <div className="grid grid-cols-2 gap-2 mt-4 text-left">${FORCES.map(f=>html`<div key=${f[0]} className="rounded-xl border p-3 min-w-0" style=${{borderColor:f[1],background:'var(--panel)'}}><p className="text-ink font-bold text-sm">${f[0]}</p><p className="text-mute text-xs mt-0.5">${f[2]}</p></div>`)}</div>
         </div>
         <div className="vflow"></div>
@@ -426,7 +427,7 @@ function Engine(){
 function Cycle({active,setActive}){
   const seg = SEGMENTS[active];
   return html`<section id="cycle" className="wrap py-20">
-    <${Head} eyebrow="Your operating cycle" title="Every process, from as-is to business value." sub="Pick a segment to see how each step runs today, what we change with off-the-shelf AI agents and digital transformation, and the outcome it delivers."/>
+    <${Head} eyebrow="Your operating cycle" title="Every process, from as-is to business value." sub="Pick a segment to see how each step runs today, what we change by optimising the process and adding AI agents and AI-led models, and the outcome it delivers."/>
     <div className="flex gap-2 mt-8 overflow-x-auto pb-2" role="tablist">${SEGMENTS.map((s,i)=>html`<button key=${s.id} role="tab" aria-selected=${active===i} className=${'pill '+(active===i?'on':'')} onClick=${()=>setActive(i,true)}>${s.n} ${s.name}</button>`)}</div>
     <div className="glass mt-5 overflow-hidden">
       <div className="p-6 border-b border-line flex flex-wrap items-end justify-between gap-3">
@@ -448,9 +449,9 @@ function Platform(){
   const roles=['MD','Sales','Planning','Stores','Production','Quality','Finance','Service'];
   const [role,setRole]=useState(0);
   const tiles=[['Approvals waiting','Quotes, POs and payments in one queue'],['Orders at risk','Late materials and bottlenecks flagged'],['Cash this week','Receipts due and payables scheduled'],['Agent activity','What the agents did, and what needs you']];
-  const agents=['Lead','Enquiry intake','Quote engine','Planning','MRP','Procurement','Purchase invoice','Collections','Support','Ask-your-ERP'];
+  const agents=['Lead','Enquiry intake','Quote engine','Approval routing','Sales forecast','Design automation','Production planning','MRP','Procurement','Purchase invoice','Collections','Support','Ask-your-ERP'];
   return html`<section id="platform" className="wrap py-20">
-    <${Head} eyebrow=${PLATFORM+" platform"} title="Your team works in one simple application. A proven ERP runs underneath." sub=${PLATFORM+" is the front door: a CRM, role-based homepages, simpler screens, AI agents and dashboards. ERPNext stays as the core engine for transactions and compliance, trimmed to what you need."}/>
+    <${Head} eyebrow="FABRIVIA platform" title="Your team works in one simple application. A proven ERP runs underneath." sub="The FABRIVIA platform is the front door: a CRM, role-based homepages, simpler screens, gated approvals, AI agents, AI-led models and dashboards. ERPNext stays as the core engine for transactions and compliance, trimmed to what you need."/>
     <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mt-10">
       <div className="glass lift p-6 md:col-span-4 min-w-0">
         <p className="mono" style=${{color:'var(--gold)'}}>Role-based homepage</p>
@@ -469,7 +470,7 @@ function Platform(){
       </div>
       <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Core engine</p><h3 className="display font-bold text-xl text-ink mt-2">ERPNext, trimmed</h3><p className="text-mute text-sm mt-2">Selling, buying, stock, manufacturing, quality, accounts and GST. Unused features are hidden, never forked, so upgrades stay clean.</p></div>
       <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Knowledge layer</p><h3 className="display font-bold text-xl text-ink mt-2">AI grounded in your documents</h3><p className="text-mute text-sm mt-2">SOPs, drawings and records become searchable knowledge through retrieval and a knowledge graph.</p></div>
-      <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Integrations</p><h3 className="display font-bold text-xl text-ink mt-2">Connected to how you work</h3><div className="flex flex-wrap gap-2 mt-3">${['GST e-invoice','E-way bill','Bank feeds','WhatsApp','Email','Tally bridge'].map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-mute">${t}</span>`)}</div></div>
+      <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Integrations</p><h3 className="display font-bold text-xl text-ink mt-2">Connected to how you work</h3><div className="flex flex-wrap gap-2 mt-3">${['E-invoicing & tax','Bank feeds','WhatsApp','Email','Tally & accounting bridges','Your existing apps'].map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-mute">${t}</span>`)}</div></div>
       <div className="glass lift p-6 md:col-span-3 min-w-0">
         <p className="mono" style=${{color:'var(--gold)'}}>Management cockpit</p><h3 className="display font-bold text-xl text-ink mt-2">Decide today, not at month-end.</h3>
         <svg viewBox="0 0 400 90" className="w-full mt-4" role="img" aria-label="Illustrative trend line"><path d="M0 70 L50 62 L100 66 L150 48 L200 52 L250 34 L300 30 L350 16 L400 10 L400 90 L0 90 Z" fill="var(--teal)" fillOpacity=".12"/><path d="M0 70 L50 62 L100 66 L150 48 L200 52 L250 34 L300 30 L350 16 L400 10" fill="none" stroke="var(--teal)" strokeWidth="2.5"/><circle cx="400" cy="10" r="4" fill="var(--gold)"/></svg>
@@ -477,7 +478,7 @@ function Platform(){
       </div>
       <div className="glass lift p-6 md:col-span-3 min-w-0">
         <p className="mono text-teal">Niche technology, right-sized</p><h3 className="display font-bold text-xl text-ink mt-2">The lightest technology that delivers the outcome.</h3>
-        <ul className="mt-4 grid sm:grid-cols-2 gap-2 text-sm text-ink">${['No-code / low-code platforms','Right-sized AI models','Knowledge graphs & RAG','Agentic automation','Open-source ERP core','India-hosted client sites'].map(t=>html`<li key=${t} className="flex items-center gap-2"><${Check}/>${t}</li>`)}</ul>
+        <ul className="mt-4 grid sm:grid-cols-2 gap-2 text-sm text-ink">${['No-code / low-code platforms','Right-sized AI models','Forecasting & planning models','Agentic automation','Open-source ERP core','Client sites hosted in your region'].map(t=>html`<li key=${t} className="flex items-center gap-2"><${Check}/>${t}</li>`)}</ul>
       </div>
     </div>
   </section>`;
@@ -528,8 +529,8 @@ const More = ({href,children}) => html`<a href=${href} className="text-teal font
 function Departments({full}){
   return html`<section id="departments" className="wrap py-20">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <${Head} eyebrow="Results by department" title="Every department performs higher. Together." sub=${full?'What changes in each department, and the measures we commit to move against your Discovery baseline.':'Eight departments on one AISutra platform. Each gets improved SOPs, its own screens and measures, and automation where it pays, all pulling toward the same plan.'}/>
-      ${!full && html`<${More} href="/solutions">See every department and process<//>`}
+      <${Head} eyebrow="Results by function" title="Every function performs higher. Together." sub=${full?'What changes in each function, and the measures we commit to move against your Discovery baseline.':'Eight functions on one FABRIVIA platform. Each gets refined, aligned procedures, faster approvals, its own screens and measures, and automation where it pays, all pulling toward the same plan.'}/>
+      ${!full && html`<${More} href="/solutions">See every function and process<//>`}
     </div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">${DEPTS.map(d=>html`<article key=${d[0]} className="glass lift p-6 flex flex-col gap-3 min-w-0">
       <div className="flex items-center gap-2"><i className="inline-block w-2.5 h-2.5 rounded-full" style=${{background:d[1],boxShadow:'0 0 14px '+d[1]}}></i><p className="mono" style=${{color:d[1]}}>${d[0]}</p></div>
@@ -560,11 +561,11 @@ function PlatformTeaser({products, openProduct}){
   return html`<section id="platform-teaser" className="wrap py-20">
     <div className="glass glow-card p-6 sm:p-10 grid lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
       <div className="min-w-0">
-        <${Eyebrow}>The ${SA} platform<//>
+        <${Eyebrow}>The FABRIVIA platform<//>
         <h2 className="display font-bold text-ink mt-4 text-[clamp(1.55rem,3.3vw,2.4rem)]">One simple application for every role. A proven ERP underneath.</h2>
-        <p className="text-mute mt-4">${SA} brings a CRM, role-based homepages, simpler screens, AI agents and live dashboards together, on an ERPNext core trimmed to what you need.</p>
-        <div className="flex flex-wrap gap-2 mt-5">${['Role-based homepages','AI agent layer','Enriched databank','ERPNext core','Management cockpit','WhatsApp & GST integrations'].map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-ink">${t}</span>`)}</div>
-        <div className="mt-7"><a href="/platform" className="btn btn-primary">Explore ${SA} and the catalogue <${Arrow}/></a></div>
+        <p className="text-mute mt-4">The ${SA} platform brings a CRM, role-based homepages, simpler screens, gated approvals, AI agents, AI-led models and live dashboards together, on an ERPNext core trimmed to what you need.</p>
+        <div className="flex flex-wrap gap-2 mt-5">${['Role-based homepages','Gated approvals','AI agent layer','AI-led models','ERPNext core','Management cockpit'].map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-ink">${t}</span>`)}</div>
+        <div className="mt-7"><a href="/platform" className="btn btn-primary">Explore the platform and catalogue <${Arrow}/></a></div>
       </div>
       <div className="flex flex-col gap-3 min-w-0">
         <p className="mono text-mute">From the catalogue</p>
@@ -577,30 +578,33 @@ function PlatformTeaser({products, openProduct}){
   </section>`;
 }
 
-/* ---------- The WEAVE method ---------- */
-function Weave({full}){
+/* ---------- The method: Review · Optimise · Build · Scale, or WEAVE (two options while the founders choose) ---------- */
+function Method({full}){
+  const [v,setV]=useState(()=>{ const m=typeof location!=='undefined'&&location.search.match(/[?&]method=(robs|weave)/); return m?m[1]:METHOD_DEFAULT; });
+  const weave=v==='weave';
+  const steps=weave?WEAVE:ROBS;
+  const cols=weave?'md:grid-cols-5':'md:grid-cols-4';
+  const head=weave
+    ? {eyebrow:'The WEAVE method',title:'Five stages, from the truth to multiplied growth.',sub:'Witness, Envision, Assemble, Vitalise, Evolve. Each stage ends with a visible result, so you decide every next step on evidence.'}
+    : {eyebrow:'How we work',title:'Review. Optimise. Build. Scale.',sub:'Four steps, from an honest review of how you work today to 3x–10x performance with the same team. Each step ends with a visible result, so you decide every next step on evidence.'};
   return html`<section id="method" className="wrap py-20">
+    ${(METHOD_COMPARE||PREVIEW) && html`<div className="glass p-3 mb-6 flex flex-wrap items-center gap-2" style=${{borderColor:'var(--gold)'}} role="group" aria-label="Compare method options">
+      <span className="mono text-mute px-2">Preview: compare method options</span>
+      <button className=${'pill '+(!weave?'on':'')} aria-pressed=${!weave} onClick=${()=>setV('robs')}>Option 1 · Review, Optimise, Build, Scale</button>
+      <button className=${'pill '+(weave?'on':'')} aria-pressed=${weave} onClick=${()=>setV('weave')}>Option 2 · WEAVE</button></div>`}
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="max-w-3xl">
-        <${Head} eyebrow=${'The '+METHOD+' method'} title="Five stages, from the truth to compounding results." sub="Witness, Envision, Assemble, Vitalise, Evolve. Each stage ends with a visible result, so you decide every next step on evidence."/>
-        <p className="text-mute mt-3 text-[.98rem]">In Sanskrit, the same five stages spell <b style=${{color:'var(--violet)'}}>Sutra</b>, the thread: <span style=${{color:'var(--violet)'}}>Samiksha · Upaya · Tantra · Rachana · Abhyudaya</span>.</p>
-      </div>
+      <${Head} eyebrow=${head.eyebrow} title=${head.title} sub=${head.sub}/>
       ${!full && html`<${More} href="/how">The method in detail<//>`}
     </div>
-    <ol className="grid sm:grid-cols-2 md:grid-cols-5 gap-3 mt-10">${WEAVE.map((w,i)=>{ const k=SANS[i]; return html`<li key=${i} className="glass lift p-5 flex flex-col gap-2 min-w-0">
-      <span className="display font-extrabold text-5xl leading-none" style=${{color:'var(--gold)'}} aria-hidden="true">${w[0]}</span>
-      <h3 className="display font-bold text-lg mt-2" style=${{color:'var(--gold)'}}>${w[1]}</h3>
+    <ol className=${'grid sm:grid-cols-2 '+cols+' gap-3 mt-10'}>${steps.map((w,i)=>html`<li key=${v+i} className="glass lift p-5 flex flex-col gap-2 min-w-0" style=${{borderTop:'3px solid '+w[6]}}>
+      <span className="display font-extrabold text-5xl leading-none" style=${{color:w[6]}} aria-hidden="true">${w[0]}</span>
+      <h3 className="display font-bold text-lg mt-2" style=${{color:w[6]}}>${w[1]}</h3>
       <p className="mono text-mute" style=${{fontSize:'.66rem'}}>${w[2]}</p>
       ${full && html`<p className="text-mute text-[.93rem]">${T(w[3])}</p><p className="text-ink text-[.93rem]"><span className="mono block text-mute mb-1">Deliverable</span>${T(w[4])}</p>`}
-      <p className="mt-auto pt-3 border-t border-line text-ink font-semibold text-[.93rem]">${w[5]}</p>
-      <div className="mt-3 pt-4 border-t-2" style=${{borderColor:'var(--violet)'}}>
-        <span className="display font-extrabold text-5xl leading-none block" style=${{color:'var(--violet)'}} aria-hidden="true">${k[0]}</span>
-        <p className="display font-bold text-lg mt-2" style=${{color:'var(--violet)'}} lang="sa">${k[2]}</p>
-        <p className="text-mute text-xs mt-1">${k[3]}</p>
-      </div></li>`; })}</ol>
-    <div className="grid md:grid-cols-5 gap-3 mt-3" aria-hidden="true">
-      <div className="md:col-span-2 rounded-full border border-line px-4 py-2 text-center text-sm text-ink" style=${{background:'var(--panel)'}}>Discovery · ₹2.5 lakh indicative</div>
-      <div className="md:col-span-3 rounded-full border border-line px-4 py-2 text-center text-sm text-mute">Build, run and grow · priced after Discovery</div>
+      <p className="mt-auto pt-3 border-t border-line text-ink font-semibold text-[.93rem]">${w[5]}</p></li>`)}</ol>
+    <div className=${'grid '+cols+' gap-3 mt-3'} aria-hidden="true">
+      <div className=${(weave?'md:col-span-2':'md:col-span-1')+' rounded-full border border-line px-4 py-2 text-center text-sm text-ink'} style=${{background:'var(--panel)'}}>Discovery · ₹2.5 lakh indicative</div>
+      <div className="md:col-span-3 rounded-full border border-line px-4 py-2 text-center text-sm text-mute">Optimise, Build and Scale · priced after Discovery</div>
     </div>
   </section>`;
 }
@@ -619,7 +623,7 @@ function Proof(){
       </article>
       <div className="flex flex-col gap-4 min-w-0">
         ${[1,2].map(n=>html`<div key=${n} className="glass p-6"><p className="display font-bold text-lg text-mute">[Client name]</p><p className="text-mute text-sm mt-2">[One line on the engagement and its result]</p></div>`)}
-        <a href="#contact" className="glass lift p-6 flex-1 flex flex-col justify-center" style=${{borderColor:'var(--teal)'}}><p className="mono text-teal">Early-client programme</p><p className="display font-bold text-lg text-ink mt-2">Your company could be next.</p><p className="text-mute text-sm mt-2">We are welcoming a few early manufacturers, with the founders closely involved in delivery.</p><span className="text-teal font-semibold inline-flex items-center gap-1.5 mt-3">Talk to us <${Arrow}/></span></a>
+        <a href="#contact" className="glass lift p-6 flex-1 flex flex-col justify-center" style=${{borderColor:'var(--teal)'}}><p className="mono text-teal">Early-client programme</p><p className="display font-bold text-lg text-ink mt-2">Your company could be next.</p><p className="text-mute text-sm mt-2">We are welcoming a few early clients, in India and abroad, with the founders closely involved in delivery.</p><span className="text-teal font-semibold inline-flex items-center gap-1.5 mt-3">Talk to us <${Arrow}/></span></a>
       </div>
     </div>
   </section>`;
@@ -650,7 +654,7 @@ function Trust(){
 /* ---------- Ways to engage and pricing ---------- */
 function Engage(){
   return html`<section id="engage" className="wrap py-20">
-    <${Head} eyebrow="Ways to engage" title="Start with a clear price. Commit to the rest on evidence." sub="Discovery has an indicative fixed fee. Everything after it is scoped to your specific needs, from the roadmap Discovery produces."/>
+    <${Head} eyebrow="Ways to engage" title="Start with a clear price. Commit to the rest on evidence." sub="Discovery has an indicative fixed fee. Optimise, Build and Scale are each scoped to your specific needs, from the roadmap Discovery produces."/>
     <div className="grid lg:grid-cols-3 gap-4 mt-10">${ENGAGE.map((e,i)=>html`<article key=${e[0]} className=${'glass p-7 flex flex-col gap-4 min-w-0'+(e[4]?' glow-card':'')} style=${e[4]?{borderColor:'var(--pink)'}:null}>
       <div className="flex items-center justify-between gap-2"><p className="mono" style=${{color:e[4]?'var(--pink)':'var(--mute)'}}>Step ${i+1}</p>${e[4] && html`<span className="text-xs rounded-full px-2.5 py-0.5 font-bold" style=${{background:'var(--grad)',color:'var(--on)'}}>Start here</span>`}</div>
       <h3 className="display font-bold text-2xl text-ink">${e[0]}</h3>
@@ -658,24 +662,24 @@ function Engage(){
       <ul className="flex flex-col gap-2 text-[.95rem] text-ink border-t border-line pt-4">${e[3].map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${T(t)}</span></li>`)}</ul>
       ${e[4] && html`<a href="#contact" className="btn btn-primary justify-center mt-auto">Book a Discovery <${Arrow}/></a>`}
     </article>`)}</div>
-    <p className="text-mute text-sm mt-4">Indicative fee, excluding taxes. The final Discovery scope is confirmed in a short call before we start.</p>
+    <p className="text-mute text-sm mt-4">Indicative fee, excluding taxes; quoted in your currency outside India. The final Discovery scope is confirmed in a short call before we start.</p>
   </section>`;
 }
 function Value(){
   const [team,setTeam]=useState(40); const [growth,setGrowth]=useState(3); const [prod,setProd]=useState(3);
   const trad=Math.round(team*growth), ours=Math.max(team,Math.ceil(team*growth/prod)), saved=trad-ours;
   return html`<section id="value" className="wrap py-20">
-    <${Head} eyebrow="The value math" title="What could a productivity multiple mean for you?" sub="Move the sliders to model your own back office. This is an illustrative scenario, not a forecast; your real numbers come from the Discovery baseline."/>
+    <${Head} eyebrow="The value math" title="What could 3x–10x mean for you?" sub="Move the sliders to model your own back office. This is an illustrative scenario, not a forecast; your real numbers come from the Discovery baseline."/>
     <div className="grid lg:grid-cols-2 gap-4 mt-10">
       <div className="glass p-7 flex flex-col gap-6 min-w-0">
         <label htmlFor="v-team" className="block"><span className="flex justify-between text-ink font-semibold"><span>Back-office and operations support team today</span><span className="font-mono">${team}</span></span><input id="v-team" type="range" min="5" max="200" step="5" value=${team} onChange=${e=>setTeam(+e.target.value)} className="mt-3"/></label>
-        <label htmlFor="v-growth" className="block"><span className="flex justify-between text-ink font-semibold"><span>Revenue growth you are aiming for</span><span className="font-mono">${growth}x</span></span><input id="v-growth" type="range" min="1.5" max="5" step="0.5" value=${growth} onChange=${e=>setGrowth(+e.target.value)} className="mt-3"/></label>
-        <label htmlFor="v-prod" className="block"><span className="flex justify-between text-ink font-semibold"><span>Productivity multiple achieved</span><span className="font-mono">${prod}x</span></span><input id="v-prod" type="range" min="1.5" max="5" step="0.5" value=${prod} onChange=${e=>setProd(+e.target.value)} className="mt-3"/></label>
+        <label htmlFor="v-growth" className="block"><span className="flex justify-between text-ink font-semibold"><span>Revenue growth you are aiming for</span><span className="font-mono">${growth}x</span></span><input id="v-growth" type="range" min="1.5" max="10" step="0.5" value=${growth} onChange=${e=>setGrowth(+e.target.value)} className="mt-3"/></label>
+        <label htmlFor="v-prod" className="block"><span className="flex justify-between text-ink font-semibold"><span>Performance multiple achieved</span><span className="font-mono">${prod}x</span></span><input id="v-prod" type="range" min="1.5" max="10" step="0.5" value=${prod} onChange=${e=>setProd(+e.target.value)} className="mt-3"/></label>
       </div>
       <div className="glass p-7 min-w-0">
         <p className="mono text-mute">Team needed at ${growth}x revenue</p>
         <div className="mt-5"><div className="flex justify-between text-sm text-mute"><span>Traditional: team grows with revenue</span><span className="font-mono text-ink">${trad} people</span></div><div className="bar mt-2" style=${{height:14}}><i style=${{width:'100%',background:'var(--mute)'}}></i></div></div>
-        <div className="mt-5"><div className="flex justify-between text-sm text-mute"><span>AI-operated, at ${prod}x productivity</span><span className="font-mono text-ink">${ours} people</span></div><div className="bar mt-2" style=${{height:14}}><i style=${{width:Math.max(4,ours/trad*100)+'%',background:'var(--gold)'}}></i></div></div>
+        <div className="mt-5"><div className="flex justify-between text-sm text-mute"><span>With FABRIVIA, at ${prod}x performance</span><span className="font-mono text-ink">${ours} people</span></div><div className="bar mt-2" style=${{height:14}}><i style=${{width:Math.max(4,ours/trad*100)+'%',background:'var(--gold)'}}></i></div></div>
         <div className="mt-8 pt-6 border-t border-line flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="display font-extrabold text-5xl text-teal">${saved}</span><span className="text-ink">roles of capacity you would not need to hire</span></div>
         <p className="text-mute text-sm mt-3">Assumes the team would otherwise grow in line with revenue and that you keep your current team.</p>
       </div>
@@ -738,8 +742,8 @@ function Contact({interest, setInterest, products, site}){
     <div className="glass p-6 sm:p-10 grid lg:grid-cols-[.9fr_1.1fr] gap-10">
       <div className="min-w-0">
         <${Eyebrow}>Start with Discovery<//>
-        <h2 className="display font-extrabold text-ink mt-4 text-[clamp(2rem,4.4vw,3.4rem)]">Let's find <span className="grad-text">your 3x.</span></h2>
-        <p className="text-mute mt-4 max-w-md">Tell us where your business slows down. We will set up an executive conversation and confirm the scope of a fixed-fee Discovery.</p>
+        <h2 className="display font-extrabold text-ink mt-4 text-[clamp(2rem,4.4vw,3.4rem)]">Let's find <span className="grad-text">your 3x–10x.</span></h2>
+        <p className="text-mute mt-4 max-w-md">Tell us where your business slows down. We will set up an executive conversation and confirm the scope of a fixed-fee Discovery, wherever you are.</p>
         <dl className="mt-8 flex flex-col gap-3 text-ink">
           ${site.email && html`<div><dt className="mono text-mute">Email</dt><dd>${/@/.test(site.email)&&!/\[/.test(site.email)?html`<a className="text-ink hover:text-teal" href=${'mailto:'+site.email}>${site.email}</a>`:site.email}</dd></div>`}
           ${site.phone && html`<div><dt className="mono text-mute">Phone</dt><dd>${/\d{6}/.test(site.phone.replace(/\D/g,''))?html`<a className="text-ink hover:text-teal" href=${'tel:'+site.phone.replace(/[^\d+]/g,'')}>${site.phone}</a>`:site.phone}</dd></div>`}
@@ -758,7 +762,7 @@ function Contact({interest, setInterest, products, site}){
           <option value="Something else">Something else</option></select>
         <textarea id="c-message" className="field sm:col-span-2" rows="4" placeholder="Where does your business slow down today?" value=${f.message} onChange=${set('message')} aria-label="Message"></textarea>
         <div className="hp" aria-hidden="true"><label>Website<input tabIndex="-1" autoComplete="off" value=${f.website} onChange=${set('website')}/></label></div>
-        <label className="sm:col-span-2 flex items-start gap-3 text-sm text-mute"><input id="c-consent" type="checkbox" required checked=${f.consent} onChange=${set('consent')} className="mt-1"/><span>I agree that AI Sutra may use these details to respond to my enquiry, as described in the <a href="/privacy" className="text-teal underline">privacy policy</a>.</span></label>
+        <label className="sm:col-span-2 flex items-start gap-3 text-sm text-mute"><input id="c-consent" type="checkbox" required checked=${f.consent} onChange=${set('consent')} className="mt-1"/><span>I agree that FABRIVIA may use these details to respond to my enquiry, as described in the <a href="/privacy" className="text-teal underline">privacy policy</a>.</span></label>
         <div className="sm:col-span-2 flex flex-wrap items-center gap-4"><button id="c-send" type="submit" className="btn btn-primary">${state==='saving'?'Sending…':'Send enquiry'} <${Arrow}/></button>${msg && html`<p className=${state==='sent'?'text-teal':'text-mute'} role="status">${msg}</p>`}</div>
       </form>
     </div>
@@ -766,19 +770,19 @@ function Contact({interest, setInterest, products, site}){
 }
 function Footer(){
   return html`<footer className="wrap pb-12 pt-4"><div className="border-t border-line pt-8 grid md:grid-cols-[1.2fr_1fr_auto] gap-6 items-start">
-    <div><${Logo}/><p className="text-ink text-sm mt-3 max-w-sm font-semibold">${TAGLINE}</p><p className="text-mute text-sm mt-1 max-w-sm">Digital Transformation and AI that make every department of a manufacturing business work as one. Powered by ${SATM}.</p><p className="text-mute text-xs mt-2">AI Sutra™ and AISutra™ are trademarks of [Company legal name].</p></div>
+    <div><${Logo}/><p className="text-ink text-sm mt-3 max-w-sm font-semibold">${TAGLINE}</p><p className="text-mute text-sm mt-1 max-w-sm">Process excellence and AI that help MSMEs and growing companies multiply output with the same team, on the ${SA} platform.</p></div>
     <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer">${[['Home','/']].concat(LINKS).concat([['Contact','#contact'],['Privacy','/privacy']]).map(l=>html`<a key=${l[1]} href=${l[1]} className="navlink">${T(l[0])}</a>`)}</nav>
     <p className="text-mute text-sm">© 2026 ${AS}</p></div></footer>`;
 }
 
 /* ---------- App ---------- */
 const META = {
-  '/': ['AI Sutra | The Neural Fabric for Industrial Excellence','AI Sutra helps manufacturing businesses lift performance across every department, starting with a Discovery of how the business runs today and a roadmap on the AISutra platform.'],
-  '/solutions': ['Solutions by department | AI Sutra','What changes in marketing, sales, operations, finance, service, people, R&D and leadership, and how each process moves from as-is to measurable value.'],
-  '/platform': ['AISutra platform and product catalogue | AI Sutra','The AISutra platform: role-based apps, AI agents and an enriched databank on an ERPNext core. Browse the product catalogue.'],
-  '/how': ['How we work: Discovery, roadmap and the WEAVE method | AI Sutra','Discovery from ₹2.5 lakh (indicative), a three-phase roadmap (Stabilise, Build, Scale) and the WEAVE method for compounding results.'],
-  '/company': ['Company and leadership | AI Sutra','AI Sutra is founded by an industrialist and a technologist, with Proman Group as client zero.'],
-  '/privacy': ['Privacy policy | AI Sutra','How AI Sutra collects, uses and protects personal data shared through this website.']
+  '/': ['FABRIVIA | Connecting Processes. Creating Value. Multiplying Growth.','FABRIVIA helps MSMEs and growing companies worldwide multiply performance: review and align procedures, optimise turnaround, build AI agents and scale with AI-led models. 3x–10x with the same team.'],
+  '/solutions': ['Solutions by function | FABRIVIA','What changes in marketing, sales, operations, finance, service, people, R&D and leadership, and how each process moves from as-is to measurable value.'],
+  '/platform': ['FABRIVIA platform and product catalogue','The FABRIVIA platform: role-based apps, gated approvals, AI agents and AI-led models on an ERPNext core. Browse the product catalogue.'],
+  '/how': ['How we work: Review, Optimise, Build, Scale | FABRIVIA','Discovery from ₹2.5 lakh (indicative), then a three-phase roadmap: Optimise turnaround, Build AI agents and automation, Scale with AI-led models.'],
+  '/company': ['Company and leadership | FABRIVIA','FABRIVIA is founded by an industrialist and a technologist, with Proman Group as client zero.'],
+  '/privacy': ['Privacy policy | FABRIVIA','How FABRIVIA collects, uses and protects personal data shared through this website.']
 };
 const ROUTES = Object.keys(META);
 const normPath = p => { p=(p||'/').replace(/\/index\.html$/,'').replace(/\/+$/,''); return p===''?'/':p; };
@@ -800,7 +804,7 @@ function Privacy(){
   return html`<section className="wrap py-16"><div className="max-w-3xl text-mute leading-relaxed flex flex-col gap-3">
     <${Eyebrow}>Privacy policy<//>
     <h1 className="display font-extrabold text-ink text-[clamp(2rem,4.4vw,3rem)] mt-3">How we handle your information</h1>
-    <p>Last updated: [date]. This policy explains how [Company legal name] ("AI Sutra", "we") collects and uses personal data shared through this website, in line with India's Digital Personal Data Protection Act, 2023.</p>
+    <p>Last updated: [date]. This policy explains how [Company legal name] ("FABRIVIA", "we") collects and uses personal data shared through this website, in line with India's Digital Personal Data Protection Act, 2023 and other data-protection laws that apply to you.</p>
     <${H}>What we collect<//>
     <p>Only what you type into our enquiry form: your name, company, work email, phone number (optional), the product or service you are interested in, and your message. We also keep the date and time of the enquiry and the page you sent it from. The website does not use advertising or tracking cookies.</p>
     <${H}>Why we use it<//>
@@ -845,11 +849,11 @@ function App(){
   useEffect(()=>{ setMeta(route); },[route]);
   const contact=html`<${Contact} interest=${interest} setInterest=${setInterest} products=${products} site=${site}/>`;
   const pages={
-    '/': html`<${React.Fragment}><${Hero}/><${Strip}/><${Gaps}/><${Roadmap}/><${Model}/><${Engine}/><${Departments}/><${Offer}/><${PlatformTeaser} products=${products} openProduct=${setModal}/><${Weave}/><${Proof}/><${Leaders}/><${Trust}/><${Engage}/><${Faq}/>${contact}<//>`,
-    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every department, every process, <span className="grad-text">one engine.</span>`} sub="What changes in each department, and how each step of your operating cycle moves from how it runs today to measurable business value."/><${Departments} full=${true}/><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
-    '/platform': html`<${React.Fragment}><${PageHero} eyebrow=${SA} title=${html`The platform that weaves <span className="grad-text">your business into one.</span>`} sub=${PLATFORM+' combines a simple application for every role, an AI agent layer and an enriched databank on a proven ERPNext core. Deploy one product at a time, or the whole platform.'}/><${Platform}/><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/>${contact}<//>`,
-    '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From the truth to <span className="grad-text">compounding results.</span>`} sub=${'The '+METHOD+' method takes you from an honest view of how the business runs to a 3x–5x productivity lift, one evidence-backed stage at a time.'}/><${Roadmap}/><${Weave} full=${true}/><${Engage}/><${Value}/><${Faq}/>${contact}<//>`,
-    '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="AI Sutra was founded by an industrialist and a technologist to bring enterprise-grade Digital Transformation and AI to manufacturing businesses. The Neural Fabric for Industrial Excellence."/><${Company}/><${Proof}/><${Trust}/>${contact}<//>`,
+    '/': html`<${React.Fragment}><${Hero}/><${Strip}/><${Gaps}/><${Roadmap}/><${Model}/><${Engine}/><${Departments}/><${Offer}/><${PlatformTeaser} products=${products} openProduct=${setModal}/><${Method}/><${Proof}/><${Leaders}/><${Trust}/><${Engage}/><${Faq}/>${contact}<//>`,
+    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, and how each step of your operating cycle moves from how it runs today to measurable business value."/><${Departments} full=${true}/><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
+    '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform combines a simple application for every role, gated approvals, an AI agent layer, AI-led models and an enriched databank on a proven ERPNext core. Deploy one product at a time, or the whole platform."/><${Platform}/><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/>${contact}<//>`,
+    '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="Review, refine and align, then Optimise, Build and Scale: a 3x–10x performance lift with the same team, one evidence-backed step at a time."/><${Roadmap}/><${Method} full=${true}/><${Engage}/><${Value}/><${Faq}/>${contact}<//>`,
+    '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Proof}/><${Trust}/>${contact}<//>`,
     '/privacy': html`<${Privacy}/>`
   };
   const page=pages[route]||pages['/'];
