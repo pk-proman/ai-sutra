@@ -544,6 +544,47 @@ function Offer(){
   </section>`;
 }
 
+/* ---------- ERPNext: the open-source ERP core, highlighted on the Solutions page ---------- */
+const ERP_MODULES = [
+ ['Selling & CRM','Leads, quotations, sales orders, pricing'],
+ ['Buying','Supplier RFQs, purchase orders, receipts'],
+ ['Stock & warehouse','Batches, serials, locations, reorder levels'],
+ ['Manufacturing','BOMs, work orders, job cards, MRP'],
+ ['Quality','Inspections, NCRs, quality procedures'],
+ ['Accounting & tax','Ledgers, invoicing, payments, tax compliance'],
+ ['Projects','Project jobs, timesheets, costing'],
+ ['Assets & maintenance','Asset register, depreciation, maintenance schedules'],
+ ['HR & payroll','Employees, attendance, leave, payroll inputs'],
+ ['Service & support','Tickets, warranty, maintenance visits']
+];
+const ERP_WHY = [
+ ['Open source, no licence fees','You pay for the work that fits it to your business, not per-user licences.'],
+ ['Integrated with the FABRIVIA platform','FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ read and write the same live data, so nothing is typed twice.'],
+ ['Trimmed to how you work','Only the modules and fields you need are switched on. Unused features are hidden, never forked, so upgrades stay clean.'],
+ ['Your data, your ownership','A dedicated instance hosted in India or your region, with full export at any time.']
+];
+function ErpCore(){
+  return html`<section id="erpnext" className="wrap py-12">
+    <div className="glass glow-card p-6 sm:p-10" style=${{borderColor:'var(--gold)'}}>
+      <div className="grid lg:grid-cols-[1fr_1.1fr] gap-8 items-start">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2"><span className="text-xs rounded-full px-2.5 py-0.5 font-bold" style=${{background:'var(--grad)',color:'var(--on)'}}>Included</span><p className="mono text-teal">Open-source ERP core</p></div>
+          <h2 className="display font-extrabold text-ink mt-4 text-[clamp(1.75rem,3.6vw,2.7rem)]"><span className="grad-text">ERPNext</span>, built in and connected to the ${SA} platform.</h2>
+          <p className="text-mute mt-4 text-lg">A complete, proven open-source ERP with every module a growing company needs, running underneath the FABRIVIA platform. Your teams work in simple screens and AI agents; ERPNext keeps the books, stock and compliance right.</p>
+          <ul className="mt-6 flex flex-col gap-3">${ERP_WHY.map(w=>html`<li key=${w[0]} className="flex gap-3"><span className="shrink-0 mt-0.5"><${Check}/></span><div><p className="text-ink font-semibold">${w[0]}</p><p className="text-mute text-[.95rem]">${w[1]}</p></div></li>`)}</ul>
+        </div>
+        <div className="min-w-0">
+          <p className="mono text-mute">Modules, all integrated</p>
+          <div className="grid sm:grid-cols-2 gap-3 mt-4">${ERP_MODULES.map((m,i)=>html`<div key=${m[0]} className="rounded-2xl border border-line p-4 min-w-0" style=${{background:'var(--panel)'}}>
+            <p className="text-ink font-bold flex items-center gap-2"><i className="inline-block w-2 h-2 rounded-full shrink-0" style=${{background:['var(--gold)','var(--pink)','var(--violet)','var(--teal)'][i%4]}}></i>${m[0]}</p>
+            <p className="text-mute text-sm mt-1">${m[1]}</p></div>`)}</div>
+          <p className="text-mute text-xs mt-3">ERPNext is open-source software by Frappe Technologies; FABRIVIA implements, integrates and supports it.</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 /* ---------- FABRIVIA products: FAB-Agent, FAB-OrgTwin, FAB-Sales ---------- */
 const FAB = [
  { id:'FAB-Agent', short:'Agent', color:'var(--gold)', tag:'Workflow automation', line:'Automate workflows, multi-step processes and repetitive tasks, in a few clicks.', points:[
@@ -868,7 +909,7 @@ function App(){
   const contact=html`<${Contact} interest=${interest} setInterest=${setInterest} products=${products} site=${site}/>`;
   const pages={
     '/': html`<${React.Fragment}><${Hero}/><${Strip}/><${Gaps}/><${Roadmap}/><${Model}/><${Engine}/><${Departments}/><${Offer}/><${PlatformTeaser} products=${products} openProduct=${setModal}/><${Method}/><${Proof}/><${Leaders}/><${Trust}/><${Engage}/><${Faq}/>${contact}<//>`,
-    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, and how each step of your operating cycle moves from how it runs today to measurable business value."/><${Departments} full=${true}/><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
+    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, how each step of your operating cycle moves from how it runs today to measurable business value, and the ERPNext core that runs underneath."/><${ErpCore}/><${Departments} full=${true}/><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
     '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${FabProducts} enquire=${enquire}/><${Platform}/><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/>${contact}<//>`,
     '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="The WEAVE method: review, refine and align, then Optimise, Build and Scale, for a 3x–10x performance lift with the same team, one evidence-backed stage at a time."/><${Roadmap}/><${Method} full=${true}/><${Engage}/><${Value}/><${Faq}/>${contact}<//>`,
     '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Proof}/><${Trust}/>${contact}<//>`,
