@@ -52,19 +52,7 @@ const SA = html`<${Brand}/>`;
 const AS = html`<${Brand}/>`;
 const SATM = html`<${Brand}/>`;
 const T = s => typeof s!=='string' ? s : s.split(/(FABRIVIA)/).map((p,i)=>p==='FABRIVIA' ? html`<${Brand} key=${i}/>` : p);
-/* The method, offered in two versions while the founders choose:
-   'robs'  = Review · Optimise · Build · Scale
-   'weave' = WEAVE (Witness, Envision, Assemble, Vitalise, Evolve), mapped to the same story */
-const METHOD_DEFAULT = 'robs';
-const PREVIEW = false;
-const METHOD_COMPARE = typeof location!=='undefined' && /[?&]compare\b/.test(location.search);
-/* [key, name, timing, what happens, deliverable, outcome, colour] */
-const ROBS = [
- ['R','Review','Weeks 1–6 · Discovery','We review your business and operating procedures, processes, software and data across every function, then refine and align them so they are cohesive, relevant, easy to use, connected and integrated.','A baseline for every function and a three-phase roadmap','One aligned way of working, mapped','var(--teal)'],
- ['O','Optimise','Phase 1 · 0–6 months','We cut turnaround time across functions: fewer dependencies between teams, faster approvals, stricter gated approvals where risk is high, and procedures people actually follow.','Optimised processes, SOPs and approval paths','Faster turnaround, higher efficiency','var(--gold)'],
- ['B','Build','Phase 2 · 6–12 months','We build AI agents and process automations that knock repetitive tasks off people’s desks. Teams move from doing everything to reviewing and approving.','AI agents and automations, live dashboards','People review and approve; agents do the rest','var(--pink)'],
- ['S','Scale','Phase 3 · 12–24 months','We scale output with AI-led models such as sales forecasting, design automation, and production forecasting and planning, and keep extending them against the baseline.','AI-led models and quarterly value reviews','3x–10x performance, same team','var(--violet)']
-];
+/* The WEAVE method: [letter, name, timing, what happens, deliverable, outcome, colour] */
 const WEAVE = [
  ['W','Witness','Weeks 1–6 · Discovery','We review your business and operating procedures, processes, software and data across every function, and set a baseline for each.','A baseline for every function','The truth, quantified','var(--teal)'],
  ['E','Envision','End of Discovery','We refine and align the findings into one cohesive, connected way of working, and a roadmap in three phases: Optimise, Build and Scale.','Roadmap: Optimise, Build and Scale','A plan worth funding','var(--teal)'],
@@ -578,32 +566,21 @@ function PlatformTeaser({products, openProduct}){
   </section>`;
 }
 
-/* ---------- The method: Review · Optimise · Build · Scale, or WEAVE (two options while the founders choose) ---------- */
+/* ---------- The WEAVE method ---------- */
 function Method({full}){
-  const [v,setV]=useState(()=>{ const m=typeof location!=='undefined'&&location.search.match(/[?&]method=(robs|weave)/); return m?m[1]:METHOD_DEFAULT; });
-  const weave=v==='weave';
-  const steps=weave?WEAVE:ROBS;
-  const cols=weave?'md:grid-cols-5':'md:grid-cols-4';
-  const head=weave
-    ? {eyebrow:'The WEAVE method',title:'Five stages, from the truth to multiplied growth.',sub:'Witness, Envision, Assemble, Vitalise, Evolve. Each stage ends with a visible result, so you decide every next step on evidence.'}
-    : {eyebrow:'How we work',title:'Review. Optimise. Build. Scale.',sub:'Four steps, from an honest review of how you work today to 3x–10x performance with the same team. Each step ends with a visible result, so you decide every next step on evidence.'};
   return html`<section id="method" className="wrap py-20">
-    ${(METHOD_COMPARE||PREVIEW) && html`<div className="glass p-3 mb-6 flex flex-wrap items-center gap-2" style=${{borderColor:'var(--gold)'}} role="group" aria-label="Compare method options">
-      <span className="mono text-mute px-2">Preview: compare method options</span>
-      <button className=${'pill '+(!weave?'on':'')} aria-pressed=${!weave} onClick=${()=>setV('robs')}>Option 1 · Review, Optimise, Build, Scale</button>
-      <button className=${'pill '+(weave?'on':'')} aria-pressed=${weave} onClick=${()=>setV('weave')}>Option 2 · WEAVE</button></div>`}
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <${Head} eyebrow=${head.eyebrow} title=${head.title} sub=${head.sub}/>
+      <${Head} eyebrow="The WEAVE method" title="Five stages, from the truth to multiplied growth." sub="Witness, Envision, Assemble, Vitalise, Evolve. Review, refine and align first; then Optimise, Build and Scale. Each stage ends with a visible result, so you decide every next step on evidence."/>
       ${!full && html`<${More} href="/how">The method in detail<//>`}
     </div>
-    <ol className=${'grid sm:grid-cols-2 '+cols+' gap-3 mt-10'}>${steps.map((w,i)=>html`<li key=${v+i} className="glass lift p-5 flex flex-col gap-2 min-w-0" style=${{borderTop:'3px solid '+w[6]}}>
+    <ol className="grid sm:grid-cols-2 md:grid-cols-5 gap-3 mt-10">${WEAVE.map((w,i)=>html`<li key=${i} className="glass lift p-5 flex flex-col gap-2 min-w-0" style=${{borderTop:'3px solid '+w[6]}}>
       <span className="display font-extrabold text-5xl leading-none" style=${{color:w[6]}} aria-hidden="true">${w[0]}</span>
       <h3 className="display font-bold text-lg mt-2" style=${{color:w[6]}}>${w[1]}</h3>
       <p className="mono text-mute" style=${{fontSize:'.66rem'}}>${w[2]}</p>
       ${full && html`<p className="text-mute text-[.93rem]">${T(w[3])}</p><p className="text-ink text-[.93rem]"><span className="mono block text-mute mb-1">Deliverable</span>${T(w[4])}</p>`}
       <p className="mt-auto pt-3 border-t border-line text-ink font-semibold text-[.93rem]">${w[5]}</p></li>`)}</ol>
-    <div className=${'grid '+cols+' gap-3 mt-3'} aria-hidden="true">
-      <div className=${(weave?'md:col-span-2':'md:col-span-1')+' rounded-full border border-line px-4 py-2 text-center text-sm text-ink'} style=${{background:'var(--panel)'}}>Discovery · ₹2.5 lakh indicative</div>
+    <div className="grid md:grid-cols-5 gap-3 mt-3" aria-hidden="true">
+      <div className="md:col-span-2 rounded-full border border-line px-4 py-2 text-center text-sm text-ink" style=${{background:'var(--panel)'}}>Discovery · ₹2.5 lakh indicative</div>
       <div className="md:col-span-3 rounded-full border border-line px-4 py-2 text-center text-sm text-mute">Optimise, Build and Scale · priced after Discovery</div>
     </div>
   </section>`;
@@ -781,7 +758,7 @@ const META = {
   '/': ['FABRIVIA | Connecting Processes. Creating Value. Multiplying Growth.','FABRIVIA helps MSMEs and growing companies worldwide multiply performance: review and align procedures, optimise turnaround, build AI agents and scale with AI-led models. 3x–10x with the same team.'],
   '/solutions': ['Solutions by function | FABRIVIA','What changes in marketing, sales, operations, finance, service, people, R&D and leadership, and how each process moves from as-is to measurable value.'],
   '/platform': ['FABRIVIA platform and product catalogue','The FABRIVIA platform: role-based apps, gated approvals, AI agents and AI-led models on an ERPNext core. Browse the product catalogue.'],
-  '/how': ['How we work: Review, Optimise, Build, Scale | FABRIVIA','Discovery from ₹2.5 lakh (indicative), then a three-phase roadmap: Optimise turnaround, Build AI agents and automation, Scale with AI-led models.'],
+  '/how': ['How we work: the WEAVE method | FABRIVIA','Discovery from ₹2.5 lakh (indicative), then the WEAVE method: review and align, then Optimise turnaround, Build AI agents and automation, and Scale with AI-led models.'],
   '/company': ['Company and leadership | FABRIVIA','FABRIVIA is founded by an industrialist and a technologist, with Proman Group as client zero.'],
   '/privacy': ['Privacy policy | FABRIVIA','How FABRIVIA collects, uses and protects personal data shared through this website.']
 };
@@ -853,7 +830,7 @@ function App(){
     '/': html`<${React.Fragment}><${Hero}/><${Strip}/><${Gaps}/><${Roadmap}/><${Model}/><${Engine}/><${Departments}/><${Offer}/><${PlatformTeaser} products=${products} openProduct=${setModal}/><${Method}/><${Proof}/><${Leaders}/><${Trust}/><${Engage}/><${Faq}/>${contact}<//>`,
     '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, and how each step of your operating cycle moves from how it runs today to measurable business value."/><${Departments} full=${true}/><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
     '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform combines a simple application for every role, gated approvals, an AI agent layer, AI-led models and an enriched databank on a proven ERPNext core. Deploy one product at a time, or the whole platform."/><${Platform}/><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/>${contact}<//>`,
-    '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="Review, refine and align, then Optimise, Build and Scale: a 3x–10x performance lift with the same team, one evidence-backed step at a time."/><${Roadmap}/><${Method} full=${true}/><${Engage}/><${Value}/><${Faq}/>${contact}<//>`,
+    '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="The WEAVE method: review, refine and align, then Optimise, Build and Scale, for a 3x–10x performance lift with the same team, one evidence-backed stage at a time."/><${Roadmap}/><${Method} full=${true}/><${Engage}/><${Value}/><${Faq}/>${contact}<//>`,
     '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Proof}/><${Trust}/>${contact}<//>`,
     '/privacy': html`<${Privacy}/>`
   };
