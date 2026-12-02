@@ -114,7 +114,7 @@ const TRUST = [
  ['One accountable partner','From Discovery to day-to-day running, one team owns the result.']
 ];
 const WHY = [
- ['Operator DNA','35 years of industrial operating leadership, paired with 20+ years of IT delivery and enterprise-AI leadership.'],
+ ['Operator DNA','35 years of industrial operating leadership, paired with 25+ years of enterprise technology and AI leadership.'],
  ['Proven on the shop floor','AI-led transformation already running in a multi-division manufacturing group.'],
  ['Reusable IP','Agent templates, AI models and playbooks, so your deployment starts from proven patterns.'],
  ['Outcome-accountable','Phased delivery with milestone-based ROI tracking against an agreed baseline.']
@@ -651,7 +651,7 @@ function Proof(){
 function Leaders(){
   return html`<section id="leaders" className="wrap py-20">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <${Head} eyebrow="Leadership" title="Shop-floor depth meets enterprise AI." sub="55+ years between two founders: one who has run factories, one who has built enterprise technology and AI."/>
+      <${Head} eyebrow="Leadership" title="Shop-floor depth meets enterprise AI." sub="60+ years between two founders: one who has run factories, one who has built enterprise technology and AI."/>
       <${More} href="/company">Meet the founders<//>
     </div>
     <div className="grid md:grid-cols-2 gap-4 mt-10">${FOUNDERS.map(f=>html`<a key=${f.name} href="/company" className="glass lift p-6 flex items-center gap-5 min-w-0">
@@ -705,10 +705,10 @@ function Value(){
   </section>`;
 }
 const FOUNDERS = [
- { ini:'P', name:'Prashant Kumar', role:'Co-founder · Technology & Delivery', years:'20+', unit:'years in enterprise technology',
-   bio:'Two decades delivering enterprise technology, including four years as COO of Cognizer leading AI research and operations, and earlier roles at Accenture, Sonata Software and NIIT Technologies. Today he leads AI-led transformation across the Proman group, from process standardization to ERP and AI automation.',
+ { ini:'P', name:'Prashant Kumar', role:'Founder & CEO', years:'25+', unit:'years in enterprise technology and AI leadership',
+   bio:'More than 25 years delivering enterprise technology and leading AI, including four years as COO of Cognizer leading AI research and operations, and earlier roles at Accenture, Sonata Software and NIIT Technologies. Today he leads AI-led transformation across the Proman group, from process standardization to ERP and AI automation.',
    tags:['Enterprise AI & GenAI products','ERP implementation','Digital transformation','IT delivery at scale'] },
- { ini:'R', name:'R S Raghavan', role:'Co-founder · Industry & Governance', years:'35', unit:'years in industrial operations',
+ { ini:'R', name:'R S Raghavan', role:'Founder & MD', years:'35', unit:'years in industrial operations and entrepreneurship',
    bio:'Managing Director of the Proman group, a manufacturer of crushing, screening and mineral-processing equipment near Bengaluru. He brings the operator\'s view of what a factory really needs, and a deep network across Indian manufacturing.',
    tags:['Manufacturing operations','Industrial equipment','Plant and P&L leadership','Supplier and customer networks'] }
 ];
@@ -725,7 +725,7 @@ function Company(){
       <div className="flex flex-wrap gap-2 mt-auto">${f.tags.map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-ink">${t}</span>`)}</div>
     </article>`)}</div>
     <div className="grid sm:grid-cols-3 gap-4 mt-4">
-      ${[['55+','years of combined experience'],['2','worlds joined: shop floor and software'],['1','accountable team, from Discovery to ownership']].map(k=>html`<div key=${k[1]} className="glass p-6"><p className="display font-extrabold text-3xl grad-text">${k[0]}</p><p className="text-mute mt-1">${k[1]}</p></div>`)}
+      ${[['60+','years of combined experience'],['2','worlds joined: shop floor and software'],['1','accountable team, from Discovery to ownership']].map(k=>html`<div key=${k[1]} className="glass p-6"><p className="display font-extrabold text-3xl grad-text">${k[0]}</p><p className="text-mute mt-1">${k[1]}</p></div>`)}
     </div>
     <div className="grid sm:grid-cols-2 gap-4 mt-4">${WHY.slice(2).map(w=>html`<div key=${w[0]} className="glass lift p-6"><h3 className="display font-bold text-lg text-ink">${w[0]}</h3><p className="text-mute mt-2">${w[1]}</p></div>`)}</div>
   </section>`;
