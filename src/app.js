@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import htm from 'htm';
 import './styles.css';
 const html = htm.bind(React.createElement);
+/* On fabrivia.in pages have real URLs. The preview page sets window.__FAB_HASH__ and uses #/route links and relative files. */
+const HASH = typeof window!=='undefined' && !!window.__FAB_HASH__;
+const BASE = HASH ? '' : '/';
 
 /* ---------- Content (site copy; the catalogue itself lives in the content store) ---------- */
 const BRAND = 'FABRIVIA';
@@ -136,7 +139,7 @@ const STATUSES = ['In pilot','In build','Planned'];
 /* ---------- Small pieces ---------- */
 const Arrow = () => html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
 const Check = () => html`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="var(--teal)" strokeWidth="1.5"/><path d="M5.5 9.2l2.3 2.3 4.7-5" stroke="var(--teal)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
-const ASSET = '/brand/';
+const ASSET = BASE+'brand/';
 const Logo = () => html`<a href="/" className="flex items-center gap-2.5" aria-label="FABRIVIA home">
   <${Mark} size=${36}/>
   <span className="wordmark">FABRI<span className="via">VIA</span></span></a>`;
@@ -190,7 +193,7 @@ const LIFT = [
  ['Innovation & R&D','New designs out faster',28,72]
 ];
 function Hero(){
-  return html`<section id="top" className="wrap pt-10 pb-16 lg:pt-12">
+  return html`<section id="top" className="wrap pt-10 pb-14 lg:pt-12">
     <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
       <div className="min-w-0">
         <p className="text-[1.02rem] text-ink font-semibold">${AS}<span className="text-mute font-medium">: ${TAGLINE}</span></p>
@@ -198,25 +201,13 @@ function Hero(){
         <p className="text-mute text-lg mt-5 max-w-xl">${AS} helps MSMEs and growing companies worldwide multiply performance. We review, refine and align how every function works, then <b className="text-ink">Optimise</b> turnaround, <b className="text-ink">Build</b> AI agents and automation, and <b className="text-ink">Scale</b> with AI-led forecasting and planning.</p>
         <div className="flex flex-wrap gap-3 mt-7">
           <a href="#contact" className="btn btn-primary">Book a Discovery <${Arrow}/></a>
-          <a href="#roadmap" className="btn btn-ghost">See how we start</a>
+          <a href="/how" className="btn btn-ghost">See how we work</a>
         </div>
         <dl className="grid grid-cols-3 gap-3 mt-10 max-w-xl">
           ${[['3x–10x','performance target, same team'],['~90 days','to first results'],['12–24','months to full impact']].map(k=>html`<div key=${k[1]} className="glass p-4"><dt className="display font-bold text-xl sm:text-2xl grad-text">${k[0]}</dt><dd className="text-mute text-sm mt-1">${k[1]}</dd></div>`)}
         </dl>
       </div>
-      <div className="glass glow-card p-6 sm:p-7 min-w-0">
-        <div className="flex items-center justify-between gap-3"><p className="mono text-teal">Target lift by department</p><span className="text-xs rounded-full border border-line px-2.5 py-0.5 text-mute">Illustrative</span></div>
-        <div className="mt-3">${LIFT.map((d,i)=>html`<div key=${d[0]} className="py-2.5 border-b border-line last:border-0">
-          <div className="flex items-baseline justify-between gap-3"><p className="text-ink font-bold">${d[0]}</p><p className="text-mute text-sm text-right">${d[1]}</p></div>
-          <div className="liftbar mt-2"><i className="up" style=${{width:d[3]+'%',animationDelay:(i*.15)+'s'}}></i><i className="base" style=${{width:d[2]+'%'}}></i></div></div>`)}</div>
-        <p className="text-mute text-xs mt-3">Grey: where most businesses run today. Colour: with ${SA} in place.</p>
-        <div className="mt-4 rounded-2xl border border-line p-4" style=${{background:'var(--panel)'}}>
-          <p className="mono text-mute">Driven by</p>
-          <div className="flex flex-wrap items-center gap-2 mt-3">
-          ${DRIVERS.map((c,i)=>html`<span key=${c[0]} className=${'text-sm rounded-full border px-3 py-1 text-ink flex items-center gap-2'+(c[2]?' font-bold':'')} style=${{borderColor:c[2]?'var(--pink)':'var(--line)',boxShadow:c[2]?'0 0 22px -6px var(--pink)':'none'}}><i className="pulse inline-block w-2 h-2 rounded-full" style=${{background:c[1],animationDelay:(i*.3)+'s'}}></i><span>${T(c[0])}</span></span>`)}
-          </div>
-        </div>
-      </div>
+      <${HeroScene}/>
     </div>
   </section>`;
 }
@@ -261,6 +252,13 @@ function Gaps(){
             <path d=${'M'+WOVEN.map(p=>p.join(' ')).join(' L')+' Z'} stroke="url(#gg)" strokeWidth="2" fill="none" strokeOpacity=".55"/>
             <circle cx="260" cy="180" r="44" fill="var(--bg2)" stroke="var(--pink)" strokeWidth="2"/>
             <text x="260" y="185" textAnchor="middle" fill="var(--ink)" style=${{font:'800 13.5px Montserrat, var(--body)',letterSpacing:'.02em'}}>FABRI<tspan fill="var(--gold)">VIA</tspan></text>
+          </g>
+          <g className="fade" style=${{opacity:woven?0:1}}>
+            ${[[0,1,'re-typed'],[2,5,'waiting'],[3,4,'lost'],[1,4,'no data']].map(([a,b,t],k)=>{ const A=APART[a],B=APART[b],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L; return html`<g key=${'b'+k}>
+              <line x1=${A[0]+ux*24} y1=${A[1]+uy*24} x2=${mx-ux*15} y2=${my-uy*15} stroke="var(--mute)" strokeDasharray="4 5" strokeWidth="1.5"/>
+              <line x1=${mx+ux*15} y1=${my+uy*15} x2=${B[0]-ux*24} y2=${B[1]-uy*24} stroke="var(--mute)" strokeDasharray="4 5" strokeWidth="1.5"/>
+              <circle cx=${mx} cy=${my} r="11" fill="var(--bg2)" stroke="var(--gold)" strokeWidth="1.5"/><path d=${'M'+(mx-4)+' '+(my-4)+'l8 8M'+(mx+4)+' '+(my-4)+'l-8 8'} stroke="var(--gold)" strokeWidth="1.8" strokeLinecap="round"/>
+              <text x=${mx+(Math.abs(ux)<.3?34:0)} y=${my+(Math.abs(ux)<.3?4:26)} textAnchor="middle" fill="var(--gold)" style=${{font:'700 11px var(--body)'}}>${t}</text></g>`; })}
           </g>
           ${NODES.map((n,i)=>html`<g key=${n} className="node" style=${{transform:'translate('+pos[i][0]+'px,'+pos[i][1]+'px)'}}>
             <rect x="-56" y="-20" width="112" height="40" rx="12" fill="var(--bg2)" stroke=${woven?'var(--teal)':'var(--line)'} strokeDasharray=${woven?'0':'5 5'}/>
@@ -522,7 +520,7 @@ function Departments({full}){
       ${!full && html`<${More} href="/solutions">See every function and process<//>`}
     </div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">${DEPTS.map(d=>html`<article key=${d[0]} className="glass lift p-6 flex flex-col gap-3 min-w-0">
-      <div className="flex items-center gap-2"><i className="inline-block w-2.5 h-2.5 rounded-full" style=${{background:d[1],boxShadow:'0 0 14px '+d[1]}}></i><p className="mono" style=${{color:d[1]}}>${d[0]}</p></div>
+      <div className="flex items-center gap-3"><${IconTile} n=${DEPT_ICONS[DEPTS.indexOf(d)]} color=${d[1]} size=${40}/><p className="mono" style=${{color:d[1]}}>${d[0]}</p></div>
       <h3 className="display font-bold text-lg text-ink">${d[2]}</h3>
       ${full && html`<ul className="flex flex-col gap-2 text-[.93rem] text-ink">${d[3].map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span>${t}</li>`)}</ul>`}
       <div className="mt-auto pt-3 border-t border-line"><p className="mono text-mute mb-2">Measures we move</p><div className="flex flex-wrap gap-1.5">${d[4].map(k=>html`<span key=${k} className="text-xs rounded-full border border-line px-2.5 py-1 text-ink">${k}</span>`)}</div></div>
@@ -606,7 +604,7 @@ function ItPartner(){
       <h2 className="display font-extrabold text-ink mt-4 text-[clamp(1.75rem,3.6vw,2.7rem)] max-w-4xl">One partner for all your <span className="grad-text">Digital, AI, Software, Hardware and Cloud</span> needs.</h2>
       <p className="text-mute mt-4 text-lg max-w-3xl">${SA} takes care of your whole IT estate, from the laptop on a desk and the scanner on the shop floor to the cloud servers, software and AI models behind them. You run the business; we keep the technology working, secure and ready to grow.</p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-8">${IT_PILLARS.map(p=>html`<article key=${p[0]} className="rounded-2xl border border-line p-5 min-w-0 flex flex-col gap-3" style=${{background:'var(--panel)',borderTop:'3px solid '+p[1]}}>
-        <h3 className="display font-bold text-lg" style=${{color:p[1]}}>${p[0]}</h3>
+        <${IconTile} n=${IT_ICONS[IT_PILLARS.indexOf(p)]} color=${p[1]} size=${40}/><h3 className="display font-bold text-lg" style=${{color:p[1]}}>${p[0]}</h3>
         <ul className="flex flex-col gap-2 text-[.93rem] text-ink">${p[2].map(t=>html`<li key=${t} className="flex gap-2"><i className="inline-block w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style=${{background:p[1]}}></i><span>${t}</span></li>`)}</ul></article>`)}</div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-line">${IT_ONE.map(w=>html`<div key=${w[0]} className="flex gap-3 min-w-0"><span className="shrink-0 mt-0.5"><${Check}/></span><div><p className="text-ink font-semibold">${w[0]}</p><p className="text-mute text-[.93rem]">${w[1]}</p></div></div>`)}</div>
       <div className="mt-7 flex flex-wrap items-center gap-3"><a href="#contact" className="btn btn-primary">Talk to us about your IT <${Arrow}/></a><p className="text-mute text-sm">Take one service, or hand us the whole estate.</p></div>
@@ -696,23 +694,196 @@ function Method({full}){
   </section>`;
 }
 
+/* ---------- Line icons (24px grid, drawn with the current text colour) ---------- */
+const ICONS = {
+ agent:['M4 5h5v5H4z','M15 14h5v5h-5z','M9 7.5h3.5a2 2 0 0 1 2 2V14','M16.5 4l2.5 2.5L16.5 9'],
+ twin:['M12 4a3.5 3.5 0 0 0-3.5 3.5A3.5 3.5 0 0 0 6 13.6 3.5 3.5 0 0 0 9.5 20 2.5 2.5 0 0 0 12 17.5z','M12 4a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1 2.5 6.1A3.5 3.5 0 0 1 14.5 20a2.5 2.5 0 0 1-2.5-2.5','M8.5 11h1.5M14 9.5h1.5M14 14.5h1.5'],
+ sales:['M4 16l5-5 4 3 7-7','M15 7h5v5','M3 20h18'],
+ cloud:['M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 11 3.5 3.5 0 0 0 7 18z','M12 12v4M10 14h4'],
+ ai:['M8 8h8v8H8z','M11 11h2v2h-2z','M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3'],
+ software:['M3 5h18v14H3z','M3 9h18','M10 13l-2 2 2 2M14 13l2 2-2 2'],
+ hardware:['M4 5h16v11H4z','M2 19h20','M9 16l-.5 3M15 16l.5 3'],
+ digital:['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','M3.5 9h17M3.5 15h17','M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18'],
+ marketing:['M4 10v4h3l7 4V6L7 10H4z','M17.5 9a4 4 0 0 1 0 6','M7 14l1 5h2'],
+ tag:['M3 12V4h8l9 9-8 8z','M7.5 7.5h.01'],
+ gear:['M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z','M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1'],
+ finance:['M3 6h18v13H3z','M3 10h18','M7 15h4','M16 15h1'],
+ service:['M4 14a8 8 0 0 1 16 0','M4 14v4h3v-5H4.5M20 14v4h-3v-5h2.5','M17 18c0 1.7-2.2 3-5 3'],
+ people:['M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z','M2.5 20a6.5 6.5 0 0 1 13 0','M16 4.3a3.5 3.5 0 0 1 0 6.4','M18 14a6 6 0 0 1 3.5 6'],
+ bulb:['M9 18h6M10 21h4','M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z'],
+ flag:['M5 21V4','M5 4h13l-2.5 4.5L18 13H5'],
+ pin:['M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z','M12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'],
+ chat:['M4 5h16v11H9l-5 4z','M8 9.5h8M8 12.5h5'],
+ calendar:['M4 6h16v15H4z','M4 10h16','M8 3v4M16 3v4','M8 14h3v3H8z'],
+ linkedin:['M4 4h16v16H4z','M8 10.5V16','M8 7.5v.01','M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0V16']
+};
+const Icon = ({n,size=24,color='currentColor',sw=1.7}) => html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke=${color} strokeWidth=${sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">${(ICONS[n]||[]).map((d,i)=>html`<path key=${i} d=${d}/>`)}</svg>`;
+const IconTile = ({n,color,size=44}) => html`<span className="icon-tile shrink-0" style=${{width:size,height:size,color:color,borderColor:color}}><${Icon} n=${n} size=${Math.round(size*0.55)}/></span>`;
+const DEPT_ICONS = ['marketing','tag','gear','finance','service','people','bulb','flag'];
+const IT_ICONS = ['cloud','ai','software','hardware','digital'];
+
+/* ---------- Full-width tinted band, to give the long pages a rhythm ---------- */
+const Tint = ({children}) => html`<div className="tint">${children}</div>`;
+
+/* ---------- Numbers that count up once they scroll into view ---------- */
+function CountUp({to,suffix='',dur=1400}){
+  const ref=useRef(null); const [v,setV]=useState(to);
+  useEffect(()=>{ const el=ref.current; if(!el||!('IntersectionObserver' in window)) return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setV(0); let raf=0;
+    const io=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; io.disconnect(); const t0=performance.now();
+      const step=t=>{ const k=Math.min(1,(t-t0)/dur); setV(Math.round(to*(1-Math.pow(1-k,3)))); if(k<1) raf=requestAnimationFrame(step); }; raf=requestAnimationFrame(step); },{threshold:.4});
+    io.observe(el); return ()=>{ io.disconnect(); cancelAnimationFrame(raf); }; },[]);
+  return html`<span ref=${ref}>${v}${suffix}</span>`;
+}
+
+/* ---------- Product previews: coded screens with sample data ---------- */
+function Window({title,badge,children,className}){
+  return html`<div className=${'screen '+(className||'')}>
+    <div className="screen-bar"><i></i><i></i><i></i><span className="screen-title">${title}</span>${badge && html`<span className="screen-badge">${badge}</span>`}</div>
+    <div className="screen-body">${children}</div></div>`;
+}
+const SPARK=[22,28,25,34,31,40,38,47,45,54,58,66];
+function OrgTwinScreen(){
+  const pts=SPARK.map((v,i)=>(i*(300/(SPARK.length-1))).toFixed(0)+','+(80-v).toFixed(0)).join(' ');
+  return html`<${Window} title="FAB-OrgTwin · Live business view" badge="Live">
+    <div className="grid grid-cols-3 gap-2">
+      ${[['Orders this week','128','+12%','var(--teal)'],['On-time delivery','94%','+6 pts','var(--teal)'],['Approvals waiting','7','-18','var(--gold)']].map(k=>html`<div key=${k[0]} className="kpi"><p className="kpi-l">${k[0]}</p><p className="kpi-v">${k[1]}</p><p className="kpi-d" style=${{color:k[3]}}>${k[2]}</p></div>`)}
+    </div>
+    <div className="panel mt-2">
+      <div className="flex items-center justify-between"><p className="kpi-l">Output vs plan · 12 weeks</p><span className="chip">Plant 1</span></div>
+      <svg viewBox="0 0 300 84" className="w-full mt-1" aria-hidden="true"><defs><linearGradient id="otg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="var(--gold)" stopOpacity=".35"/><stop offset="1" stopColor="var(--gold)" stopOpacity="0"/></linearGradient></defs>
+        <polyline points=${'0,84 '+pts+' 300,84'} fill="url(#otg)" stroke="none"/><polyline points=${pts} fill="none" stroke="var(--gold)" strokeWidth="2.5" strokeLinejoin="round"/>
+        <line x1="0" y1="40" x2="300" y2="40" stroke="var(--mute)" strokeDasharray="4 4" strokeWidth="1"/></svg>
+    </div>
+    <div className="ask mt-2"><span className="ask-q"><${Icon} n="twin" size=${16}/> Which orders are at risk this week?</span>
+      <span className="ask-a">3 orders: material short for 2, inspection pending for 1. <b>Build slides →</b></span></div>
+  <//>`;
+}
+const AGENT_STEPS=[['New supplier invoice arrives by email','Trigger'],['Reads the invoice and extracts the lines','Agent'],['Matches it to the PO and goods receipt','Agent'],['Finance approves in one tap','Approval gate'],['Posts to ERPNext and schedules payment','Done']];
+function AgentFlow({compact}){
+  const still=useMemo(()=>typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
+  const [n,setN]=useState(still?AGENT_STEPS.length:1);
+  useEffect(()=>{ if(still) return; const t=setInterval(()=>setN(x=>x>=AGENT_STEPS.length+1?1:x+1),1100); return ()=>clearInterval(t); },[]);
+  return html`<div className=${'agent-card'+(compact?' compact':'')}>
+    <div className="flex items-center gap-2"><span style=${{color:'var(--gold)'}}><${Icon} n="agent" size=${18}/></span><p className="agent-t">FAB-Agent · Purchase invoice</p><span className="chip ml-auto">${Math.min(n,AGENT_STEPS.length)}/${AGENT_STEPS.length}</span></div>
+    <ol className="agent-steps">${AGENT_STEPS.map((s,i)=>html`<li key=${i} className=${i<n?(i===n-1&&n<=AGENT_STEPS.length?'run':'done'):''}><span className="dot"></span><span className="min-w-0"><b>${s[0]}</b><em>${s[1]}</em></span></li>`)}</ol>
+  </div>`;
+}
+const PIPE=[['New lead',['Quarry · Pune','Pump maker'],'var(--teal)'],['Quoted',['Mining co.','Infra contractor'],'var(--violet)'],['Negotiation',['Aggregates plant'],'var(--pink)'],['Won',['Steel fabricator'],'var(--gold)']];
+function SalesScreen(){
+  return html`<${Window} title="FAB-Sales · Pipeline" badge="Mobile ready">
+    <div className="grid grid-cols-4 gap-2">${PIPE.map(c=>html`<div key=${c[0]} className="lane"><p className="kpi-l" style=${{color:c[2]}}>${c[0]}</p>${c[1].map(x=>html`<div key=${x} className="deal"><b>${x}</b><span>${c[0]==='Won'?'Order booked':c[0]==='Quoted'?'Quote sent':c[0]==='Negotiation'?'Awaiting approval':'Visit planned'}</span></div>`)}</div>`)}</div>
+    <div className="grid grid-cols-2 gap-2 mt-2">
+      <div className="panel"><p className="kpi-l">Field visits today</p><p className="kpi-v">9 <span className="kpi-d" style=${{color:'var(--teal)'}}>6 checked in</span></p></div>
+      <div className="panel"><p className="kpi-l">Forecast this quarter</p><p className="kpi-v">108% <span className="kpi-d" style=${{color:'var(--teal)'}}>of target</span></p></div>
+    </div>
+  <//>`;
+}
+function HeroScene(){
+  return html`<div className="hero-scene min-w-0" aria-label="Preview of FABRIVIA products with sample data" role="img">
+    <${OrgTwinScreen}/>
+    <div className="hero-float"><${AgentFlow} compact=${true}/></div>
+    <div className="toast"><span style=${{color:'var(--teal)'}}><${Check}/></span><span><b>Quote approved</b><em>FAB-Sales · 2 min ago</em></span></div>
+    <p className="note text-mute text-xs mt-3 text-right">Product preview with sample data</p>
+  </div>`;
+}
+
+/* ---------- Client strip ---------- */
+const CLIENT_LOGOS = [['pispl','PISPL'],['ace','ACE'],['qms-pro','QMS Pro'],['glazier-tekno','Glazier Tekno Castings'],['proshank','ProShank'],['promax','ProMax']];
+function Clients(){
+  return html`<section id="clients" className="wrap pb-14">
+    <div className="clients">
+      <p className="mono text-mute text-center">Trusted across the Proman Group of Companies</p>
+      <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 mt-6">${CLIENT_LOGOS.map(c=>html`<li key=${c[0]}><img className="client-logo" src=${BASE+'clients/'+c[0]+'.png'} alt=${c[1]} height="34" loading="lazy"/></li>`)}</ul>
+    </div>
+  </section>`;
+}
+
+/* ---------- Dark brand band with one big statement ---------- */
+function BrandBand(){
+  return html`<section className="band" aria-labelledby="band-h">
+    <div className="wrap py-20 grid lg:grid-cols-[1.25fr_1fr] gap-10 items-center">
+      <div className="min-w-0">
+        <p className="mono" style=${{color:'#FF8FB0'}}>Review · Optimise · Build · Scale</p>
+        <h2 id="band-h" className="display font-extrabold mt-4 text-[clamp(2rem,4.8vw,3.8rem)]" style=${{color:'#fff'}}>3x–10x performance target. <span style=${{color:'#FF8FB0'}}>Same team.</span></h2>
+        <p className="mt-5 text-lg max-w-xl" style=${{color:'#E7DDF3'}}>Agents take the repetitive work. Your people review and approve. Output grows without headcount growing at the same pace.</p>
+        <a href="#contact" className="btn btn-light mt-8">Book a Discovery <${Arrow}/></a>
+      </div>
+      <dl className="grid grid-cols-3 gap-3">
+        ${[[60,'+','years of founder experience'],[6,'','group companies on the journey'],[3,'','FAB products on one platform']].map(k=>html`<div key=${k[2]} className="band-stat"><dt className="display font-extrabold text-[clamp(2rem,4vw,3rem)]"><${CountUp} to=${k[0]} suffix=${k[1]}/></dt><dd className="text-sm mt-1" style=${{color:'#E7DDF3'}}>${k[2]}</dd></div>`)}
+      </dl>
+    </div>
+  </section>`;
+}
+
+/* ---------- Product showcase: one row per FAB product, with its screen ---------- */
+const FAB_ICON = {'FAB-Agent':'agent','FAB-OrgTwin':'twin','FAB-Sales':'sales'};
+function Showcase({full,enquire}){
+  const screens={'FAB-Agent':html`<${Window} title="FAB-Agent · Automation run" badge="Running"><${AgentFlow}/><//>`,'FAB-OrgTwin':html`<${OrgTwinScreen}/>`,'FAB-Sales':html`<${SalesScreen}/>`};
+  return html`<section id="products" className="wrap py-20">
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <${Head} eyebrow="FABRIVIA products" title="Three products. One connected platform." sub="Start with the one you need most. All three share the same data, approvals and AI layer, so each one you add makes the others stronger."/>
+      ${!full && html`<${More} href="/platform">Explore the platform<//>`}
+    </div>
+    <div className="flex flex-col gap-16 mt-12">${FAB.map((p,i)=>html`<article key=${p.id} className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+      <div className=${'min-w-0 '+(i%2?'lg:order-2':'')}>
+        <div className="flex items-center gap-3"><${IconTile} n=${FAB_ICON[p.id]} color=${p.color}/><p className="mono" style=${{color:p.color}}>${p.tag}</p></div>
+        <h3 className="display font-extrabold text-[clamp(1.8rem,3.4vw,2.6rem)] text-ink mt-4"><${FabName} p=${p}/></h3>
+        <p className="text-ink text-lg font-semibold mt-3">${p.line}</p>
+        <ul className="flex flex-col gap-2.5 text-[.98rem] text-ink mt-5">${(full?p.points:p.points.slice(0,3)).map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${t}</span></li>`)}</ul>
+        <p className="text-mute mt-5"><span className="mono block mb-1" style=${{color:p.color}}>The result</span>${p.outcome}</p>
+        <div className="flex flex-wrap gap-3 mt-6">
+          ${enquire ? html`<button className="btn btn-primary" onClick=${()=>enquire({name:p.id})}>Ask about ${p.id} <${Arrow}/></button>` : html`<a href="#contact" className="btn btn-primary">Ask about ${p.id} <${Arrow}/></a>`}
+        </div>
+      </div>
+      <div className=${'min-w-0 '+(i%2?'lg:order-1':'')}>${screens[p.id]}<p className="text-mute text-xs mt-2">Product preview with sample data</p></div>
+    </article>`)}</div>
+    <p className="text-mute text-xs mt-10">FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ are trademarks of Fabrivia Solutions Pvt. Ltd.</p>
+  </section>`;
+}
+
+/* ---------- Where we are: address, a stylised map and directions ---------- */
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Bidadi+Industrial+Area+Bengaluru+562109';
+function MapCard(){
+  return html`<a href=${MAPS_URL} target="_blank" rel="noopener" className="map-card lift" aria-label="Open FABRIVIA's location in Google Maps">
+    <svg viewBox="0 0 320 150" className="w-full" aria-hidden="true">
+      <rect width="320" height="150" fill="var(--bg2)"/>
+      ${[20,55,95,130].map(y=>html`<line key=${'h'+y} x1="0" y1=${y} x2="320" y2=${y} stroke="var(--line)" strokeWidth="1"/>`)}
+      ${[40,110,190,260].map(x=>html`<line key=${'v'+x} x1=${x} y1="0" x2=${x} y2="150" stroke="var(--line)" strokeWidth="1"/>`)}
+      <path d="M-10 118 C 70 98, 140 92, 200 70 S 300 34, 335 26" stroke="var(--gold)" strokeWidth="6" fill="none" strokeLinecap="round" opacity=".55"/>
+      <text x="236" y="40" fill="var(--mute)" style=${{font:'600 9px var(--body)'}}>BLR–MSR Highway</text>
+      <g transform="translate(150 70)"><circle r="20" fill="var(--gold)" opacity=".18"/><path d="M0 8s-10-8.8-10-16a10 10 0 0 1 20 0c0 7.2-10 16-10 16z" fill="var(--gold)"/><circle cy="-8" r="3.6" fill="#fff"/></g>
+    </svg>
+    <div className="p-4 flex items-center justify-between gap-3"><div><p className="text-ink font-semibold">Bidadi Industrial Area</p><p className="text-mute text-sm">Bengaluru, KA 562109</p></div><span className="text-teal font-semibold text-sm inline-flex items-center gap-1.5 shrink-0">Directions <${Arrow}/></span></div>
+  </a>`;
+}
+function Place(){
+  return html`<section id="place" className="wrap py-20">
+    <div className="grid lg:grid-cols-[1.3fr_1fr] gap-6 items-stretch">
+      <figure className="photo min-w-0"><img src=${BASE+'photos/bidadi-site.jpg'} alt="The FABRIVIA and Proman campus at Bidadi Industrial Area" loading="lazy" width="1600" height="1000"/></figure>
+      <div className="flex flex-col gap-4 min-w-0">
+        <${Head} eyebrow="Where we are" title="On the factory floor, not in a tower." sub="We work from Bidadi Industrial Area on the Bengaluru–Mysuru highway, next to the shop floors where our products are proven."/>
+        <div className="glass p-5"><p className="text-ink font-semibold">FABRIVIA Solutions Private Limited</p><p className="text-mute mt-1">Bidadi Industrial Area, BLR-MSR HWY<br/>Bengaluru, KA 562109</p><a href=${MAPS_URL} target="_blank" rel="noopener" className="btn btn-ghost mt-4"><${Icon} n="pin" size=${18}/> Get directions</a></div>
+      </div>
+    </div>
+  </section>`;
+}
+
 /* ---------- Proof: Proman as client zero ---------- */
 const CLIENTS = ['PISPL','ACE','QMS Pro','Glazier Tekno Castings','ProShank','ProMax'];
 function Proof(){
   return html`<section id="proof" className="wrap py-20">
     <${Head} eyebrow="Proof" title="Built and running in our own factory first." sub="Before we offer anything to a client, we build it and run it at Proman Group, a multi-division industrial equipment manufacturer. Proman is our client zero."/>
-    <div className="grid lg:grid-cols-[1.4fr_1fr] gap-4 mt-10">
-      <article className="glass glow-card p-6 sm:p-8 min-w-0" style=${{borderColor:'var(--violet)'}}>
+    <div className="grid lg:grid-cols-[1.1fr_1fr] gap-5 mt-10 items-stretch">
+      <figure className="photo min-w-0"><img src=${BASE+'photos/shopfloor.jpg'} alt="The Proman shop floor at Bidadi, where FABRIVIA tools run every day" loading="lazy" width="1600" height="1000"/><figcaption>Proman Group · Bidadi, Bengaluru</figcaption></figure>
+      <article className="glass p-6 sm:p-8 min-w-0 flex flex-col" style=${{borderColor:'var(--violet)'}}>
         <div className="flex flex-wrap items-center justify-between gap-3"><p className="display font-bold text-2xl text-ink">Proman Group</p><span className="mono rounded-full border px-3 py-1" style=${{borderColor:'var(--pink)',color:'var(--pink)'}}>Client zero</span></div>
         <p className="text-mute mt-2">Crushing, screening and mineral-processing equipment · Bengaluru</p>
         <p className="mono text-teal mt-6">Running today</p>
-        <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mt-3 text-ink text-[.95rem]">${PROMAN.map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span>${t}</li>`)}</ul>
-        <div className="mt-6 rounded-2xl border border-line p-4 flex items-center gap-3" style=${{background:'var(--panel)'}}><span className="shrink-0"><${Check}/></span><p className="text-ink font-semibold">${AS} is a member of the Proman Group of Companies.</p></div>
+        <ul className="flex flex-col gap-2 mt-3 text-ink text-[.95rem]">${PROMAN.map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span>${t}</li>`)}</ul>
+        <div className="mt-6 rounded-2xl border border-line p-4" style=${{background:'var(--panel)'}}><p className="text-ink font-semibold">${AS} is a member of the Proman Group of Companies.</p><p className="text-mute text-sm mt-1">We are welcoming a few early clients, in India and abroad, with the founders closely involved in delivery. <a href="#contact" className="text-teal font-semibold">Talk to us</a></p></div>
       </article>
-      <div className="flex flex-col gap-4 min-w-0">
-        <div className="glass p-6"><p className="mono text-teal">Clients</p><p className="text-mute text-sm mt-2">Companies already working with us across the Proman group.</p><div className="flex flex-wrap gap-2 mt-4">${CLIENTS.map(c=>html`<span key=${c} className="text-sm rounded-full border border-line px-3 py-1.5 text-ink font-semibold">${c}</span>`)}</div></div>
-        <a href="#contact" className="glass lift p-6 flex-1 flex flex-col justify-center" style=${{borderColor:'var(--teal)'}}><p className="mono text-teal">Early-client programme</p><p className="display font-bold text-lg text-ink mt-2">Your company could be next.</p><p className="text-mute text-sm mt-2">We are welcoming a few early clients, in India and abroad, with the founders closely involved in delivery.</p><span className="text-teal font-semibold inline-flex items-center gap-1.5 mt-3">Talk to us <${Arrow}/></span></a>
-      </div>
     </div>
   </section>`;
 }
@@ -724,9 +895,9 @@ function Leaders(){
       <${Head} eyebrow="Leadership" title="Shop-floor depth meets enterprise AI." sub="60+ years between two founders: one who has run factories, one who has built enterprise technology and AI."/>
       <${More} href="/company">Meet the founders<//>
     </div>
-    <div className="grid md:grid-cols-2 gap-4 mt-10">${FOUNDERS.map(f=>html`<a key=${f.name} href="/company" className="glass lift p-6 flex items-center gap-5 min-w-0">
-      <div className="avatar w-14 h-14 rounded-2xl flex items-center justify-center display font-extrabold text-xl shrink-0">${f.ini}</div>
-      <div className="min-w-0"><p className="display font-bold text-lg text-ink">${f.name}</p><p className="mono text-teal mt-1">${f.role}</p><p className="text-mute text-sm mt-2"><b className="text-ink">${f.years}</b> ${f.unit}</p></div></a>`)}</div>
+    <div className="grid md:grid-cols-2 gap-5 mt-10">${FOUNDERS.map(f=>html`<a key=${f.name} href="/company" className="glass lift p-4 flex items-center gap-5 min-w-0">
+      <img className="founder-img" src=${BASE+'photos/'+f.photo} alt=${f.name} width="112" height="126" loading="lazy"/>
+      <div className="min-w-0"><p className="display font-bold text-xl text-ink">${f.name}</p><p className="mono text-teal mt-1">${f.role}</p><p className="text-mute text-sm mt-2"><b className="text-ink">${f.years}</b> ${f.unit}</p></div></a>`)}</div>
   </section>`;
 }
 
@@ -775,10 +946,10 @@ function Value(){
   </section>`;
 }
 const FOUNDERS = [
- { ini:'P', name:'Prashant Kumar', role:'Founder & CEO', years:'25+', unit:'years in enterprise technology and AI leadership',
+ { ini:'P', photo:'founder-prashant.jpg', linkedin:'', name:'Prashant Kumar', role:'Founder & CEO', years:'25+', unit:'years in enterprise technology and AI leadership',
    bio:'More than 25 years delivering enterprise technology and leading AI, including four years as COO of Cognizer leading AI research and operations, and earlier roles at Accenture, Sonata Software and NIIT Technologies. Today he leads AI-led transformation across the Proman group, from process standardization to ERP and AI automation.',
    tags:['Enterprise AI & GenAI products','ERP implementation','Digital transformation','IT delivery at scale'] },
- { ini:'R', name:'R S Raghavan', role:'Founder & MD', years:'35', unit:'years in industrial operations and entrepreneurship',
+ { ini:'R', photo:'founder-raghavan.jpg', linkedin:'', name:'R S Raghavan', role:'Founder & MD', years:'35', unit:'years in industrial operations and entrepreneurship',
    bio:'Managing Director of the Proman group, a manufacturer of crushing, screening and mineral-processing equipment near Bengaluru. He brings the operator\'s view of what a factory really needs, and a deep network across Indian manufacturing.',
    tags:['Manufacturing operations','Industrial equipment','Plant and P&L leadership','Supplier and customer networks'] }
 ];
@@ -786,9 +957,10 @@ function Company(){
   return html`<section id="company" className="wrap py-20">
     <${Head} eyebrow="Leadership" title="Built by people who have run factories and built AI." sub="Our founders bring the two things this work needs most: decades on the shop floor, and decades building enterprise technology and AI."/>
     <div className="grid lg:grid-cols-2 gap-4 mt-10">${FOUNDERS.map(f=>html`<article key=${f.name} className="glass lift p-7 min-w-0 flex flex-col gap-4">
-      <div className="flex items-center gap-4">
-        <div className="avatar w-16 h-16 rounded-2xl flex items-center justify-center display font-extrabold text-2xl shrink-0">${f.ini}</div>
-        <div className="min-w-0"><h3 className="display font-bold text-xl text-ink">${f.name}</h3><p className="mono text-teal mt-1">${f.role}</p></div>
+      <div className="flex items-center gap-5">
+        <img className="founder-img lg" src=${BASE+'photos/'+f.photo} alt=${f.name} width="140" height="158" loading="lazy"/>
+        <div className="min-w-0"><h3 className="display font-bold text-2xl text-ink">${f.name}</h3><p className="mono text-teal mt-1">${f.role}</p>
+          ${f.linkedin && html`<a href=${f.linkedin} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm text-ink mt-3 hover:text-teal"><${Icon} n="linkedin" size=${18}/> LinkedIn</a>`}</div>
       </div>
       <p className="flex items-baseline gap-3"><span className="display font-extrabold text-4xl grad-text">${f.years}</span><span className="text-mute">${f.unit}</span></p>
       <p className="text-mute">${f.bio}</p>
@@ -803,7 +975,7 @@ function Company(){
 function Faq(){
   const [open,setOpen]=useState(0);
   return html`<section id="faq" className="wrap py-20">
-    <${Head} eyebrow="Questions" title="What manufacturers ask us first."/>
+    <${Head} eyebrow="Questions" title="Questions we hear first."/>
     <div className="mt-8 flex flex-col gap-3 max-w-3xl">${FAQ.map((f,i)=>html`<div key=${i} className="glass overflow-hidden">
       <button className="w-full flex items-center justify-between gap-4 text-left p-5" aria-expanded=${open===i} onClick=${()=>setOpen(open===i?-1:i)}><span className="text-ink font-semibold">${f[0]}</span><span className="display text-2xl" style=${{color:'var(--gold)',transition:'transform .3s',transform:open===i?'rotate(45deg)':'none'}}>+</span></button>
       ${open===i && html`<p className="text-mute px-5 pb-5 -mt-1">${T(f[1])}</p>`}</div>`)}</div>
@@ -835,11 +1007,15 @@ function Contact({interest, setInterest, products, site}){
         <dl className="mt-8 flex flex-col gap-3 text-ink">
           ${site.email && html`<div><dt className="mono text-mute">Email</dt><dd>${/@/.test(site.email)&&!/\[/.test(site.email)?html`<a className="text-ink hover:text-teal" href=${'mailto:'+site.email}>${site.email}</a>`:site.email}</dd></div>`}
           ${site.phone && html`<div><dt className="mono text-mute">Phone</dt><dd>${/\d{6}/.test(site.phone.replace(/\D/g,''))?html`<a className="text-ink hover:text-teal" href=${'tel:'+site.phone.replace(/[^\d+]/g,'')}>${site.phone}</a>`:site.phone}</dd></div>`}
-          ${site.whatsapp_number && html`<div><dt className="mono text-mute">WhatsApp</dt><dd><a className="text-teal font-semibold" href=${'https://wa.me/'+site.whatsapp_number.replace(/\D/g,'')} target="_blank" rel="noopener">Chat with us on WhatsApp</a></dd></div>`}
           ${site.office && html`<div><dt className="mono text-mute">Address</dt><dd style=${{whiteSpace:'pre-line'}}>${site.office}</dd></div>`}
         </dl>
+        <div className="flex flex-wrap gap-3 mt-6">
+          ${site.whatsapp_number && html`<a className="btn btn-ghost" href=${'https://wa.me/'+site.whatsapp_number.replace(/\D/g,'')+'?text='+encodeURIComponent('Hello FABRIVIA, I would like to know more.')} target="_blank" rel="noopener"><${Icon} n="chat" size=${18}/> Chat on WhatsApp</a>`}
+          <a className="btn btn-ghost" href=${'mailto:'+(site.email||'enquiry@fabrivia.in')+'?subject='+encodeURIComponent('Book a 30-minute call')+'&body='+encodeURIComponent('Hello FABRIVIA,\n\nI would like to book a 30-minute call. Times that suit me:\n\nName:\nCompany:\nPhone:')}><${Icon} n="calendar" size=${18}/> Book a 30-minute call</a>
+        </div>
+        <div className="mt-6 max-w-md"><${MapCard}/></div>
       </div>
-      <form className="grid sm:grid-cols-2 gap-3 min-w-0" onSubmit=${submit}>
+      <form className="grid sm:grid-cols-2 gap-3 content-start min-w-0" onSubmit=${submit}>
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Your name</span><input id="c-name" className="field" autoComplete="name" required value=${f.name} onChange=${set('name')}/></label>
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Company</span><input id="c-company" className="field" autoComplete="organization" required value=${f.company} onChange=${set('company')}/></label>
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Work email</span><input id="c-email" type="email" className="field" autoComplete="email" required value=${f.email} onChange=${set('email')}/></label>
@@ -915,33 +1091,38 @@ function App(){
   const [products,setProducts]=useState([]); const [dbState,setDbState]=useState('loading');
   const [modal,setModal]=useState(null); const [interest,setInterest]=useState('Discovery');
   const [site,setSite]=useState({email:'enquiry@fabrivia.in',phone:'+91 96632 01264',whatsapp_number:'',office:OFFICE});
-  useEffect(()=>{ fetch('/content/site.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j) setSite(j); }).catch(()=>{}); },[]);
+  useEffect(()=>{ fetch(BASE+'content/site.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j) setSite(j); }).catch(()=>{}); },[]);
   const setActive=(i,user)=>{ if(user) touched.current=true; setActiveRaw(i); };
   useEffect(()=>{ let dead=false;
-    fetch('/content/products.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(rows=>{ if(dead) return;
+    fetch(BASE+'content/products.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(rows=>{ if(dead) return;
       rows.sort((a,b)=>(a.order||100)-(b.order||100)||(a.name||'').localeCompare(b.name||'')); setProducts(rows); setDbState('ready'); })
       .catch(()=>{ if(!dead) setDbState('none'); });
     return ()=>{ dead=true; }; },[]);
   const enquire=p=>{ setInterest(p.name); setModal(null); const el=document.getElementById('contact'); if(el) el.scrollIntoView({behavior:'smooth'}); };
-  const [route,setRoute]=useState(()=>normPath(location.pathname));
+  const here=()=>HASH?normPath(location.hash.startsWith('#/')?location.hash.slice(1):'/'):normPath(location.pathname);
+  const [route,setRoute]=useState(here);
   /* Internal links: client-side navigation with real URLs (/solutions, /platform, ...) */
   useEffect(()=>{
     const onClick=e=>{ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
       const a=e.target.closest&&e.target.closest('a[href]'); if(!a) return; const href=a.getAttribute('href');
       if(!href||href[0]!=='/'||href.startsWith('//')||a.target) return;
       const to=normPath(href.split('#')[0]); if(!ROUTES.includes(to)) return;
-      e.preventDefault(); if(to!==normPath(location.pathname)){ history.pushState({},'',to==='/'?'/':to+'/'); setRoute(to); window.scrollTo(0,0); } };
-    const onPop=()=>{ setRoute(normPath(location.pathname)); };
-    document.addEventListener('click',onClick); window.addEventListener('popstate',onPop);
-    return ()=>{ document.removeEventListener('click',onClick); window.removeEventListener('popstate',onPop); }; },[]);
+      e.preventDefault(); if(to!==here()){ if(HASH) location.hash='#'+to; else history.pushState({},'',to==='/'?'/':to+'/'); setRoute(to); window.scrollTo(0,0); } };
+    const onPop=()=>{ if(!HASH||location.hash==='' ||location.hash.startsWith('#/')) setRoute(here()); };
+    document.addEventListener('click',onClick); window.addEventListener('popstate',onPop); window.addEventListener('hashchange',onPop);
+    return ()=>{ document.removeEventListener('click',onClick); window.removeEventListener('popstate',onPop); window.removeEventListener('hashchange',onPop); }; },[]);
+  /* Sections fade up as they scroll into view (skipped when the visitor prefers less motion) */
+  useEffect(()=>{ if(!('IntersectionObserver' in window)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    const els=[...document.querySelectorAll('main section:not(#top)')]; const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el=>{ const r=el.getBoundingClientRect(); if(r.top>innerHeight){ el.classList.add('reveal'); io.observe(el); } }); return ()=>io.disconnect(); },[route]);
   useEffect(()=>{ setMeta(route); },[route]);
   const contact=html`<${Contact} interest=${interest} setInterest=${setInterest} products=${products} site=${site}/>`;
   const pages={
-    '/': html`<${React.Fragment}><${Hero}/><${Strip}/><${Gaps}/><${Roadmap}/><${Model}/><${Engine}/><${Departments}/><${Offer}/><${PlatformTeaser} products=${products} openProduct=${setModal}/><${Method}/><${Proof}/><${Leaders}/><${Trust}/><${Engage}/><${Faq}/>${contact}<//>`,
-    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, how each step of your operating cycle moves from how it runs today to measurable business value, and the ERPNext core that runs underneath."/><${ErpCore}/><${ItPartner}/><${Departments} full=${true}/><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
-    '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${FabProducts} enquire=${enquire}/><${Platform}/><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/>${contact}<//>`,
-    '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="The WEAVE method: review, refine and align, then Optimise, Build and Scale, for a 3x–10x performance lift with the same team, one evidence-backed stage at a time."/><${Roadmap}/><${Method} full=${true}/><${Engage}/><${Value}/><${Faq}/>${contact}<//>`,
-    '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Proof}/><${Trust}/>${contact}<//>`,
+    '/': html`<${React.Fragment}><${Hero}/><${Clients}/><${Tint}><${Gaps}/><//><${Method}/><${BrandBand}/><${Showcase} enquire=${enquire}/><${Tint}><${Proof}/><${Leaders}/><//>${contact}<//>`,
+    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, how each step of your operating cycle moves from how it runs today to measurable business value, and the ERPNext core that runs underneath."/><${ErpCore}/><${ItPartner}/><${Tint}><${Departments} full=${true}/><//><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
+    '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${Showcase} full=${true} enquire=${enquire}/><${Tint}><${Engine}/><//><${Platform}/><${Tint}><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/><//><${Trust}/>${contact}<//>`,
+    '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="The WEAVE method: review, refine and align, then Optimise, Build and Scale, for a 3x–10x performance lift with the same team, one evidence-backed stage at a time."/><${Roadmap}/><${Tint}><${Method} full=${true}/><//><${Model}/><${Tint}><${Offer}/><${Engage}/><//><${Value}/><${Tint}><${Faq}/><//>${contact}<//>`,
+    '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Clients}/><${Tint}><${Proof}/><//><${Place}/><${Tint}><${Trust}/><//>${contact}<//>`,
     '/privacy': html`<${Privacy}/>`
   };
   const page=pages[route]||pages['/'];
