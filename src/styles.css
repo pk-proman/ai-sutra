@@ -14,13 +14,13 @@
 @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
   color-scheme:light;
   --bg:#FBF9FC; --bg2:#F3EEF7; --panel:rgba(255,255,255,.74); --panel2:rgba(255,255,255,.96);
-  --line:rgba(40,20,60,.14); --ink:#1B1530; --mute:#5C5675; --gold:#D21E55; --pink:#A8247F; --violet:#5E2B8C; --teal:#0B8A7C;
+  --line:rgba(40,20,60,.14); --ink:#1B1530; --mute:#5C5675; --gold:#D21E55; --pink:#A8247F; --violet:#5E2B8C; --teal:#077367;
   --glow1:rgba(94,43,140,.14); --glow2:rgba(210,30,85,.11); --glow3:rgba(11,138,124,.08); --on:#FFFFFF; --shadow:rgba(40,20,60,.16);
 }}
 :root[data-theme="light"]{
   color-scheme:light;
   --bg:#FBF9FC; --bg2:#F3EEF7; --panel:rgba(255,255,255,.74); --panel2:rgba(255,255,255,.96);
-  --line:rgba(40,20,60,.14); --ink:#1B1530; --mute:#5C5675; --gold:#D21E55; --pink:#A8247F; --violet:#5E2B8C; --teal:#0B8A7C;
+  --line:rgba(40,20,60,.14); --ink:#1B1530; --mute:#5C5675; --gold:#D21E55; --pink:#A8247F; --violet:#5E2B8C; --teal:#077367;
   --glow1:rgba(94,43,140,.14); --glow2:rgba(210,30,85,.11); --glow3:rgba(11,138,124,.08); --on:#FFFFFF; --shadow:rgba(40,20,60,.16);
 }
 html{scroll-behavior:smooth}
@@ -32,7 +32,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16p
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,2%,0) scale(1.06)}}
 .wrap{position:relative;z-index:1;max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,44px)}
 .display{font-family:var(--display);letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
-.mono{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.mono{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}
 .glass{background:var(--panel);border:1px solid var(--line);border-radius:22px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 50px -28px var(--shadow)}
 .lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s}
 .lift:hover{transform:translateY(-4px);border-color:var(--violet);background:var(--panel2)}
@@ -117,3 +117,8 @@ input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px;flex-shrink
 .fabname{white-space:nowrap}
 .fabname .fab{color:var(--gold)}
 .fabname sup{font-size:.38em;vertical-align:super;margin-left:.1em;line-height:0;color:var(--mute);font-weight:700}
+
+/* Pressed states, and a pause for the scrolling strip */
+.btn:active{transform:translateY(0) scale(.98)}
+.pill:active,.lift:active{transform:scale(.98)}
+.marquee:hover{animation-play-state:paused}

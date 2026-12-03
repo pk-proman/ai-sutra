@@ -36,7 +36,7 @@ jobs:
 
       - name: Build the website
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: https://fabrivia.in  # the live domain (replaces the old IP-address setting)
         run: npm run build
 
       - name: Add server-only secrets (SMTP password, ERPNext keys)

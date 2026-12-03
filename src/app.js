@@ -190,22 +190,22 @@ const LIFT = [
  ['Innovation & R&D','New designs out faster',28,72]
 ];
 function Hero(){
-  return html`<section id="top" className="wrap pt-14 pb-16 lg:pt-20">
+  return html`<section id="top" className="wrap pt-10 pb-16 lg:pt-12">
     <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
       <div className="min-w-0">
         <p className="text-[1.02rem] text-ink font-semibold">${AS}<span className="text-mute font-medium">: ${TAGLINE}</span></p>
         <h1 className="display font-extrabold text-ink mt-5 text-[clamp(2.1rem,5.2vw,4.2rem)]">Multiply your output, <span className="grad-text">with the team you already have.</span></h1>
-        <p className="text-mute text-lg mt-6 max-w-xl">${AS} helps MSMEs and growing companies around the world multiply performance. We review, refine and align your business and operating procedures across every function, so they are cohesive, relevant, easy to use, connected and integrated. Then we <b className="text-ink">Optimise</b> turnaround, <b className="text-ink">Build</b> AI agents and automation, and <b className="text-ink">Scale</b> output with AI-led forecasting and planning.</p>
-        <div className="flex flex-wrap gap-3 mt-8">
+        <p className="text-mute text-lg mt-5 max-w-xl">${AS} helps MSMEs and growing companies worldwide multiply performance. We review, refine and align how every function works, then <b className="text-ink">Optimise</b> turnaround, <b className="text-ink">Build</b> AI agents and automation, and <b className="text-ink">Scale</b> with AI-led forecasting and planning.</p>
+        <div className="flex flex-wrap gap-3 mt-7">
           <a href="#contact" className="btn btn-primary">Book a Discovery <${Arrow}/></a>
           <a href="#roadmap" className="btn btn-ghost">See how we start</a>
         </div>
         <dl className="grid grid-cols-3 gap-3 mt-10 max-w-xl">
-          ${[['3x–10x','performance, same team'],['~90 days','to first results'],['12–24','months to full impact']].map(k=>html`<div key=${k[1]} className="glass p-4"><dt className="display font-bold text-xl sm:text-2xl grad-text">${k[0]}</dt><dd className="text-mute text-sm mt-1">${k[1]}</dd></div>`)}
+          ${[['3x–10x','performance target, same team'],['~90 days','to first results'],['12–24','months to full impact']].map(k=>html`<div key=${k[1]} className="glass p-4"><dt className="display font-bold text-xl sm:text-2xl grad-text">${k[0]}</dt><dd className="text-mute text-sm mt-1">${k[1]}</dd></div>`)}
         </dl>
       </div>
       <div className="glass glow-card p-6 sm:p-7 min-w-0">
-        <div className="flex items-center justify-between gap-3"><p className="mono text-teal">Performance lift by department</p><span className="text-xs rounded-full border border-line px-2.5 py-0.5 text-mute">Illustrative</span></div>
+        <div className="flex items-center justify-between gap-3"><p className="mono text-teal">Target lift by department</p><span className="text-xs rounded-full border border-line px-2.5 py-0.5 text-mute">Illustrative</span></div>
         <div className="mt-3">${LIFT.map((d,i)=>html`<div key=${d[0]} className="py-2.5 border-b border-line last:border-0">
           <div className="flex items-baseline justify-between gap-3"><p className="text-ink font-bold">${d[0]}</p><p className="text-mute text-sm text-right">${d[1]}</p></div>
           <div className="liftbar mt-2"><i className="up" style=${{width:d[3]+'%',animationDelay:(i*.15)+'s'}}></i><i className="base" style=${{width:d[2]+'%'}}></i></div></div>`)}</div>
@@ -221,7 +221,7 @@ function Hero(){
   </section>`;
 }
 function Strip(){
-  const items=['Review','Refine','Align','Optimise','Build','Scale','Faster turnaround','Gated approvals','AI agents','Sales forecasting','Design automation','Production planning','3x–10x, same team'];
+  const items=['Review','Refine','Align','Optimise','Build','Scale','Faster turnaround','Gated approvals','AI agents','Sales forecasting','Design automation','Production planning','Same team, more output'];
   const row = items.concat(items);
   return html`<div className="relative z-[1] border-y border-line overflow-hidden py-4" aria-hidden="true"><div className="marquee">${row.map((t,i)=>html`<span key=${i} className="mono text-mute flex items-center gap-10">${T(t)}<span className="grad-text">◆</span></span>`)}</div></div>`;
 }
@@ -250,7 +250,7 @@ function Gaps(){
     <${Head} eyebrow="Why growth stalls" title="Most businesses don't lack effort. They lose it in the gaps." sub="Between the boardroom and the shop floor, between one system and the next, between what people know and what the business can see."/>
     <div className="grid lg:grid-cols-[1fr_1.05fr] gap-4 mt-10 items-stretch">
       <div className="glass glow-card p-5 sm:p-6 min-w-0 flex flex-col">
-        <div className="flex gap-2" role="group" aria-label="Compare today with FABRIVIA">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Compare today with FABRIVIA">
           <button className=${'pill '+(!woven?'on':'')} aria-pressed=${!woven} onClick=${()=>pick(false)}>Today</button>
           <button className=${'pill '+(woven?'on':'')} aria-pressed=${woven} onClick=${()=>pick(true)}>Connected with ${SA}</button>
         </div>
@@ -293,7 +293,7 @@ function Roadmap(){
       </article>`)}</div>
     </div>
     <div className="glass p-6 sm:p-7 mt-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="display font-bold text-lg text-ink">Performance rises step by step, to <span className="grad-text">3x–10x with the same team</span></p><p className="text-mute text-sm">Each step builds on the one before, all on the ${SA} platform.</p></div>
+      <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="display font-bold text-lg text-ink">Performance rises step by step, toward <span className="grad-text">a 3x–10x target</span></p><p className="text-mute text-sm">Each step builds on the one before, all on the ${SA} platform.</p></div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5 items-end">${LEVERS.map((l,i)=>html`<div key=${l} className="flex flex-col gap-2 min-w-0">
         <div className="rounded-2xl" style=${{height:(48+i*30)+'px',background:'var(--grad)',opacity:.35+i*.2}}></div>
         <p className="text-ink font-semibold text-sm"><span className="mono text-mute block">Step ${i+1}</span>${l}</p></div>`)}</div>
@@ -840,15 +840,15 @@ function Contact({interest, setInterest, products, site}){
         </dl>
       </div>
       <form className="grid sm:grid-cols-2 gap-3 min-w-0" onSubmit=${submit}>
-        <input id="c-name" className="field" placeholder="Your name" required value=${f.name} onChange=${set('name')} aria-label="Your name"/>
-        <input id="c-company" className="field" placeholder="Company" required value=${f.company} onChange=${set('company')} aria-label="Company"/>
-        <input id="c-email" type="email" className="field" placeholder="Work email" required value=${f.email} onChange=${set('email')} aria-label="Work email"/>
-        <input id="c-phone" className="field" placeholder="Phone" value=${f.phone} onChange=${set('phone')} aria-label="Phone"/>
-        <select id="c-interest" className="field sm:col-span-2" value=${interest} onChange=${e=>setInterest(e.target.value)} aria-label="I am interested in">
+        <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Your name</span><input id="c-name" className="field" autoComplete="name" required value=${f.name} onChange=${set('name')}/></label>
+        <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Company</span><input id="c-company" className="field" autoComplete="organization" required value=${f.company} onChange=${set('company')}/></label>
+        <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Work email</span><input id="c-email" type="email" className="field" autoComplete="email" required value=${f.email} onChange=${set('email')}/></label>
+        <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Phone <span className="text-mute font-normal">(optional)</span></span><input id="c-phone" type="tel" inputMode="tel" className="field" autoComplete="tel" value=${f.phone} onChange=${set('phone')}/></label>
+        <label className="flex flex-col gap-1.5 min-w-0 sm:col-span-2"><span className="text-sm font-semibold text-ink">I am interested in</span><select id="c-interest" className="field" value=${interest} onChange=${e=>setInterest(e.target.value)}>
           <option value="Discovery">Discovery: review my whole business</option><option value="FAB-Agent">FAB-Agent: workflow automation</option><option value="FAB-OrgTwin">FAB-OrgTwin: digital brain of the organisation</option><option value="FAB-Sales">FAB-Sales: complete sales platform</option><option value="IT, cloud & hardware">Cloud hosting, storage and IT services</option>
           ${products.map(p=>html`<option key=${p.id} value=${p.name}>${p.name}</option>`)}
-          <option value="Something else">Something else</option></select>
-        <textarea id="c-message" className="field sm:col-span-2" rows="4" placeholder="Where does your business slow down today?" value=${f.message} onChange=${set('message')} aria-label="Message"></textarea>
+          <option value="Something else">Something else</option></select></label>
+        <label className="flex flex-col gap-1.5 min-w-0 sm:col-span-2"><span className="text-sm font-semibold text-ink">Where does your business slow down today? <span className="text-mute font-normal">(optional)</span></span><textarea id="c-message" className="field" rows="4" value=${f.message} onChange=${set('message')}></textarea></label>
         <div className="hp" aria-hidden="true"><label>Website<input tabIndex="-1" autoComplete="off" value=${f.website} onChange=${set('website')}/></label></div>
         <label className="sm:col-span-2 flex items-start gap-3 text-sm text-mute"><input id="c-consent" type="checkbox" required checked=${f.consent} onChange=${set('consent')} className="mt-1"/><span>I agree that FABRIVIA may use these details to respond to my enquiry, as described in the <a href="/privacy" className="text-teal underline">privacy policy</a>.</span></label>
         <div className="sm:col-span-2 flex flex-wrap items-center gap-4"><button id="c-send" type="submit" className="btn btn-primary">${state==='saving'?'Sending…':'Send enquiry'} <${Arrow}/></button>${msg && html`<p className=${state==='sent'?'text-teal':'text-mute'} role="status">${msg}</p>`}</div>
