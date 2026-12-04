@@ -166,11 +166,11 @@ function Nav({route}){
         <${Logo}/>
         <div className="hidden lg:flex items-center gap-8 text-sm">${links.map(l=>html`<a key=${l[1]} className=${'navlink'+(route===l[1].slice(1)?' on':'')} aria-current=${route===l[1].slice(1)?'page':undefined} href=${l[1]}>${T(l[0])}</a>`)}</div>
         <div className="flex items-center gap-2">
-          <a href="#contact" className="btn btn-primary text-sm nav-cta" style=${{padding:'.6rem 1.1rem'}}>Book a demo</a>
+          <a href="#contact" className="btn btn-primary text-sm nav-cta" style=${{padding:'.6rem 1.1rem'}}>Book a consultation</a>
           <button id="nav-toggle" className="lg:hidden pill" aria-expanded=${open} onClick=${()=>setOpen(!open)}>${open?'Close':'Menu'}</button>
         </div>
       </nav>
-      ${open && html`<div className="glass mt-2 p-4 flex flex-col gap-3 lg:hidden">${links.map(l=>html`<a key=${l[1]} href=${l[1]} className="text-ink py-1" onClick=${()=>setOpen(false)}>${T(l[0])}</a>`)}<a href="#contact" className="btn btn-primary justify-center" onClick=${()=>setOpen(false)}>Book a demo</a></div>`}
+      ${open && html`<div className="glass mt-2 p-4 flex flex-col gap-3 lg:hidden">${links.map(l=>html`<a key=${l[1]} href=${l[1]} className="text-ink py-1" onClick=${()=>setOpen(false)}>${T(l[0])}</a>`)}<a href="#contact" className="btn btn-primary justify-center" onClick=${()=>setOpen(false)}>Book a consultation</a></div>`}
     </div></header>`;
 }
 
@@ -194,21 +194,21 @@ const LIFT = [
 ];
 /* Home proof: real numbers from Proman Group. Edit here when the figures change. */
 const HOME_PROOF = [
- ['12–18 → 2–3','days to send a quotation','Proposal & Quotation Automation at Proman'],
- ['6','Proman Group companies live','running FABRIVIA every day'],
- ['ERPNext','native, and connects to any ERP','no rip-and-replace']
+ ['12–18 → 2–3','days to send a quotation','at Proman, after the process was redesigned and automated'],
+ ['6','Proman Group companies live','procedures, ERP and agents in daily use'],
+ ['Any ERP','ERPNext native, integrates with the rest','no rip-and-replace']
 ];
 function Hero({enquire}){
-  const demo=e=>{ if(enquire){ e.preventDefault(); enquire({name:'Demo'}); } };
+  const demo=e=>{ if(enquire){ e.preventDefault(); enquire({name:'Consultation'}); } };
   return html`<section id="top" className="wrap pt-10 pb-14 lg:pt-12">
     <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
       <div className="min-w-0">
-        <p className="mono text-teal">For manufacturing & engineering companies</p>
-        <h1 className="display font-semibold text-ink mt-5 text-[clamp(2.1rem,4.4vw,3.5rem)]">AI agents that run your back office, <span className="grad-text">so your team can run the business.</span></h1>
-        <p className="text-mute text-lg mt-5 max-w-xl">${AS} automates invoices, GRNs, quotations, production plans and management reports for manufacturing and engineering companies, on top of the systems you already use. Built and proven in Proman Group's factories.</p>
+        <p className="mono text-teal">Digital transformation for manufacturing & engineering companies</p>
+        <h1 className="display font-semibold text-ink mt-5 text-[clamp(2.1rem,4.4vw,3.5rem)]">We fix how your business runs, <span className="grad-text">then digitise it end to end.</span></h1>
+        <p className="text-mute text-lg mt-5 max-w-xl">${AS} refines your operating procedures so every function works from the same data and hand-offs, then designs and delivers a digital transformation tied to your business objectives: more output from the plant, happier customers and higher revenue. Built and proven across Proman Group.</p>
         <div className="flex flex-wrap gap-3 mt-8">
-          <a href="#contact" onClick=${demo} className="btn btn-primary">Book a 30-minute demo <${Arrow}/></a>
-          <a href="/products" className="btn btn-ghost">See the AI agents</a>
+          <a href="#contact" onClick=${demo} className="btn btn-primary">Book a 30-minute consultation <${Arrow}/></a>
+          <a href="/how" className="btn btn-ghost">See how we work</a>
         </div>
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 max-w-xl">
           ${HOME_PROOF.map(k=>html`<div key=${k[1]} className="glass p-4 min-w-0"><dt className="display font-semibold text-xl grad-text whitespace-nowrap">${k[0]}</dt><dd className="text-ink text-sm mt-1">${k[1]}</dd><dd className="text-mute text-xs mt-1">${k[2]}</dd></div>`)}
@@ -928,10 +928,10 @@ const PRODUCT_SCREEN = {
 };
 const slug = id => id.toLowerCase();
 
-function ProductIndex({compact}){
+function ProductIndex({compact,eyebrow,title,sub}){
   const list=ALL_PRODUCTS();
   return html`<section id="product-list" className="wrap py-16">
-    ${compact && html`<div className="flex flex-wrap items-end justify-between gap-4 mb-10"><${Head} eyebrow="Products on the platform" title="AI Agents, ready to deploy." sub="Each one runs on the FABRIVIA platform and shares the same data, approvals and AI layer."/><${More} href="/products">See all products<//></div>`}
+    ${compact && html`<div className="flex flex-wrap items-end justify-between gap-4 mb-10"><${Head} eyebrow=${eyebrow||"Products on the platform"} title=${title||"AI Agents, ready to deploy."} sub=${sub||"Each one runs on the FABRIVIA platform and shares the same data, approvals and AI layer."}/><${More} href="/products">See all products<//></div>`}
     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       ${list.map(p=>html`<a key=${p.id} href=${compact?'/products':'#'+slug(p.id)} className="glass lift p-6 flex flex-col gap-3 min-w-0">
         <div className="flex items-center justify-between gap-3"><${IconTile} n=${FAB_ICON2[p.id]} color=${p.color} size=${40}/><span className="mono" style=${{color:'var(--teal)'}}>Ready</span></div>
@@ -981,6 +981,36 @@ function ReadyAgents({enquire}){
   </section>`;
 }
 
+/* ---------- Home: what FABRIVIA does, and the business results it is measured on ---------- */
+const PILLARS = [
+ ['Operating procedures that connect','flag','var(--teal)','We review how each function really works, then refine and align the procedures, hand-offs and approval paths so sales, design, purchase, production, stores, finance and service work as one.',
+  ['SOPs that fit the work and are easy to follow','Clear hand-offs and approval paths between functions','One flow of data, entered once and used everywhere','Systems integrated, not re-typed']],
+ ['End-to-end digital transformation','software','var(--gold)','We turn your business objectives into a transformation roadmap and deliver it end to end: ERP at the core, integrations, AI agents, dashboards, and training so people actually use it.',
+  ['A roadmap built from your business objectives','ERP core: ERPNext, or integration with yours','AI agents and automation for repetitive work','MIS dashboards, adoption and training, measured on KPIs']]
+];
+const OUTCOMES = [
+ ['Overall performance','Every function working to the same plan, with KPIs visible every week.','var(--teal)'],
+ ['Production & output','Plans the factory can keep, with less waiting for material, drawings and approvals.','var(--gold)'],
+ ['Customer satisfaction','Faster quotes, on-time delivery and quicker service response.','var(--pink)'],
+ ['Revenue & growth','More orders handled by the same team, and cash collected sooner.','var(--violet)']
+];
+function WhatWeDo(){
+  return html`<section id="what-we-do" className="wrap py-20">
+    <${Head} eyebrow="What we do" title="Procedures first. Technology second. Results always." sub="Most transformations fail because software is laid on top of broken processes. We fix the way work flows across functions, then digitise it, and measure success in business results."/>
+    <div className="grid lg:grid-cols-2 gap-4 mt-10">${PILLARS.map((p,i)=>html`<article key=${p[0]} className="glass p-6 sm:p-8 flex flex-col gap-4 min-w-0" style=${{borderTop:'3px solid '+p[2]}}>
+      <div className="flex items-center gap-3"><${IconTile} n=${p[1]} color=${p[2]}/><p className="mono" style=${{color:p[2]}}>${String(i+1).padStart(2,'0')}</p></div>
+      <h3 className="display font-semibold text-2xl text-ink">${p[0]}</h3>
+      <p className="text-mute">${p[3]}</p>
+      <ul className="flex flex-col gap-2.5 text-ink">${p[4].map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${t}</span></li>`)}</ul>
+    </article>`)}</div>
+    <div className="glass p-6 sm:p-8 mt-4">
+      <p className="mono text-mute">Aligned to your business objectives</p>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-5">${OUTCOMES.map(o=>html`<div key=${o[0]} className="min-w-0 pl-4" style=${{borderLeft:'3px solid '+o[2]}}>
+        <p className="display font-semibold text-lg text-ink">${o[0]}</p><p className="text-mute text-[.95rem] mt-1">${o[1]}</p></div>`)}</div>
+    </div>
+  </section>`;
+}
+
 /* ---------- Home: the pains owners feel, each with the agent that removes it ---------- */
 const PAINS = [
  ['Quotations take days of engineering time','Every techno-commercial offer is rebuilt from old files while the buyer talks to your competitor.','Proposal & Quotation Automation','tag'],
@@ -1003,20 +1033,20 @@ function Pains(){
 
 /* ---------- Home: three steps (the full WEAVE method lives on /how) ---------- */
 const STEPS3 = [
- ['Assess','Fixed scope, agreed upfront','We map the processes that cost you the most time and money, and pick the first agent with a clear payback.','A ranked list of automations, with the value of each','var(--teal)'],
- ['Automate','Weeks, not months','We configure the agent to your documents, approvals and ERP, and run it alongside your team until it is trusted.','One agent live, with before-and-after numbers','var(--gold)'],
- ['Scale','Function by function','Add agents, FAB-MIS dashboards and products across functions, on the same platform and data.','More output from the team you already have','var(--violet)']
+ ['Assess','Fixed scope, agreed upfront','We start from your business objectives, and map procedures, hand-offs, systems and data flow across every function.','A transformation roadmap, prioritised by business value','var(--teal)'],
+ ['Align & digitise','Phase by phase','We refine the procedures, connect the functions on one ERP core, and automate repetitive work with AI agents.','Connected functions, with before-and-after numbers','var(--gold)'],
+ ['Scale & measure','Ongoing','We extend across functions and sites, track the KPIs on live dashboards, and keep improving.','Better output, customer service and revenue','var(--violet)']
 ];
 const ASSURE = [
  ['software','Works with your ERP','ERPNext native, and connects to any ERP through its APIs. No rip-and-replace.'],
  ['cloud','Your data stays yours','A dedicated instance hosted in India or your region. Export everything, any time.'],
- ['flag','Live in weeks','The first agent runs alongside your team in weeks, not months.'],
+ ['flag','Results phase by phase','Each phase delivers a measurable result before the next one starts.'],
  ['people','People approve','Prices, payments and dispatch always pass a human approval. Every action is logged.']
 ];
 function Steps3(){
   return html`<section id="how-steps" className="wrap py-20">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <${Head} eyebrow="How it works" title="Three steps to your first agent." sub="Start small, prove the value on your own numbers, then extend it."/>
+      <${Head} eyebrow="How it works" title="From business objectives to measurable results." sub="Three steps, each ending with a visible result, so every next step is decided on evidence."/>
       <${More} href="/how">See the full WEAVE method<//>
     </div>
     <ol className="grid md:grid-cols-3 gap-4 mt-10">${STEPS3.map((t,i)=>html`<li key=${t[0]} className="glass p-6 flex flex-col gap-3 min-w-0" style=${{borderTop:'3px solid '+t[4]}}>
@@ -1194,9 +1224,9 @@ function Contact({interest, setInterest, products, site}){
   return html`<section id="contact" className="wrap py-20">
     <div className="glass p-6 sm:p-10 grid lg:grid-cols-[.9fr_1.1fr] gap-10">
       <div className="min-w-0">
-        <${Eyebrow}>Book a 30-minute demo<//>
-        <h2 className="display font-semibold text-ink mt-4 text-[clamp(2rem,4.4vw,3.4rem)]">See an agent run <span className="grad-text">on a process like yours.</span></h2>
-        <p className="text-mute mt-4 max-w-md">Tell us where your business slows down. In 30 minutes we will show an agent working on a similar process and suggest where you could start, wherever you are.</p>
+        <${Eyebrow}>Book a 30-minute consultation<//>
+        <h2 className="display font-semibold text-ink mt-4 text-[clamp(2rem,4.4vw,3.4rem)]">Tell us your objectives. <span className="grad-text">We'll map the path.</span></h2>
+        <p className="text-mute mt-4 max-w-md">In 30 minutes we will talk through where procedures, hand-offs and data are holding your business back, and what an end-to-end transformation would change, wherever you are.</p>
         <dl className="mt-8 flex flex-col gap-3 text-ink">
           ${site.email && html`<div><dt className="mono text-mute">Email</dt><dd>${/@/.test(site.email)&&!/\[/.test(site.email)?html`<a className="text-ink hover:text-gold" href=${'mailto:'+site.email}>${site.email}</a>`:site.email}</dd></div>`}
           ${site.phone && html`<div><dt className="mono text-mute">Phone</dt><dd>${/\d{6}/.test(site.phone.replace(/\D/g,''))?html`<a className="text-ink hover:text-gold" href=${'tel:'+site.phone.replace(/[^\d+]/g,'')}>${site.phone}</a>`:site.phone}</dd></div>`}
@@ -1214,7 +1244,7 @@ function Contact({interest, setInterest, products, site}){
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Work email</span><input id="c-email" type="email" className="field" autoComplete="email" required value=${f.email} onChange=${set('email')}/></label>
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Phone <span className="text-mute font-normal">(optional)</span></span><input id="c-phone" type="tel" inputMode="tel" className="field" autoComplete="tel" value=${f.phone} onChange=${set('phone')}/></label>
         <label className="flex flex-col gap-1.5 min-w-0 sm:col-span-2"><span className="text-sm font-semibold text-ink">I am interested in</span><select id="c-interest" className="field" value=${interest} onChange=${e=>setInterest(e.target.value)}>
-          <option value="Demo">A 30-minute demo</option><option value="Discovery">Discovery: review my whole business</option>${ALL_PRODUCTS().map(p=>html`<option key=${p.id} value=${p.id}>${p.id}: ${p.tag}</option>`)}${READY_AGENTS.map(a=>html`<option key=${a[0]} value=${'FAB-Agent: '+a[0]}>Ready agent: ${a[0]}</option>`)}<option value="IT, cloud & hardware">Cloud hosting, storage and IT services</option>
+          <option value="Consultation">A 30-minute consultation</option><option value="Demo">A product or agent demo</option><option value="Discovery">Discovery: review my whole business</option>${ALL_PRODUCTS().map(p=>html`<option key=${p.id} value=${p.id}>${p.id}: ${p.tag}</option>`)}${READY_AGENTS.map(a=>html`<option key=${a[0]} value=${'FAB-Agent: '+a[0]}>Ready agent: ${a[0]}</option>`)}<option value="IT, cloud & hardware">Cloud hosting, storage and IT services</option>
           ${products.map(p=>html`<option key=${p.id} value=${p.name}>${p.name}</option>`)}
           <option value="Something else">Something else</option></select></label>
         <label className="flex flex-col gap-1.5 min-w-0 sm:col-span-2"><span className="text-sm font-semibold text-ink">Where does your business slow down today? <span className="text-mute font-normal">(optional)</span></span><textarea id="c-message" className="field" rows="4" value=${f.message} onChange=${set('message')}></textarea></label>
@@ -1234,7 +1264,7 @@ function Footer(){
 
 /* ---------- App ---------- */
 const META = {
-  '/': ['FABRIVIA | AI agents for manufacturing and engineering companies','FABRIVIA automates invoices, GRNs, quotations, production plans and management reports for manufacturing and engineering companies, on top of the ERP you already use. Built and proven across six Proman Group companies.'],
+  '/': ['FABRIVIA | Digital transformation for manufacturing and engineering companies','FABRIVIA refines operating procedures across functions, then delivers end-to-end digital transformation aligned to business objectives: better output, customer satisfaction and revenue. Built and proven across six Proman Group companies.'],
   '/solutions': ['Solutions by function | FABRIVIA','What changes in marketing, sales, operations, finance, service, people, R&D and leadership, and how each process moves from as-is to measurable value.'],
   '/platform': ['FABRIVIA platform and product catalogue','The FABRIVIA platform: role-based apps, gated approvals, AI agents and AI-led models on an ERPNext core. Browse the product catalogue.'],
   '/products': ['AI Agents and products: FAB-Agent, FAB-OrgTwin, FAB-Sales, FAB-CRM, FAB-Support, FAB-PMS, FAB-MIS | FABRIVIA','AI agents and products ready to deploy: workflow automation, a live digital twin of your organisation, sales, CRM and field force, IT ticketing, performance management, leadership dashboards, and ready-made AI agents.'],
@@ -1283,7 +1313,7 @@ function Privacy(){
 function App(){
   const [active,setActiveRaw]=useState(0); const touched=useRef(false);
   const [products,setProducts]=useState([]); const [dbState,setDbState]=useState('loading');
-  const [modal,setModal]=useState(null); const [interest,setInterest]=useState('Demo');
+  const [modal,setModal]=useState(null); const [interest,setInterest]=useState('Consultation');
   const [site,setSite]=useState({email:'enquiry@fabrivia.in',phone:'+91 96632 01264',whatsapp_number:'',office:OFFICE});
   useEffect(()=>{ fetch(BASE+'content/site.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j) setSite(j); }).catch(()=>{}); },[]);
   const setActive=(i,user)=>{ if(user) touched.current=true; setActiveRaw(i); };
@@ -1312,7 +1342,7 @@ function App(){
   useEffect(()=>{ setMeta(route); },[route]);
   const contact=html`<${Contact} interest=${interest} setInterest=${setInterest} products=${products} site=${site}/>`;
   const pages={
-    '/': html`<${React.Fragment}><${Hero} enquire=${enquire}/><${Clients}/><${Tint}><${Pains}/><//><${ProductIndex} compact=${true}/><${Tint}><${Steps3}/><//><${Proof}/><${Tint}><${Leaders}/><//>${contact}<//>`,
+    '/': html`<${React.Fragment}><${Hero} enquire=${enquire}/><${Clients}/><${Tint}><${WhatWeDo}/><//><${Steps3}/><${Tint}><${ProductIndex} compact=${true} eyebrow="The tools we deliver with" title="Products and AI agents, ready to deploy." sub="Proven FABRIVIA products and ready-made agents, configured to your refined procedures and running on one platform."/><//><${Proof}/><${Tint}><${Leaders}/><//>${contact}<//>`,
     '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, how each step of your operating cycle moves from how it runs today to measurable business value, and the ERPNext core that runs underneath."/><${ErpCore}/><${ItPartner}/><${Tint}><${Departments} full=${true}/><//><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
     '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${ProductIndex} compact=${true}/><${Tint}><${Engine}/><//><${Platform}/><${Tint}><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/><//><${Trust}/>${contact}<//>`,
     '/products': html`<${React.Fragment}><${PageHero} eyebrow="Products" title=${html`AI Agents, <span className="grad-text">ready to deploy.</span>`} sub="Seven FABRIVIA products and a library of ready-made AI agents. Each one is configured to your processes, runs on the FABRIVIA platform with an ERPNext core, and shares the same data and approvals as the others."/><${ProductIndex}/><${ProductDetails} enquire=${enquire}/><${Tint}><${ReadyAgents} enquire=${enquire}/><//>${contact}<//>`,
