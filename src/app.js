@@ -194,8 +194,8 @@ const LIFT = [
 ];
 /* Home proof: real numbers from Proman Group. Edit here when the figures change. */
 const HOME_PROOF = [
- ['12–18 → 2–3','days to send a quotation','at Proman, after the process was redesigned and automated'],
- ['6','Proman Group companies live','procedures, ERP and agents in daily use'],
+ ['12–18 → 2–3','days to send a quotation','after the process was redesigned and automated'],
+ ['6','group companies live','procedures, ERP and agents in daily use'],
  ['Any ERP','ERPNext native, integrates with the rest','no rip-and-replace']
 ];
 function Hero({enquire}){
@@ -205,7 +205,7 @@ function Hero({enquire}){
       <div className="min-w-0">
         <p className="mono text-teal">Digital transformation for manufacturing & engineering companies</p>
         <h1 className="display font-semibold text-ink mt-5 text-[clamp(2.1rem,4.4vw,3.5rem)]">We fix how your business runs, <span className="grad-text">then digitise it end to end.</span></h1>
-        <p className="text-mute text-lg mt-5 max-w-xl">${AS} refines your operating procedures so every function works from the same data and hand-offs, then designs and delivers a digital transformation tied to your business objectives: more output from the plant, happier customers and higher revenue. Built and proven across Proman Group.</p>
+        <p className="text-mute text-lg mt-5 max-w-xl">${AS} refines your operating procedures so every function works from the same data and hand-offs, then designs and delivers a digital transformation tied to your business objectives: more output from the plant, happier customers and higher revenue. Built and proven in a major heavy-engineering equipment manufacturing group.</p>
         <div className="flex flex-wrap gap-3 mt-8">
           <a href="#contact" onClick=${demo} className="btn btn-primary">Book a 30-minute consultation <${Arrow}/></a>
           <a href="/how" className="btn btn-ghost">See how we work</a>
@@ -801,7 +801,7 @@ const CLIENT_LOGOS = [['pispl','PISPL'],['ace','ACE'],['qms-pro','QMS Pro'],['gl
 function Clients(){
   return html`<section id="clients" className="wrap pb-14">
     <div className="clients">
-      <p className="mono text-mute text-center">Live across six Proman Group companies</p>
+      <p className="mono text-mute text-center">Live across six companies of a heavy-engineering equipment group</p>
       <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 mt-6">${CLIENT_LOGOS.map(c=>html`<li key=${c[0]}><img className="client-logo" src=${BASE+'clients/'+c[0]+'.png'} alt=${c[1]} height="34" loading="lazy"/></li>`)}</ul>
       <p className="text-mute text-sm text-center mt-6">Founded by <b className="text-ink">R S Raghavan</b>, 35 years running factories, and <b className="text-ink">Prashant Kumar</b>, 25+ years in enterprise technology and AI (Accenture, Sonata Software, Cognizer).</p>
     </div>
@@ -1093,11 +1093,11 @@ function Place(){
 const CLIENTS = ['PISPL','ACE','QMS Pro','Glazier Tekno Castings','ProShank','ProMax'];
 function Proof(){
   return html`<section id="proof" className="wrap py-20">
-    <${Head} eyebrow="Proof" title="Built and running in our own factories first." sub="Before we offer anything to a client, we build it and run it at Proman Group, a multi-division industrial equipment manufacturer. Proman is our client zero."/>
+    <${Head} eyebrow="Case study" title="Proman Group: quotations in 2–3 days, down from 12–18." sub="Proman Group is a multi-division heavy-engineering equipment manufacturer near Bengaluru, and our first client. Every procedure, product and agent we offer is built and proven there first."/>
     <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 mt-10 items-stretch">
       <figure className="photo min-w-0"><img src=${BASE+'photos/shopfloor.jpg'} alt="The Proman shop floor at Bidadi, where FABRIVIA tools run every day" loading="lazy" width="1600" height="1000"/><figcaption>Proman Group · Bidadi, Bengaluru</figcaption></figure>
       <article className="glass p-6 sm:p-8 min-w-0 flex flex-col" style=${{borderColor:'var(--violet)'}}>
-        <div className="flex flex-wrap items-center justify-between gap-3"><p className="display font-semibold text-2xl text-ink">Proman Group</p><span className="mono" style=${{color:'var(--gold)'}}>Client zero</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><p className="display font-semibold text-2xl text-ink">Proman Group</p><span className="mono" style=${{color:'var(--gold)'}}>Case study</span></div>
         <p className="text-mute mt-2">Crushing, screening and mineral-processing equipment · Bengaluru</p>
         <div className="grid grid-cols-2 gap-3 mt-6">
           <div className="rounded-2xl border border-line p-4 min-w-0"><p className="mono text-mute">Before</p><p className="display font-semibold text-2xl text-ink mt-1">12–18 days</p><p className="text-mute text-sm">to send a quotation</p></div>
@@ -1264,7 +1264,7 @@ function Footer(){
 
 /* ---------- App ---------- */
 const META = {
-  '/': ['FABRIVIA | Digital transformation for manufacturing and engineering companies','FABRIVIA refines operating procedures across functions, then delivers end-to-end digital transformation aligned to business objectives: better output, customer satisfaction and revenue. Built and proven across six Proman Group companies.'],
+  '/': ['FABRIVIA | Digital transformation for manufacturing and engineering companies','FABRIVIA refines operating procedures across functions, then delivers end-to-end digital transformation aligned to business objectives: better output, customer satisfaction and revenue. Built and proven across six companies of a heavy-engineering equipment group.'],
   '/solutions': ['Solutions by function | FABRIVIA','What changes in marketing, sales, operations, finance, service, people, R&D and leadership, and how each process moves from as-is to measurable value.'],
   '/platform': ['FABRIVIA platform and product catalogue','The FABRIVIA platform: role-based apps, gated approvals, AI agents and AI-led models on an ERPNext core. Browse the product catalogue.'],
   '/products': ['AI Agents and products: FAB-Agent, FAB-OrgTwin, FAB-Sales, FAB-CRM, FAB-Support, FAB-PMS, FAB-MIS | FABRIVIA','AI agents and products ready to deploy: workflow automation, a live digital twin of your organisation, sales, CRM and field force, IT ticketing, performance management, leadership dashboards, and ready-made AI agents.'],
