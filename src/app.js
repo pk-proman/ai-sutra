@@ -156,7 +156,7 @@ const Head = ({eyebrow, title, sub}) => html`<div className="max-w-3xl">
   ${sub && html`<p className="text-mute mt-4 text-lg max-w-2xl">${T(sub)}</p>`}</div>`;
 
 /* ---------- Nav ---------- */
-const LINKS = [['Solutions','/solutions'],['Platform','/platform'],['How we work','/how'],['Company','/company']];
+const LINKS = [['Solutions','/solutions'],['Products','/products'],['Platform','/platform'],['How we work','/how'],['Company','/company']];
 function Nav({route}){
   const [open,setOpen] = useState(false);
   const links = LINKS;
@@ -626,13 +626,12 @@ const FAB = [
    'Builds relevant, meaningful presentations from your real-time data, instantly',
    'Live dashboards from the shop floor to the boardroom',
    'Flags bottlenecks and risks before they become surprises'], outcome:'Decisions made on live facts, not last month\'s reports.' },
- { id:'FAB-Sales', short:'Sales', color:'var(--pink)', tag:'Complete sales platform', line:'Everything sales needs, from first lead to paid invoice, in one place.', points:[
-   'CRM: leads, accounts, pipeline and follow-ups',
-   'Field-force management: visit plans, check-ins and visit reports on mobile',
+ { id:'FAB-Sales', short:'Sales', color:'var(--pink)', tag:'Quote-to-cash sales platform', line:'Everything from enquiry to paid invoice: quotes, orders, customer updates and collections in one place.', points:[
    'Quotations priced from live costs, with gated approvals',
    'Sales orders that flow straight into planning and dispatch',
    'Customer communication on WhatsApp and email, all in one record',
-   'Invoicing and collections, with AI sales forecasts on top'], outcome:'Faster quotes, more wins, and cash in sooner.' }
+   'Invoicing and collections, with AI sales forecasts on top',
+   'Works with FAB-CRM (Fieldwise) for leads, pipeline and field visits'], outcome:'Faster quotes, more wins, and cash in sooner.' }
 ];
 const FabName = ({p}) => html`<span className="fabname"><span className="fab">FAB-</span>${p.short}<sup>™</sup></span>`;
 function FabProducts({enquire}){
@@ -811,7 +810,7 @@ function BrandBand(){
         <a href="#contact" className="btn btn-light mt-8">Book a Discovery <${Arrow}/></a>
       </div>
       <dl className="grid grid-cols-3 gap-4">
-        ${[[60,'+','years of founder experience'],[6,'','group companies on the journey'],[3,'','FAB products on one platform']].map(k=>html`<div key=${k[2]} className="band-stat"><dt className="display font-semibold text-[clamp(2rem,4vw,3rem)]"><${CountUp} to=${k[0]} suffix=${k[1]}/></dt><dd className="text-sm mt-1" style=${{color:'#E7DDF3'}}>${k[2]}</dd></div>`)}
+        ${[[60,'+','years of founder experience'],[6,'','group companies on the journey'],[6,'','FAB products, plus ready-made agents']].map(k=>html`<div key=${k[2]} className="band-stat"><dt className="display font-semibold text-[clamp(2rem,4vw,3rem)]"><${CountUp} to=${k[0]} suffix=${k[1]}/></dt><dd className="text-sm mt-1" style=${{color:'#E7DDF3'}}>${k[2]}</dd></div>`)}
       </dl>
     </div>
   </section>`;
@@ -823,8 +822,8 @@ function Showcase({full,enquire}){
   const screens={'FAB-Agent':html`<${Window} title="FAB-Agent · Automation run" badge="Running"><${AgentFlow}/><//>`,'FAB-OrgTwin':html`<${OrgTwinScreen}/>`,'FAB-Sales':html`<${SalesScreen}/>`};
   return html`<section id="products" className="wrap py-20">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <${Head} eyebrow="FABRIVIA products" title="Three products. One connected platform." sub="Start with the one you need most. All three share the same data, approvals and AI layer, so each one you add makes the others stronger."/>
-      ${!full && html`<${More} href="/platform">Explore the platform<//>`}
+      <${Head} eyebrow="FABRIVIA products" title="Products that work together." sub="FAB-Agent, FAB-OrgTwin and FAB-Sales lead the line-up, with FAB-CRM, FAB-Support, FAB-PMS and ready-made agents alongside. All share the same data, approvals and AI layer."/>
+      ${!full && html`<${More} href="/products">See all products<//>`}
     </div>
     <div className="flex flex-col gap-16 mt-12">${FAB.map((p,i)=>html`<article key=${p.id} className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
       <div className=${'min-w-0 '+(i%2?'lg:order-2':'')}>
@@ -839,7 +838,121 @@ function Showcase({full,enquire}){
       </div>
       <div className=${'min-w-0 '+(i%2?'lg:order-1':'')}>${screens[p.id]}<p className="text-mute text-xs mt-2">Product preview with sample data</p></div>
     </article>`)}</div>
-    <p className="text-mute text-xs mt-10">FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ are trademarks of Fabrivia Solutions Pvt. Ltd.</p>
+    <p className="text-mute text-xs mt-10">FAB-Agent™, FAB-OrgTwin™, FAB-Sales™, FAB-CRM™, FAB-Support™ and FAB-PMS™ are trademarks of Fabrivia Solutions Pvt. Ltd.</p>
+  </section>`;
+}
+
+/* ---------- Off-the-shelf products: the full list (Products page) ---------- */
+const FAB_MORE = [
+ { id:'FAB-CRM', short:'CRM', sub:'Fieldwise', icon:'pin', color:'var(--teal)', tag:'CRM and field force, for sales and service', line:'Every customer, lead and field visit, for your sales and service teams, in one app.', points:[
+   'Leads, accounts, contacts and pipeline in one CRM',
+   'Field-force management: beat plans, GPS check-ins, visit reports and photos from the mobile app',
+   'Service calls and site visits scheduled, tracked and closed in the field',
+   'Follow-up reminders, so no customer is forgotten',
+   'A live manager view of visits, pipeline and team performance'], outcome:'More visits, more follow-ups, and nothing lost between the field and the office.' },
+ { id:'FAB-Support', short:'Support', icon:'service', color:'var(--violet)', tag:'IT support and ticketing', line:'An IT help desk for your company: every request logged, assigned and resolved on time.', points:[
+   'Raise tickets by web, email or WhatsApp',
+   'Automatic routing by category and priority, with SLA timers',
+   'IT asset register linked to every ticket',
+   'Knowledge base, so common issues are solved without a ticket',
+   'Reports on volumes, response times and recurring issues'], outcome:'Faster fixes, fewer repeat issues, and IT you can measure.' },
+ { id:'FAB-PMS', short:'PMS', icon:'flag', color:'var(--gold)', tag:'Performance management', line:'A balanced scorecard for the whole organisation, cascaded from company goals to division and individual KPIs.', points:[
+   'Organisation-level balanced scorecard: financial, customer, process, and learning and growth',
+   'Goals cascade from the organisation to each division and each individual KPI',
+   'Targets, weightages and scoring for every KPI on one platform',
+   'Monthly and quarterly reviews with self, manager and HR sign-off',
+   'Live leadership dashboards, linked to appraisal outcomes'], outcome:'Everyone knows the number they move, and how it adds up to the company goal.' }
+];
+const READY_AGENTS = [
+ ['Purchase Invoice Automation','finance','Reads supplier invoices, matches them to the PO and goods receipt, and posts them to the ERP for one-tap approval.','No more manual invoice entry'],
+ ['GRN Processing','gear','Reads delivery challans and supplier notes, creates the goods receipt against the PO, and flags short or excess supply.','Stores updated the same day'],
+ ['Production Planning Automation','gear','Builds the production plan from the order book, capacity and material, and re-plans when orders or stock change.','Plans the factory can keep'],
+ ['Proposal & Quotation Automation','tag','Drafts the techno-commercial proposal and priced quotation from the enquiry, your templates and past jobs.','Quotes in hours, not days'],
+ ['Lead Qualifier','marketing','Scores every incoming lead, asks the qualifying questions and routes hot leads to the right salesperson.','Sales time on best-fit buyers'],
+ ['Engineering Design (2D) Automation','bulb','Generates 2D drawings from parameters and standard design templates, with the BOM ready to cost.','New designs out faster']
+];
+const FAB_ICON2 = {...FAB_ICON,'FAB-CRM':'pin','FAB-Support':'service','FAB-PMS':'flag'};
+const ALL_PRODUCTS = () => [...FAB, ...FAB_MORE];
+
+function CrmScreen(){
+  const rows=[['10:00','Quarry · Pune','Sales visit','Checked in','var(--teal)'],['11:30','Pump maker · Hosur','Service call','On the way','var(--gold)'],['14:00','Mining co. · Ballari','Demo','Planned','var(--mute)'],['16:30','Infra contractor','Follow-up','Planned','var(--mute)']];
+  return html`<${Window} title="FAB-CRM · Today's field plan" badge="Mobile">
+    <div className="grid grid-cols-3 gap-2">${[['Visits today','14'],['Checked in','9'],['Follow-ups due','6']].map(k=>html`<div key=${k[0]} className="kpi"><p className="kpi-l">${k[0]}</p><p className="kpi-v">${k[1]}</p></div>`)}</div>
+    <div className="panel mt-2 flex flex-col gap-2">${rows.map(r=>html`<div key=${r[0]} className="flex items-center gap-3 min-w-0"><span className="kpi-l shrink-0" style=${{width:40}}>${r[0]}</span><div className="min-w-0 flex-1"><p className="text-sm text-ink font-semibold truncate">${r[1]}</p><p className="kpi-l">${r[2]}</p></div><span className="kpi-d shrink-0" style=${{color:r[4]}}>${r[3]}</span></div>`)}</div>
+  <//>`;
+}
+function SupportScreen(){
+  const rows=[['#1042','Laptop not booting','High','1h 40m left','var(--gold)'],['#1041','ERP access for new joiner','Medium','Resolved','var(--teal)'],['#1039','Printer offline, stores','Low','5h left','var(--mute)'],['#1038','VPN slow at site office','Medium','3h left','var(--mute)']];
+  return html`<${Window} title="FAB-Support · Ticket queue" badge="SLA on track">
+    <div className="grid grid-cols-3 gap-2">${[['Open tickets','12'],['Within SLA','96%'],['Avg. first reply','18 min']].map(k=>html`<div key=${k[0]} className="kpi"><p className="kpi-l">${k[0]}</p><p className="kpi-v">${k[1]}</p></div>`)}</div>
+    <div className="panel mt-2 flex flex-col gap-2">${rows.map(r=>html`<div key=${r[0]} className="flex items-center gap-3 min-w-0"><span className="kpi-l shrink-0" style=${{width:40}}>${r[0]}</span><p className="text-sm text-ink font-semibold truncate flex-1 min-w-0">${r[1]}</p><span className="chip shrink-0">${r[2]}</span><span className="kpi-d shrink-0" style=${{color:r[4],width:76,textAlign:'right'}}>${r[3]}</span></div>`)}</div>
+  <//>`;
+}
+function PmsScreen(){
+  const bars=[['Financial',86,'var(--gold)'],['Customer',78,'var(--pink)'],['Internal process',72,'var(--violet)'],['Learning & growth',81,'var(--teal)']];
+  return html`<${Window} title="FAB-PMS · Balanced scorecard, FY 2026–27" badge="Q3">
+    <div className="flex flex-wrap items-center gap-2 text-sm"><span className="chip">Organisation</span><span className="kpi-l">→</span><span className="chip">Crushing division</span><span className="kpi-l">→</span><span className="chip">Sales manager</span></div>
+    <div className="panel mt-2 flex flex-col gap-3">${bars.map(b=>html`<div key=${b[0]}><div className="flex justify-between"><p className="kpi-l">${b[0]}</p><p className="kpi-d" style=${{color:'var(--ink)'}}>${b[1]}%</p></div><div className="bar mt-1"><i style=${{transform:'scaleX('+(b[1]/100)+')',background:b[2]}}></i></div></div>`)}</div>
+    <div className="grid grid-cols-2 gap-2 mt-2"><div className="kpi"><p className="kpi-l">KPIs on track</p><p className="kpi-v">42 / 50</p></div><div className="kpi"><p className="kpi-l">Reviews done</p><p className="kpi-v">88%</p></div></div>
+  <//>`;
+}
+const PRODUCT_SCREEN = {
+  'FAB-Agent':()=>html`<${Window} title="FAB-Agent · Automation run" badge="Running"><${AgentFlow}/><//>`,
+  'FAB-OrgTwin':()=>html`<${OrgTwinScreen}/>`, 'FAB-Sales':()=>html`<${SalesScreen}/>`,
+  'FAB-CRM':()=>html`<${CrmScreen}/>`, 'FAB-Support':()=>html`<${SupportScreen}/>`, 'FAB-PMS':()=>html`<${PmsScreen}/>`
+};
+const slug = id => id.toLowerCase();
+
+function ProductIndex({compact}){
+  const list=ALL_PRODUCTS();
+  return html`<section id="product-list" className="wrap py-16">
+    ${compact && html`<div className="flex flex-wrap items-end justify-between gap-4 mb-10"><${Head} eyebrow="Products on the platform" title="Off-the-shelf products, ready to deploy." sub="Each one runs on the FABRIVIA platform and shares the same data, approvals and AI layer."/><${More} href="/products">See all products<//></div>`}
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      ${list.map(p=>html`<a key=${p.id} href=${compact?'/products':'#'+slug(p.id)} className="glass lift p-6 flex flex-col gap-3 min-w-0">
+        <div className="flex items-center justify-between gap-3"><${IconTile} n=${FAB_ICON2[p.id]} color=${p.color} size=${40}/><span className="mono" style=${{color:'var(--teal)'}}>Ready</span></div>
+        <h3 className="display font-semibold text-xl text-ink mt-1"><${FabName} p=${p}/>${p.sub && html`<span className="text-mute text-base font-normal"> · ${p.sub}</span>`}</h3>
+        <p className="mono" style=${{color:p.color}}>${p.tag}</p>
+        <p className="text-mute text-[.95rem]">${p.line}</p>
+        <span className="link font-semibold text-sm mt-auto pt-2 inline-flex items-center gap-1.5">${compact?'See all products':'See details'} <${Arrow}/></span></a>`)}
+      <a href=${compact?'/products':'#ready-agents'} className="glass lift p-6 flex flex-col gap-3 min-w-0" style=${{borderColor:'var(--gold)'}}>
+        <div className="flex items-center justify-between gap-3"><${IconTile} n="agent" color="var(--gold)" size=${40}/><span className="mono" style=${{color:'var(--teal)'}}>${READY_AGENTS.length} ready</span></div>
+        <h3 className="display font-semibold text-xl text-ink mt-1">Ready-made <span className="fabname"><span className="fab">FAB-</span>Agents</span></h3>
+        <p className="mono" style=${{color:'var(--gold)'}}>Agents you can switch on</p>
+        <p className="text-mute text-[.95rem]">Purchase invoices, GRN, production planning, proposals, lead qualification and 2D design.</p>
+        <span className="link font-semibold text-sm mt-auto pt-2 inline-flex items-center gap-1.5">See the agents <${Arrow}/></span></a>
+    </div>
+  </section>`;
+}
+
+function ProductDetails({enquire}){
+  return html`<div className="flex flex-col">${ALL_PRODUCTS().map((p,i)=>html`<${i%2?Tint:React.Fragment} key=${p.id}><section id=${slug(p.id)} className="wrap py-16">
+    <article className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <div className=${'min-w-0 '+(i%2?'lg:order-2':'')}>
+        <div className="flex items-center gap-3"><${IconTile} n=${FAB_ICON2[p.id]} color=${p.color}/><p className="mono" style=${{color:p.color}}>${p.tag}</p></div>
+        <h2 className="display font-semibold text-[clamp(1.8rem,3.4vw,2.6rem)] text-ink mt-4"><${FabName} p=${p}/>${p.sub && html`<span className="text-mute font-normal text-[.55em]"> · ${p.sub}</span>`}</h2>
+        <p className="text-ink text-lg font-semibold mt-3">${p.line}</p>
+        <ul className="flex flex-col gap-2.5 text-ink mt-5">${p.points.map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${t}</span></li>`)}</ul>
+        <p className="text-mute mt-5"><span className="mono block mb-1" style=${{color:p.color}}>The result</span>${p.outcome}</p>
+        <div className="flex flex-wrap gap-3 mt-6"><button className="btn btn-primary" onClick=${()=>enquire({name:p.id})}>Book a ${p.id} demo <${Arrow}/></button></div>
+      </div>
+      <div className=${'min-w-0 '+(i%2?'lg:order-1':'')}>${PRODUCT_SCREEN[p.id]()}<p className="text-mute text-xs mt-2">Product preview with sample data</p></div>
+    </article></section><//>`)}</div>`;
+}
+
+function ReadyAgents({enquire}){
+  return html`<section id="ready-agents" className="wrap py-20">
+    <${Head} eyebrow="Ready-made FAB-Agents" title="Agents you can switch on, not build from scratch." sub="Each agent is built on FAB-Agent, tested in a working factory, and configured to your documents, approvals and ERP. People approve; the agent does the rest."/>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">${READY_AGENTS.map(a=>html`<article key=${a[0]} className="glass p-6 flex flex-col gap-3 min-w-0">
+      <div className="flex items-center justify-between gap-3"><${IconTile} n=${a[1]} color="var(--gold)" size=${40}/><span className="mono" style=${{color:'var(--teal)'}}>Ready</span></div>
+      <h3 className="display font-semibold text-lg text-ink mt-1">${a[0]}</h3>
+      <p className="text-mute text-[.95rem]">${a[2]}</p>
+      <p className="text-ink font-semibold text-[.95rem] mt-auto pt-3 border-t border-line">${a[3]}</p>
+      <button className="btn btn-ghost mt-2" onClick=${()=>enquire({name:'FAB-Agent: '+a[0]})}>Book a demo <${Arrow}/></button>
+    </article>`)}</div>
+    <div className="glass p-6 sm:p-8 mt-6 flex flex-wrap items-center justify-between gap-4" style=${{borderColor:'var(--gold)'}}>
+      <div className="min-w-0 max-w-2xl"><p className="display font-semibold text-xl text-ink">Need an agent that isn't on this list?</p><p className="text-mute mt-1">We build custom agents on FAB-Agent for your own workflows, usually starting from one of these templates.</p></div>
+      <a href="#contact" className="btn btn-primary">Tell us your workflow <${Arrow}/></a>
+    </div>
   </section>`;
 }
 
@@ -852,7 +965,7 @@ function MapCard(){
       ${[20,55,95,130].map(y=>html`<line key=${'h'+y} x1="0" y1=${y} x2="320" y2=${y} stroke="var(--line)" strokeWidth="1"/>`)}
       ${[40,110,190,260].map(x=>html`<line key=${'v'+x} x1=${x} y1="0" x2=${x} y2="150" stroke="var(--line)" strokeWidth="1"/>`)}
       <path d="M-10 118 C 70 98, 140 92, 200 70 S 300 34, 335 26" stroke="var(--gold)" strokeWidth="6" fill="none" strokeLinecap="round" opacity=".55"/>
-      <text x="236" y="40" fill="var(--mute)" style=${{font:'600 12px var(--body)'}}>BLR–MSR Highway</text>
+      <text x="196" y="40" fill="var(--mute)" style=${{font:'600 12px var(--body)'}}>BLR–MSR Highway</text>
       <g transform="translate(150 70)"><circle r="20" fill="var(--gold)" opacity=".18"/><path d="M0 8s-10-8.8-10-16a10 10 0 0 1 20 0c0 7.2-10 16-10 16z" fill="var(--gold)"/><circle cy="-8" r="3.6" fill="#fff"/></g>
     </svg>
     <div className="p-4 flex items-center justify-between gap-3"><div><p className="text-ink font-semibold">Bidadi Industrial Area</p><p className="text-mute text-sm">Bengaluru, KA 562109</p></div><span className="link font-semibold text-sm inline-flex items-center gap-1.5 shrink-0">Get directions <${Arrow}/></span></div>
@@ -1021,7 +1134,7 @@ function Contact({interest, setInterest, products, site}){
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Work email</span><input id="c-email" type="email" className="field" autoComplete="email" required value=${f.email} onChange=${set('email')}/></label>
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Phone <span className="text-mute font-normal">(optional)</span></span><input id="c-phone" type="tel" inputMode="tel" className="field" autoComplete="tel" value=${f.phone} onChange=${set('phone')}/></label>
         <label className="flex flex-col gap-1.5 min-w-0 sm:col-span-2"><span className="text-sm font-semibold text-ink">I am interested in</span><select id="c-interest" className="field" value=${interest} onChange=${e=>setInterest(e.target.value)}>
-          <option value="Discovery">Discovery: review my whole business</option><option value="FAB-Agent">FAB-Agent: workflow automation</option><option value="FAB-OrgTwin">FAB-OrgTwin: digital brain of the organisation</option><option value="FAB-Sales">FAB-Sales: complete sales platform</option><option value="IT, cloud & hardware">Cloud hosting, storage and IT services</option>
+          <option value="Discovery">Discovery: review my whole business</option>${ALL_PRODUCTS().map(p=>html`<option key=${p.id} value=${p.id}>${p.id}: ${p.tag}</option>`)}${READY_AGENTS.map(a=>html`<option key=${a[0]} value=${'FAB-Agent: '+a[0]}>Ready agent: ${a[0]}</option>`)}<option value="IT, cloud & hardware">Cloud hosting, storage and IT services</option>
           ${products.map(p=>html`<option key=${p.id} value=${p.name}>${p.name}</option>`)}
           <option value="Something else">Something else</option></select></label>
         <label className="flex flex-col gap-1.5 min-w-0 sm:col-span-2"><span className="text-sm font-semibold text-ink">Where does your business slow down today? <span className="text-mute font-normal">(optional)</span></span><textarea id="c-message" className="field" rows="4" value=${f.message} onChange=${set('message')}></textarea></label>
@@ -1044,6 +1157,7 @@ const META = {
   '/': ['FABRIVIA | Connecting Processes. Creating Value. Multiplying Growth.','FABRIVIA helps MSMEs and growing companies worldwide multiply performance: review and align procedures, optimise turnaround, build AI agents and scale with AI-led models. 3x–10x with the same team.'],
   '/solutions': ['Solutions by function | FABRIVIA','What changes in marketing, sales, operations, finance, service, people, R&D and leadership, and how each process moves from as-is to measurable value.'],
   '/platform': ['FABRIVIA platform and product catalogue','The FABRIVIA platform: role-based apps, gated approvals, AI agents and AI-led models on an ERPNext core. Browse the product catalogue.'],
+  '/products': ['Products: FAB-Agent, FAB-OrgTwin, FAB-Sales, FAB-CRM, FAB-Support, FAB-PMS | FABRIVIA','Off-the-shelf products ready to deploy: workflow automation, a live digital twin of your organisation, sales, CRM and field force, IT ticketing, performance management, and ready-made AI agents.'],
   '/how': ['How we work: the WEAVE method | FABRIVIA','A fixed-scope Discovery, then the WEAVE method: review and align, then Optimise turnaround, Build AI agents and automation, and Scale with AI-led models.'],
   '/company': ['Company and leadership | FABRIVIA','FABRIVIA is founded by an industrialist and a technologist, with Proman Group as client zero.'],
   '/privacy': ['Privacy policy | FABRIVIA','How FABRIVIA collects, uses and protects personal data shared through this website.']
@@ -1120,7 +1234,8 @@ function App(){
   const pages={
     '/': html`<${React.Fragment}><${Hero}/><${Clients}/><${Tint}><${Gaps}/><//><${Method}/><${BrandBand}/><${Showcase} enquire=${enquire}/><${Tint}><${Proof}/><${Leaders}/><//>${contact}<//>`,
     '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, how each step of your operating cycle moves from how it runs today to measurable business value, and the ERPNext core that runs underneath."/><${ErpCore}/><${ItPartner}/><${Tint}><${Departments} full=${true}/><//><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
-    '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${Showcase} full=${true} enquire=${enquire}/><${Tint}><${Engine}/><//><${Platform}/><${Tint}><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/><//><${Trust}/>${contact}<//>`,
+    '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${ProductIndex} compact=${true}/><${Tint}><${Engine}/><//><${Platform}/><${Tint}><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/><//><${Trust}/>${contact}<//>`,
+    '/products': html`<${React.Fragment}><${PageHero} eyebrow="Products" title=${html`Off-the-shelf products, <span className="grad-text">ready to deploy.</span>`} sub="Six FABRIVIA products and a library of ready-made AI agents. Each one is configured to your processes, runs on the FABRIVIA platform with an ERPNext core, and shares the same data and approvals as the others."/><${ProductIndex}/><${ProductDetails} enquire=${enquire}/><${Tint}><${ReadyAgents} enquire=${enquire}/><//>${contact}<//>`,
     '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="The WEAVE method: review, refine and align, then Optimise, Build and Scale, for a 3x–10x performance lift with the same team, one evidence-backed stage at a time."/><${Roadmap}/><${Tint}><${Method} full=${true}/><//><${Model}/><${Tint}><${Offer}/><${Engage}/><//><${Value}/><${Tint}><${Faq}/><//>${contact}<//>`,
     '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Clients}/><${Tint}><${Proof}/><//><${Place}/><${Tint}><${Trust}/><//>${contact}<//>`,
     '/privacy': html`<${Privacy}/>`

@@ -116,7 +116,7 @@ input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px;flex-shrink
 /* Product names: FAB- in brand crimson, with a trademark mark */
 .fabname{white-space:nowrap}
 .fabname .fab{color:var(--gold)}
-.fabname sup{font-size:.45em;vertical-align:super;margin-left:.1em;line-height:0;color:var(--mute);font-weight:600}
+.fabname sup{font-size:max(.45em,.75rem);vertical-align:super;margin-left:.1em;line-height:0;color:var(--mute);font-weight:600}
 
 /* Pressed states, and a pause for the scrolling strip */
 .btn:active{transform:scale(.98)}

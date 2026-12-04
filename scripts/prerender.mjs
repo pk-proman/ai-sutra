@@ -7,7 +7,7 @@ import { join } from 'path';
 
 const env = Object.fromEntries(readFileSync('.env','utf8').split('\n').filter(l=>/^\w+=/.test(l)).map(l=>l.split(/=(.*)/s).slice(0,2)));
 const SITE_URL = (process.env.SITE_URL || env.SITE_URL || 'https://www.yourdomain.com').replace(/\/$/,'');
-const ROUTES = ['/', '/solutions', '/platform', '/how', '/company', '/privacy'];
+const ROUTES = ['/', '/solutions', '/products', '/platform', '/how', '/company', '/privacy'];
 
 const server = await preview({ preview: { port: 4179, strictPort: true }, logLevel: 'silent' });
 const browser = await chromium.launch();
