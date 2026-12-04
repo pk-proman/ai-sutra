@@ -140,7 +140,7 @@ const STATUSES = ['In pilot','In build','Planned'];
 const Arrow = () => html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
 const Check = () => html`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="var(--teal)" strokeWidth="1.5"/><path d="M5.5 9.2l2.3 2.3 4.7-5" stroke="var(--teal)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
 const ASSET = BASE+'brand/';
-const Logo = () => html`<a href="/" className="flex items-center gap-2.5" aria-label="FABRIVIA home">
+const Logo = () => html`<a href="/" className="flex items-center gap-2.5 min-h-[44px]" aria-label="FABRIVIA home">
   <${Mark} size=${36}/>
   <span className="wordmark">FABRI<span className="via">VIA</span></span></a>`;
 /* FABRIVIA mark: the woven-thread symbol from the logo. A lighter version is used on dark backgrounds. */
@@ -152,7 +152,7 @@ function Mark({size}){
 const Eyebrow = ({children}) => html`<p className="mono text-teal">${Array.isArray(children)?children.map(T):T(children)}</p>`;
 const Head = ({eyebrow, title, sub}) => html`<div className="max-w-3xl">
   <${Eyebrow}>${eyebrow}<//>
-  <h2 className="display font-bold text-ink mt-4 text-[clamp(1.55rem,3.3vw,2.5rem)]">${T(title)}</h2>
+  <h2 className="display font-semibold text-ink mt-4 text-[clamp(1.55rem,3.3vw,2.5rem)]">${T(title)}</h2>
   ${sub && html`<p className="text-mute mt-4 text-lg max-w-2xl">${T(sub)}</p>`}</div>`;
 
 /* ---------- Nav ---------- */
@@ -164,7 +164,7 @@ function Nav({route}){
     <div className="wrap pt-4">
       <nav className="glass flex items-center justify-between px-5 py-3" style=${{borderRadius:999}}>
         <${Logo}/>
-        <div className="hidden lg:flex items-center gap-7 text-sm">${links.map(l=>html`<a key=${l[1]} className=${'navlink'+(route===l[1].slice(1)?' on':'')} aria-current=${route===l[1].slice(1)?'page':undefined} href=${l[1]}>${T(l[0])}</a>`)}</div>
+        <div className="hidden lg:flex items-center gap-8 text-sm">${links.map(l=>html`<a key=${l[1]} className=${'navlink'+(route===l[1].slice(1)?' on':'')} aria-current=${route===l[1].slice(1)?'page':undefined} href=${l[1]}>${T(l[0])}</a>`)}</div>
         <div className="flex items-center gap-2">
           <a href="#contact" className="btn btn-primary text-sm nav-cta" style=${{padding:'.6rem 1.1rem'}}>Book a Discovery</a>
           <button id="nav-toggle" className="lg:hidden pill" aria-expanded=${open} onClick=${()=>setOpen(!open)}>${open?'Close':'Menu'}</button>
@@ -197,14 +197,14 @@ function Hero(){
     <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
       <div className="min-w-0">
         <p className="text-[1.02rem] text-ink font-semibold">${AS}<span className="text-mute font-medium">: ${TAGLINE}</span></p>
-        <h1 className="display font-extrabold text-ink mt-5 text-[clamp(2.1rem,5.2vw,4.2rem)]">Multiply your output, <span className="grad-text">with the team you already have.</span></h1>
+        <h1 className="display font-semibold text-ink mt-5 text-[clamp(2.1rem,4.4vw,3.6rem)]">Multiply your output, <span className="grad-text">with the team you already have.</span></h1>
         <p className="text-mute text-lg mt-5 max-w-xl">${AS} helps MSMEs and growing companies worldwide multiply performance. We review, refine and align how every function works, then <b className="text-ink">Optimise</b> turnaround, <b className="text-ink">Build</b> AI agents and automation, and <b className="text-ink">Scale</b> with AI-led forecasting and planning.</p>
-        <div className="flex flex-wrap gap-3 mt-7">
+        <div className="flex flex-wrap gap-3 mt-8">
           <a href="#contact" className="btn btn-primary">Book a Discovery <${Arrow}/></a>
           <a href="/how" className="btn btn-ghost">See how we work</a>
         </div>
-        <dl className="grid grid-cols-3 gap-3 mt-10 max-w-xl">
-          ${[['3x–10x','performance target, same team'],['~90 days','to first results'],['12–24','months to full impact']].map(k=>html`<div key=${k[1]} className="glass p-4"><dt className="display font-bold text-xl sm:text-2xl grad-text">${k[0]}</dt><dd className="text-mute text-sm mt-1">${k[1]}</dd></div>`)}
+        <dl className="grid grid-cols-3 gap-4 mt-10 max-w-xl">
+          ${[['3x–10x','performance target, same team'],['~90 days','to first results'],['12–24','months to full impact']].map(k=>html`<div key=${k[1]} className="glass p-4"><dt className="display font-semibold text-xl sm:text-2xl grad-text">${k[0]}</dt><dd className="text-mute text-sm mt-1">${k[1]}</dd></div>`)}
         </dl>
       </div>
       <${HeroScene}/>
@@ -221,7 +221,7 @@ function Strip(){
 function PageHero({eyebrow,title,sub,children}){
   return html`<section className="wrap pt-14 pb-6 lg:pt-20">
     <${Eyebrow}>${eyebrow}<//>
-    <h1 className="display font-extrabold text-ink mt-5 text-[clamp(2rem,4.6vw,3.6rem)] max-w-4xl">${title}</h1>
+    <h1 className="display font-semibold text-ink mt-5 text-[clamp(2rem,4.6vw,3.6rem)] max-w-4xl">${title}</h1>
     ${sub && html`<p className="text-mute text-lg mt-6 max-w-2xl">${T(sub)}</p>`}
     ${children}
   </section>`;
@@ -240,7 +240,7 @@ function Gaps(){
   return html`<section id="gaps" className="wrap py-20">
     <${Head} eyebrow="Why growth stalls" title="Most businesses don't lack effort. They lose it in the gaps." sub="Between the boardroom and the shop floor, between one system and the next, between what people know and what the business can see."/>
     <div className="grid lg:grid-cols-[1fr_1.05fr] gap-4 mt-10 items-stretch">
-      <div className="glass glow-card p-5 sm:p-6 min-w-0 flex flex-col">
+      <div className="glass glow-card p-6 sm:p-6 min-w-0 flex flex-col">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Compare today with FABRIVIA">
           <button className=${'pill '+(!woven?'on':'')} aria-pressed=${!woven} onClick=${()=>pick(false)}>Today</button>
           <button className=${'pill '+(woven?'on':'')} aria-pressed=${woven} onClick=${()=>pick(true)}>Connected with ${SA}</button>
@@ -258,17 +258,17 @@ function Gaps(){
               <line x1=${A[0]+ux*24} y1=${A[1]+uy*24} x2=${mx-ux*15} y2=${my-uy*15} stroke="var(--mute)" strokeDasharray="4 5" strokeWidth="1.5"/>
               <line x1=${mx+ux*15} y1=${my+uy*15} x2=${B[0]-ux*24} y2=${B[1]-uy*24} stroke="var(--mute)" strokeDasharray="4 5" strokeWidth="1.5"/>
               <circle cx=${mx} cy=${my} r="11" fill="var(--bg2)" stroke="var(--gold)" strokeWidth="1.5"/><path d=${'M'+(mx-4)+' '+(my-4)+'l8 8M'+(mx+4)+' '+(my-4)+'l-8 8'} stroke="var(--gold)" strokeWidth="1.8" strokeLinecap="round"/>
-              <text x=${mx+(Math.abs(ux)<.3?34:0)} y=${my+(Math.abs(ux)<.3?4:26)} textAnchor="middle" fill="var(--gold)" style=${{font:'700 11px var(--body)'}}>${t}</text></g>`; })}
+              <text x=${mx+(Math.abs(ux)<.3?34:0)} y=${my+(Math.abs(ux)<.3?4:26)} textAnchor="middle" fill="var(--gold)" style=${{font:'600 12px var(--body)'}}>${t}</text></g>`; })}
           </g>
           ${NODES.map((n,i)=>html`<g key=${n} className="node" style=${{transform:'translate('+pos[i][0]+'px,'+pos[i][1]+'px)'}}>
             <rect x="-56" y="-20" width="112" height="40" rx="12" fill="var(--bg2)" stroke=${woven?'var(--teal)':'var(--line)'} strokeDasharray=${woven?'0':'5 5'}/>
-            <text y="5" textAnchor="middle" fill=${woven?'var(--ink)':'var(--mute)'} style=${{font:'700 14px var(--body)'}}>${n}</text></g>`)}
+            <text y="5" textAnchor="middle" fill=${woven?'var(--ink)':'var(--mute)'} style=${{font:'600 14px var(--body)'}}>${n}</text></g>`)}
         </svg>
         <p className="text-mute text-sm mt-auto pt-3">${woven?'Connected: every function pulls toward the same plan.':'Disconnected: every function works hard, in a different direction.'}</p>
       </div>
-      <div className="grid sm:grid-cols-2 gap-3 min-w-0">${GAPS.map((g,i)=>html`<div key=${g[0]} className="glass lift p-5 min-w-0">
+      <div className="grid sm:grid-cols-2 gap-4 min-w-0">${GAPS.map((g,i)=>html`<div key=${g[0]} className="glass lift p-6 min-w-0">
         <p className="mono" style=${{color:i%2?'var(--pink)':'var(--gold)'}}>Gap ${String(i+1).padStart(2,'0')}</p>
-        <h3 className="text-ink font-bold mt-2">${g[0]}</h3><p className="text-mute text-[.95rem] mt-1">${g[1]}</p></div>`)}</div>
+        <h3 className="text-ink font-semibold mt-2">${g[0]}</h3><p className="text-mute text-[.95rem] mt-1">${g[1]}</p></div>`)}</div>
     </div>
   </section>`;
 }
@@ -281,18 +281,18 @@ function Roadmap(){
       <div className="glass glow-card p-6 min-w-0" style=${{borderColor:'var(--teal)'}}>
         <p className="mono text-teal">Discovery reviews</p>
         <ul className="mt-4 flex flex-col gap-2.5 text-ink">${REVIEW.map(r=>html`<li key=${r} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span>${r}</li>`)}</ul>
-        <div className="mt-6 pt-4 border-t border-line"><p className="price font-extrabold text-2xl grad-text">Fixed scope</p><p className="text-mute text-sm">about 6 weeks, agreed upfront</p></div>
+        <div className="mt-6 pt-4 border-t border-line"><p className="price font-semibold text-2xl grad-text">Fixed scope</p><p className="text-mute text-sm">about 6 weeks, agreed upfront</p></div>
       </div>
       <div className="grid md:grid-cols-3 gap-4 min-w-0">${HORIZONS.map((h,i)=>html`<article key=${h[0]} className="glass lift p-6 flex flex-col gap-3 min-w-0">
         <div className="flex items-center justify-between gap-2"><p className="mono text-mute">Phase ${i+1}</p><span className="text-xs rounded-full border border-line px-2.5 py-0.5 text-mute">${h[1]}</span></div>
-        <h3 className="display font-extrabold text-3xl" style=${{color:h[4]}}>${h[0]}</h3>
+        <h3 className="display font-semibold text-3xl" style=${{color:h[4]}}>${h[0]}</h3>
         <p className="text-ink font-semibold -mt-1">${h[2]}</p>
         <ul className="flex flex-col gap-2 text-[.95rem] text-ink">${h[3].map(t=>html`<li key=${t} className="flex gap-2"><i className="inline-block w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style=${{background:h[4]}}></i><span>${T(t)}</span></li>`)}</ul>
       </article>`)}</div>
     </div>
-    <div className="glass p-6 sm:p-7 mt-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="display font-bold text-lg text-ink">Performance rises step by step, toward <span className="grad-text">a 3x–10x target</span></p><p className="text-mute text-sm">Each step builds on the one before, all on the ${SA} platform.</p></div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5 items-end">${LEVERS.map((l,i)=>html`<div key=${l} className="flex flex-col gap-2 min-w-0">
+    <div className="glass p-6 sm:p-8 mt-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="display font-semibold text-lg text-ink">Performance rises step by step, toward <span className="grad-text">a 3x–10x target</span></p><p className="text-mute text-sm">Each step builds on the one before, all on the ${SA} platform.</p></div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5 items-end">${LEVERS.map((l,i)=>html`<div key=${l} className="flex flex-col gap-2 min-w-0">
         <div className="rounded-2xl" style=${{height:(48+i*30)+'px',background:'var(--grad)',opacity:.35+i*.2}}></div>
         <p className="text-ink font-semibold text-sm"><span className="mono text-mute block">Step ${i+1}</span>${l}</p></div>`)}</div>
     </div>
@@ -305,9 +305,9 @@ function Model(){
     <${Head} eyebrow="The FABRIVIA model" title="Connecting processes, from vision to data." sub="We work through five layers, in this order. When all five pull in one direction, performance multiplies instead of adding up."/>
     <div className="relative mt-10">
       <div className="thread hidden sm:block" aria-hidden="true"><i></i></div>
-      <ol className="flex flex-col gap-3">${LAYERS.map((l,i)=>html`<li key=${l[0]} className="glass lift p-5 sm:pl-20 relative grid md:grid-cols-[.8fr_1.6fr_1.1fr] gap-x-6 gap-y-2 items-center min-w-0">
-        <span className="hidden sm:flex absolute left-[14px] top-1/2 -translate-y-1/2 w-7 h-7 rounded-full items-center justify-center mono text-[.65rem] avatar" style=${{letterSpacing:0}}>${i+1}</span>
-        <h3 className="display font-bold text-lg text-ink"><span className="sm:hidden mono text-teal mr-2">${String(i+1).padStart(2,'0')}</span>${l[0]}</h3>
+      <ol className="flex flex-col gap-3">${LAYERS.map((l,i)=>html`<li key=${l[0]} className="glass lift p-6 sm:pl-20 relative grid md:grid-cols-[.8fr_1.6fr_1.1fr] gap-x-6 gap-y-2 items-center min-w-0">
+        <span className="hidden sm:flex absolute left-[14px] top-1/2 -translate-y-1/2 w-7 h-7 rounded-full items-center justify-center mono text-xs avatar" style=${{letterSpacing:0}}>${i+1}</span>
+        <h3 className="display font-semibold text-lg text-ink"><span className="sm:hidden mono text-teal mr-2">${String(i+1).padStart(2,'0')}</span>${l[0]}</h3>
         <p className="text-mute text-[.95rem]">${T(l[1])}</p>
         <p className="text-ink font-semibold text-[.95rem] md:border-l-2 md:pl-4" style=${{borderColor:'var(--teal)'}}>${l[2]}</p></li>`)}</ol>
     </div>
@@ -352,25 +352,25 @@ function EngineDiagram(){
       <path d=${lp(i)} fill="none" stroke="url(#gl)" strokeWidth="2" className="flow" strokeOpacity=".75"/>
       ${!still && html`<circle r="4.5" fill="var(--gold)"><animateMotion dur=${(2.6+i*.35)+'s'} repeatCount="indefinite" path=${lp(i)}/></circle>`}
       <rect x="30" y=${cy(i)-25} width="210" height="50" rx="14" fill="var(--bg2)" stroke="var(--line)"/>
-      <text x="48" y=${cy(i)+5} fill="var(--ink)" style=${{font:'700 15px var(--body)'}}>${t}</text></g>`)}
+      <text x="48" y=${cy(i)+5} fill="var(--ink)" style=${{font:'600 15px var(--body)'}}>${t}</text></g>`)}
     ${OUTS.map((t,i)=>html`<g key=${'o'+i}>
       <path d=${rp(i)} fill="none" stroke="url(#gr)" strokeWidth="2" className="flow" strokeOpacity=".75"/>
       ${!still && html`<circle r="4.5" fill="var(--teal)"><animateMotion dur=${(2.8+i*.3)+'s'} repeatCount="indefinite" path=${rp(i)}/></circle>`}
       <rect x="860" y=${cy(i)-25} width="210" height="50" rx="14" fill="var(--bg2)" stroke="var(--line)"/>
-      <text x="878" y=${cy(i)-3} fill="var(--ink)" style=${{font:'700 14px var(--body)'}}>${t[0]}</text>
+      <text x="878" y=${cy(i)-3} fill="var(--ink)" style=${{font:'600 14px var(--body)'}}>${t[0]}</text>
       <text x="878" y=${cy(i)+15} fill="var(--mute)" style=${{font:'500 12.5px var(--body)'}}>${t[1]}</text></g>`)}
     ${order.map((fi,k)=>{ const f=FORCES[fi], c=SAT[k]; return html`<g key=${'f'+fi}>
       <line x1=${HUB[0]} y1=${HUB[1]} x2=${c[0]} y2=${c[1]} stroke=${f[1]} strokeWidth="2" strokeOpacity=".7" className="flow"/>
       <circle cx=${c[0]} cy=${c[1]} r=${SR} fill="var(--bg2)"/>
       <circle cx=${c[0]} cy=${c[1]} r=${SR} fill=${f[1]} fillOpacity=".16" stroke=${f[1]} strokeWidth="2"/>
-      <text x=${c[0]} y=${c[1]-4} textAnchor="middle" fill="var(--ink)" style=${{font:'800 13px var(--body)'}}>${f[4][0]}</text>
-      <text x=${c[0]} y=${c[1]+13} textAnchor="middle" fill="var(--ink)" style=${{font:'800 13px var(--body)'}}>${f[4][1]}</text></g>`; })}
+      <text x=${c[0]} y=${c[1]-4} textAnchor="middle" fill="var(--ink)" style=${{font:'600 13px var(--body)'}}>${f[4][0]}</text>
+      <text x=${c[0]} y=${c[1]+13} textAnchor="middle" fill="var(--ink)" style=${{font:'600 13px var(--body)'}}>${f[4][1]}</text></g>`; })}
     <g className="breathe hub-glow">
       <circle cx=${HUB[0]} cy=${HUB[1]} r="84" fill="var(--bg2)" stroke="url(#gb)" strokeWidth="3"/>
     </g>
-    <text x=${HUB[0]} y=${HUB[1]-22} textAnchor="middle" fill="var(--mute)" style=${{font:'600 10px var(--mono)',letterSpacing:'.12em'}}>PLATFORM</text>
+    <text x=${HUB[0]} y=${HUB[1]-22} textAnchor="middle" fill="var(--mute)" style=${{font:'600 12px var(--mono)',letterSpacing:'.12em'}}>PLATFORM</text>
     <text x=${HUB[0]} y=${HUB[1]+9} textAnchor="middle" fill="var(--ink)" style=${{font:'800 25px Montserrat, var(--body)',letterSpacing:'.01em'}}>FABRI<tspan fill="var(--gold)">VIA</tspan></text>
-    <text x=${HUB[0]} y=${HUB[1]+32} textAnchor="middle" fill="var(--mute)" style=${{font:'600 11px var(--body)'}}>Connecting processes</text>
+    <text x=${HUB[0]} y=${HUB[1]+32} textAnchor="middle" fill="var(--mute)" style=${{font:'600 12px var(--body)'}}>Connecting processes</text>
   </svg>`;
 }
 function Engine(){
@@ -386,11 +386,11 @@ function Engine(){
         <p className="mono text-mute">Signals in</p>
         <div className="flex flex-wrap justify-center gap-2">${SIGNALS.map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1.5 text-ink">${t}</span>`)}</div>
         <div className="vflow"></div>
-        <div className="w-full rounded-2xl border-2 p-5 text-center hub-glow" style=${{borderColor:'var(--pink)',background:'var(--bg2)'}}>
+        <div className="w-full rounded-2xl border-2 p-6 text-center hub-glow" style=${{borderColor:'var(--pink)',background:'var(--bg2)'}}>
           <p className="mono text-mute">Platform</p>
-          <p className="display font-extrabold text-3xl mt-1">${SA}</p>
+          <p className="display font-semibold text-3xl mt-1">${SA}</p>
           <p className="text-mute text-sm mt-1">Connecting processes</p>
-          <div className="grid grid-cols-2 gap-2 mt-4 text-left">${FORCES.map(f=>html`<div key=${f[0]} className="rounded-xl border p-3 min-w-0" style=${{borderColor:f[1],background:'var(--panel)'}}><p className="text-ink font-bold text-sm">${f[0]}</p><p className="text-mute text-xs mt-0.5">${f[2]}</p></div>`)}</div>
+          <div className="grid grid-cols-2 gap-2 mt-4 text-left">${FORCES.map(f=>html`<div key=${f[0]} className="rounded-xl border p-3 min-w-0" style=${{borderColor:f[1],background:'var(--panel)'}}><p className="text-ink font-semibold text-sm">${f[0]}</p><p className="text-mute text-xs mt-0.5">${f[2]}</p></div>`)}</div>
         </div>
         <div className="vflow"></div>
         <p className="mono text-mute">Outcomes out</p>
@@ -399,11 +399,11 @@ function Engine(){
     </div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">${FORCES.map(f=>html`<div key=${f[0]} className="glass lift p-6 min-w-0">
       <div className="flex items-center gap-3"><i className="inline-block w-3 h-3 rounded-full shrink-0" style=${{background:f[1],boxShadow:'0 0 18px '+f[1]}}></i><p className="mono" style=${{color:f[1]}}>${f[2]}</p></div>
-      <h3 className="display font-bold text-lg text-ink mt-3">${f[0]}</h3><p className="text-mute mt-2 text-[.95rem]">${f[3]}</p></div>`)}</div>
-    <div className="glass p-5 sm:p-7 mt-4">
-      <div className="flex flex-wrap items-center justify-between gap-3"><p className="display font-bold text-lg text-ink">Watch ${SA} orchestrate</p><p className="text-mute text-sm">Pick a moment in the business and follow it through the engine.</p></div>
+      <h3 className="display font-semibold text-lg text-ink mt-3">${f[0]}</h3><p className="text-mute mt-2 text-[.95rem]">${f[3]}</p></div>`)}</div>
+    <div className="glass p-6 sm:p-8 mt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3"><p className="display font-semibold text-lg text-ink">Watch ${SA} orchestrate</p><p className="text-mute text-sm">Pick a moment in the business and follow it through the engine.</p></div>
       <div className="flex gap-2 mt-4 overflow-x-auto pb-2">${SCENARIOS.map((s,i)=>html`<button key=${s[0]} className=${'pill '+(sc===i?'on':'')} onClick=${()=>pick(i)}>${s[0]}</button>`)}</div>
-      <ol className="grid md:grid-cols-5 gap-3 mt-4">${steps.map((st,i)=>html`<li key=${sc+'-'+i}><button className=${'step w-full h-full text-left rounded-2xl border border-line p-4 '+(step===i?'live':'')} onClick=${()=>{ paused.current=true; setStep(i); }}>
+      <ol className="grid md:grid-cols-5 gap-4 mt-4">${steps.map((st,i)=>html`<li key=${sc+'-'+i}><button className=${'step w-full h-full text-left rounded-2xl border border-line p-4 '+(step===i?'live':'')} onClick=${()=>{ paused.current=true; setStep(i); }}>
         <span className="flex items-center gap-2"><i className="inline-block w-2.5 h-2.5 rounded-full" style=${{background:ACTOR[st[0]]}}></i><span className="mono" style=${{color:st[0]==='Person'?'var(--mute)':ACTOR[st[0]]}}>${i+1} · ${T(st[0])}</span></span>
         <span className="block text-ink mt-2 text-[.95rem] font-semibold">${st[1]}</span></button></li>`)}</ol>
     </div>
@@ -418,10 +418,10 @@ function Cycle({active,setActive}){
     <div className="flex gap-2 mt-8 overflow-x-auto pb-2" role="tablist">${SEGMENTS.map((s,i)=>html`<button key=${s.id} role="tab" aria-selected=${active===i} className=${'pill '+(active===i?'on':'')} onClick=${()=>setActive(i,true)}>${s.n} ${s.name}</button>`)}</div>
     <div className="glass mt-5 overflow-hidden">
       <div className="p-6 border-b border-line flex flex-wrap items-end justify-between gap-3">
-        <div><p className="display font-bold text-2xl text-ink">${seg.line}</p><p className="text-mute mt-1">${seg.outcome}</p></div>
+        <div><p className="display font-semibold text-2xl text-ink">${seg.line}</p><p className="text-mute mt-1">${seg.outcome}</p></div>
         <span className="mono text-mute">${seg.rows.length} processes</span>
       </div>
-      <div className="hidden md:grid grid-cols-[1.1fr_1.5fr_1.7fr_1.4fr] gap-5 px-6 py-3 border-b border-line mono text-mute"><span>Process</span><span>As-is today</span><span style=${{color:'var(--teal)'}}>What we change</span><span style=${{color:'var(--gold)'}}>Value delivered</span></div>
+      <div className="hidden md:grid grid-cols-[1.1fr_1.5fr_1.7fr_1.4fr] gap-6 px-6 py-3 border-b border-line mono text-mute"><span>Process</span><span>As-is today</span><span style=${{color:'var(--teal)'}}>What we change</span><span style=${{color:'var(--gold)'}}>Value delivered</span></div>
       ${seg.rows.map((r,i)=>html`<div key=${seg.id+i} className="rowx grid md:grid-cols-[1.1fr_1.5fr_1.7fr_1.4fr] gap-x-5 gap-y-2 px-6 py-4 border-b border-line last:border-0">
         <p className="font-semibold text-ink">${r[0]}</p>
         <p className="text-mute text-[.95rem]"><span className="md:hidden mono block mb-1">As-is</span>${r[1]}</p>
@@ -442,29 +442,29 @@ function Platform(){
     <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mt-10">
       <div className="glass lift p-6 md:col-span-4 min-w-0">
         <p className="mono" style=${{color:'var(--gold)'}}>Role-based homepage</p>
-        <h3 className="display font-bold text-xl text-ink mt-2">One home per role, built around today's work.</h3>
+        <h3 className="display font-semibold text-xl text-ink mt-2">One home per role, built around today's work.</h3>
         <div className="flex gap-2 mt-5 overflow-x-auto pb-1">${roles.map((r,i)=>html`<button key=${r} className=${'pill '+(role===i?'on':'')} onClick=${()=>setRole(i)}>${r}</button>`)}</div>
-        <div className="grid sm:grid-cols-2 gap-3 mt-4">${tiles.map((t,i)=>html`<div key=${t[0]} className="rounded-2xl border border-line p-4" style=${{background:'var(--panel)'}}>
+        <div className="grid sm:grid-cols-2 gap-4 mt-4">${tiles.map((t,i)=>html`<div key=${t[0]} className="rounded-2xl border border-line p-4" style=${{background:'var(--panel)'}}>
           <p className="text-ink font-semibold">${t[0]}</p><p className="text-mute text-sm mt-1">${t[1]}</p>
-          <div className="bar mt-3"><i style=${{width:(38+((role*17+i*23)%55))+'%',background:i%2?'var(--gold)':'var(--teal)'}}></i></div></div>`)}</div>
+          <div className="bar mt-3"><i style=${{transform:'scaleX('+((38+((role*17+i*23)%55))/100)+')',background:i%2?'var(--gold)':'var(--teal)'}}></i></div></div>`)}</div>
         <p className="text-mute text-xs mt-3">Illustrative layout for the ${roles[role]} role.</p>
       </div>
       <div className="glass lift p-6 md:col-span-2 min-w-0">
         <p className="mono text-teal">AI agent layer</p>
-        <h3 className="display font-bold text-xl text-ink mt-2">Agents act. People approve.</h3>
+        <h3 className="display font-semibold text-xl text-ink mt-2">Agents act. People approve.</h3>
         <div className="flex flex-wrap gap-2 mt-4">${agents.map((a,i)=>html`<span key=${a} className="text-sm rounded-full border border-line px-3 py-1 text-ink flex items-center gap-2"><i className="pulse inline-block w-1.5 h-1.5 rounded-full" style=${{background:'var(--teal)',animationDelay:(i*.25)+'s'}}></i>${a}</span>`)}</div>
         <p className="text-mute text-sm mt-4">Prices, payments and dispatch always pass a human approval, and every agent action is logged.</p>
       </div>
-      <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Core engine</p><h3 className="display font-bold text-xl text-ink mt-2">ERPNext, trimmed</h3><p className="text-mute text-sm mt-2">Selling, buying, stock, manufacturing, quality, accounts and GST. Unused features are hidden, never forked, so upgrades stay clean.</p></div>
-      <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Knowledge layer</p><h3 className="display font-bold text-xl text-ink mt-2">AI grounded in your documents</h3><p className="text-mute text-sm mt-2">SOPs, drawings and records become searchable knowledge through retrieval and a knowledge graph.</p></div>
-      <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Integrations</p><h3 className="display font-bold text-xl text-ink mt-2">Connected to how you work</h3><div className="flex flex-wrap gap-2 mt-3">${['E-invoicing & tax','Bank feeds','WhatsApp','Email','Tally & accounting bridges','Your existing apps'].map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-mute">${t}</span>`)}</div></div>
+      <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Core engine</p><h3 className="display font-semibold text-xl text-ink mt-2">ERPNext, trimmed</h3><p className="text-mute text-sm mt-2">Selling, buying, stock, manufacturing, quality, accounts and GST. Unused features are hidden, never forked, so upgrades stay clean.</p></div>
+      <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Knowledge layer</p><h3 className="display font-semibold text-xl text-ink mt-2">AI grounded in your documents</h3><p className="text-mute text-sm mt-2">SOPs, drawings and records become searchable knowledge through retrieval and a knowledge graph.</p></div>
+      <div className="glass lift p-6 md:col-span-2 min-w-0"><p className="mono text-mute">Integrations</p><h3 className="display font-semibold text-xl text-ink mt-2">Connected to how you work</h3><div className="flex flex-wrap gap-2 mt-3">${['E-invoicing & tax','Bank feeds','WhatsApp','Email','Tally & accounting bridges','Your existing apps'].map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-mute">${t}</span>`)}</div></div>
       <div className="glass lift p-6 md:col-span-3 min-w-0">
-        <p className="mono" style=${{color:'var(--gold)'}}>Management cockpit</p><h3 className="display font-bold text-xl text-ink mt-2">Decide today, not at month-end.</h3>
+        <p className="mono" style=${{color:'var(--gold)'}}>Management cockpit</p><h3 className="display font-semibold text-xl text-ink mt-2">Decide today, not at month-end.</h3>
         <svg viewBox="0 0 400 90" className="w-full mt-4" role="img" aria-label="Illustrative trend line"><path d="M0 70 L50 62 L100 66 L150 48 L200 52 L250 34 L300 30 L350 16 L400 10 L400 90 L0 90 Z" fill="var(--teal)" fillOpacity=".12"/><path d="M0 70 L50 62 L100 66 L150 48 L200 52 L250 34 L300 30 L350 16 L400 10" fill="none" stroke="var(--teal)" strokeWidth="2.5"/><circle cx="400" cy="10" r="4" fill="var(--gold)"/></svg>
         <p className="text-mute text-sm mt-2">Order book, capacity, delivery, cash, margin and service on one screen. Illustrative chart.</p>
       </div>
       <div className="glass lift p-6 md:col-span-3 min-w-0">
-        <p className="mono text-teal">Niche technology, right-sized</p><h3 className="display font-bold text-xl text-ink mt-2">The lightest technology that delivers the outcome.</h3>
+        <p className="mono text-teal">Niche technology, right-sized</p><h3 className="display font-semibold text-xl text-ink mt-2">The lightest technology that delivers the outcome.</h3>
         <ul className="mt-4 grid sm:grid-cols-2 gap-2 text-sm text-ink">${['No-code / low-code platforms','Right-sized AI models','Forecasting & planning models','Agentic automation','Open-source ERP core','Client sites hosted in your region'].map(t=>html`<li key=${t} className="flex items-center gap-2"><${Check}/>${t}</li>`)}</ul>
       </div>
     </div>
@@ -481,19 +481,19 @@ function Catalogue({products, dbState, openProduct}){
     </div>
     <div className="glass p-4 mt-8 flex flex-col gap-3">
       <div className="flex flex-wrap gap-2 items-center">
-        <input id="cat-search" className="field" style=${{maxWidth:320}} placeholder="Search products" value=${q} onChange=${e=>setQ(e.target.value)} aria-label="Search products"/>
+        <label htmlFor="cat-search" className="text-sm font-semibold text-ink">Search products</label><input id="cat-search" type="search" className="field" style=${{maxWidth:320}} placeholder="e.g. invoice, CRM" value=${q} onChange=${e=>setQ(e.target.value)}/>
         <select id="cat-seg" className="field" style=${{maxWidth:220}} value=${seg} onChange=${e=>setSeg(e.target.value)} aria-label="Filter by segment"><option value="All">All segments</option>${SEGS.map(s=>html`<option key=${s} value=${s}>${s}</option>`)}</select>
         <span className="mono text-mute ml-auto">${list.length} of ${products.length}</span>
       </div>
       <div className="flex gap-2 overflow-x-auto pb-1">${CATS.map(c=>html`<button key=${c} className=${'pill '+(cat===c?'on':'')} onClick=${()=>setCat(c)}>${c}</button>`)}</div>
     </div>
     ${products.length===0 ? html`<div className="glass p-10 mt-5 text-center">
-        <p className="display font-bold text-xl text-ink">${dbState==='loading'?'Loading the catalogue…':'The catalogue is empty right now.'}</p>
+        <p className="display font-semibold text-xl text-ink">${dbState==='loading'?'Loading the catalogue…':'The catalogue is empty right now.'}</p>
         <p className="text-mute mt-2 max-w-lg mx-auto">${dbState==='none'?'The catalogue could not be loaded. Please refresh the page, or ask us for the product list.':'Products will appear here shortly.'}</p></div>`
     : list.length===0 ? html`<div className="glass p-10 mt-5 text-center"><p className="text-ink font-semibold">No products match these filters.</p><button className="pill mt-4" onClick=${()=>{setCat('All');setSeg('All');setQ('');}}>Clear filters</button></div>`
     : html`<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">${list.map(p=>html`<button key=${p.id} className="glass lift p-6 text-left flex flex-col gap-3 min-w-0" onClick=${()=>openProduct(p)}>
         <div className="flex items-center justify-between gap-2"><span className="mono" style=${{color:p.category==='AI agent'?'var(--teal)':'var(--gold)'}}>${p.category}</span><span className="text-xs rounded-full border border-line px-2.5 py-0.5 text-mute">${p.status}</span></div>
-        <h3 className="display font-bold text-xl text-ink">${p.name}</h3>
+        <h3 className="display font-semibold text-xl text-ink">${p.name}</h3>
         <p className="text-mute text-[.95rem]">${p.summary}</p>
         <div className="mt-auto pt-2 flex items-center justify-between text-sm"><span className="text-mute">${p.segment}</span><span className="text-teal font-semibold inline-flex items-center gap-1">Details <${Arrow}/></span></div></button>`)}</div>`}
   </section>`;
@@ -501,16 +501,16 @@ function Catalogue({products, dbState, openProduct}){
 function ProductModal({p, close, enquire}){
   useEffect(()=>{ const k=e=>{ if(e.key==='Escape') close(); }; window.addEventListener('keydown',k); return ()=>window.removeEventListener('keydown',k); },[]);
   return html`<div className="scrim flex items-end sm:items-center justify-center p-4" onClick=${close}>
-    <div className="sheet w-full max-w-xl p-7 max-h-[88vh] overflow-y-auto" role="dialog" aria-modal="true" aria-label=${p.name} onClick=${e=>e.stopPropagation()}>
-      <div className="flex items-start justify-between gap-4"><div><p className="mono" style=${{color:'var(--gold)'}}>${p.category} · ${p.segment}</p><h3 className="display font-bold text-3xl text-ink mt-2">${p.name}</h3></div><button className="pill" onClick=${close}>Close</button></div>
+    <div className="sheet w-full max-w-xl p-8 max-h-[88vh] overflow-y-auto" role="dialog" aria-modal="true" aria-label=${p.name} onClick=${e=>e.stopPropagation()}>
+      <div className="flex items-start justify-between gap-4"><div><p className="mono" style=${{color:'var(--gold)'}}>${p.category} · ${p.segment}</p><h3 className="display font-semibold text-3xl text-ink mt-2">${p.name}</h3></div><button className="pill" onClick=${close}>Close</button></div>
       <p className="text-mute mt-4">${p.summary}</p>
       ${(p.outcomes||[]).length>0 && html`<div className="mt-5"><p className="mono text-teal">Business outcomes</p><ul className="mt-3 flex flex-col gap-2">${p.outcomes.map((o,i)=>html`<li key=${i} className="flex gap-2 text-ink"><span className="shrink-0 mt-0.5"><${Check}/></span>${o}</li>`)}</ul></div>`}
-      <div className="flex flex-wrap items-center justify-between gap-3 mt-7"><span className="text-sm rounded-full border border-line px-3 py-1 text-mute">Status: ${p.status}</span><button className="btn btn-primary" onClick=${()=>enquire(p)}>Enquire about this <${Arrow}/></button></div>
+      <div className="flex flex-wrap items-center justify-between gap-3 mt-8"><span className="text-sm rounded-full border border-line px-3 py-1 text-mute">Status: ${p.status}</span><button className="btn btn-primary" onClick=${()=>enquire(p)}>Enquire about this <${Arrow}/></button></div>
     </div></div>`;
 }
 
 /* ---------- Process, value calculator, why, FAQ ---------- */
-const More = ({href,children}) => html`<a href=${href} className="text-teal font-semibold inline-flex items-center gap-1.5 hover:gap-2.5 transition-all">${children} <${Arrow}/></a>`;
+const More = ({href,children}) => html`<a href=${href} className="link-more font-semibold inline-flex items-center gap-2 min-h-[44px]">${children} <${Arrow}/></a>`;
 
 /* ---------- Results by department ---------- */
 function Departments({full}){
@@ -521,7 +521,7 @@ function Departments({full}){
     </div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">${DEPTS.map(d=>html`<article key=${d[0]} className="glass lift p-6 flex flex-col gap-3 min-w-0">
       <div className="flex items-center gap-3"><${IconTile} n=${DEPT_ICONS[DEPTS.indexOf(d)]} color=${d[1]} size=${40}/><p className="mono" style=${{color:d[1]}}>${d[0]}</p></div>
-      <h3 className="display font-bold text-lg text-ink">${d[2]}</h3>
+      <h3 className="display font-semibold text-lg text-ink">${d[2]}</h3>
       ${full && html`<ul className="flex flex-col gap-2 text-[.93rem] text-ink">${d[3].map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span>${t}</li>`)}</ul>`}
       <div className="mt-auto pt-3 border-t border-line"><p className="mono text-mute mb-2">Measures we move</p><div className="flex flex-wrap gap-1.5">${d[4].map(k=>html`<span key=${k} className="text-xs rounded-full border border-line px-2.5 py-1 text-ink">${k}</span>`)}</div></div>
     </article>`)}</div>
@@ -536,8 +536,8 @@ function Offer(){
       <${More} href="/how">How engagements work<//>
     </div>
     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">${OFFER.map((o,i)=>html`<article key=${o[0]} className=${'glass lift p-6 flex flex-col gap-3 min-w-0'+(i===0?' glow-card':'')} style=${i===0?{borderColor:'var(--pink)'}:null}>
-      <p className="display font-extrabold text-3xl grad-text">${String(i+1).padStart(2,'0')}</p>
-      <h3 className="display font-bold text-lg text-ink">${o[0]}</h3><p className="text-mute text-[.95rem]">${T(o[1])}</p>
+      <p className="display font-semibold text-3xl grad-text">${String(i+1).padStart(2,'0')}</p>
+      <h3 className="display font-semibold text-lg text-ink">${o[0]}</h3><p className="text-mute text-[.95rem]">${T(o[1])}</p>
       <p className=${'mt-auto pt-3 border-t border-line font-semibold '+(i===0?'text-ink':'text-mute')}>${o[2]}</p></article>`)}</div>
   </section>`;
 }
@@ -566,15 +566,15 @@ function ErpCore(){
     <div className="glass glow-card p-6 sm:p-10" style=${{borderColor:'var(--gold)'}}>
       <div className="grid lg:grid-cols-[1fr_1.1fr] gap-8 items-start">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2"><span className="text-xs rounded-full px-2.5 py-0.5 font-bold" style=${{background:'var(--grad)',color:'var(--on)'}}>Included</span><p className="mono text-teal">Open-source ERP core</p></div>
-          <h2 className="display font-extrabold text-ink mt-4 text-[clamp(1.75rem,3.6vw,2.7rem)]"><span className="grad-text">ERPNext</span>, built in and connected to the ${SA} platform.</h2>
+          <div className="flex flex-wrap items-center gap-2"><p className="mono" style=${{color:'var(--gold)'}}>Included ·</p><p className="mono text-teal">Open-source ERP core</p></div>
+          <h2 className="display font-semibold text-ink mt-4 text-[clamp(1.75rem,3.6vw,2.7rem)]"><span className="grad-text">ERPNext</span>, built in and connected to the ${SA} platform.</h2>
           <p className="text-mute mt-4 text-lg">A complete, proven open-source ERP with every module a growing company needs, running underneath the FABRIVIA platform. Your teams work in simple screens and AI agents; ERPNext keeps the books, stock and compliance right.</p>
           <ul className="mt-6 flex flex-col gap-3">${ERP_WHY.map(w=>html`<li key=${w[0]} className="flex gap-3"><span className="shrink-0 mt-0.5"><${Check}/></span><div><p className="text-ink font-semibold">${w[0]}</p><p className="text-mute text-[.95rem]">${w[1]}</p></div></li>`)}</ul>
         </div>
         <div className="min-w-0">
           <p className="mono text-mute">Modules, all integrated</p>
-          <div className="grid sm:grid-cols-2 gap-3 mt-4">${ERP_MODULES.map((m,i)=>html`<div key=${m[0]} className="rounded-2xl border border-line p-4 min-w-0" style=${{background:'var(--panel)'}}>
-            <p className="text-ink font-bold flex items-center gap-2"><i className="inline-block w-2 h-2 rounded-full shrink-0" style=${{background:['var(--gold)','var(--pink)','var(--violet)','var(--teal)'][i%4]}}></i>${m[0]}</p>
+          <div className="grid sm:grid-cols-2 gap-4 mt-4">${ERP_MODULES.map((m,i)=>html`<div key=${m[0]} className="rounded-2xl border border-line p-4 min-w-0" style=${{background:'var(--panel)'}}>
+            <p className="text-ink font-semibold flex items-center gap-2"><i className="inline-block w-2 h-2 rounded-full shrink-0" style=${{background:['var(--gold)','var(--pink)','var(--violet)','var(--teal)'][i%4]}}></i>${m[0]}</p>
             <p className="text-mute text-sm mt-1">${m[1]}</p></div>`)}</div>
           <p className="text-mute text-xs mt-3">ERPNext is open-source software by Frappe Technologies; FABRIVIA implements, integrates and supports it.</p>
         </div>
@@ -600,14 +600,14 @@ const IT_ONE = [
 function ItPartner(){
   return html`<section id="it-partner" className="wrap py-12">
     <div className="glass glow-card p-6 sm:p-10" style=${{borderColor:'var(--violet)'}}>
-      <div className="flex flex-wrap items-center gap-2"><span className="text-xs rounded-full px-2.5 py-0.5 font-bold" style=${{background:'var(--grad)',color:'var(--on)'}}>New</span><p className="mono text-teal">Cloud hosting, storage and end-to-end IT</p></div>
-      <h2 className="display font-extrabold text-ink mt-4 text-[clamp(1.75rem,3.6vw,2.7rem)] max-w-4xl">One partner for all your <span className="grad-text">Digital, AI, Software, Hardware and Cloud</span> needs.</h2>
+      <div className="flex flex-wrap items-center gap-2"><p className="mono" style=${{color:'var(--gold)'}}>New ·</p><p className="mono text-teal">Cloud hosting, storage and end-to-end IT</p></div>
+      <h2 className="display font-semibold text-ink mt-4 text-[clamp(1.75rem,3.6vw,2.7rem)] max-w-4xl">One partner for all your <span className="grad-text">Digital, AI, Software, Hardware and Cloud</span> needs.</h2>
       <p className="text-mute mt-4 text-lg max-w-3xl">${SA} takes care of your whole IT estate, from the laptop on a desk and the scanner on the shop floor to the cloud servers, software and AI models behind them. You run the business; we keep the technology working, secure and ready to grow.</p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-8">${IT_PILLARS.map(p=>html`<article key=${p[0]} className="rounded-2xl border border-line p-5 min-w-0 flex flex-col gap-3" style=${{background:'var(--panel)',borderTop:'3px solid '+p[1]}}>
-        <${IconTile} n=${IT_ICONS[IT_PILLARS.indexOf(p)]} color=${p[1]} size=${40}/><h3 className="display font-bold text-lg" style=${{color:p[1]}}>${p[0]}</h3>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">${IT_PILLARS.map(p=>html`<article key=${p[0]} className="rounded-2xl border border-line p-6 min-w-0 flex flex-col gap-3" style=${{background:'var(--panel)',borderTop:'3px solid '+p[1]}}>
+        <${IconTile} n=${IT_ICONS[IT_PILLARS.indexOf(p)]} color=${p[1]} size=${40}/><h3 className="display font-semibold text-lg" style=${{color:p[1]}}>${p[0]}</h3>
         <ul className="flex flex-col gap-2 text-[.93rem] text-ink">${p[2].map(t=>html`<li key=${t} className="flex gap-2"><i className="inline-block w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style=${{background:p[1]}}></i><span>${t}</span></li>`)}</ul></article>`)}</div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-line">${IT_ONE.map(w=>html`<div key=${w[0]} className="flex gap-3 min-w-0"><span className="shrink-0 mt-0.5"><${Check}/></span><div><p className="text-ink font-semibold">${w[0]}</p><p className="text-mute text-[.93rem]">${w[1]}</p></div></div>`)}</div>
-      <div className="mt-7 flex flex-wrap items-center gap-3"><a href="#contact" className="btn btn-primary">Talk to us about your IT <${Arrow}/></a><p className="text-mute text-sm">Take one service, or hand us the whole estate.</p></div>
+      <div className="mt-8 flex flex-wrap items-center gap-3"><a href="#contact" className="btn btn-primary">Talk to us about your IT <${Arrow}/></a><p className="text-mute text-sm">Take one service, or hand us the whole estate.</p></div>
     </div>
   </section>`;
 }
@@ -638,9 +638,9 @@ const FabName = ({p}) => html`<span className="fabname"><span className="fab">FA
 function FabProducts({enquire}){
   return html`<section id="products" className="wrap py-20">
     <${Head} eyebrow="FABRIVIA products" title="Three products. One connected platform." sub="Start with the one you need most. All three share the same data, approvals and AI layer on the FABRIVIA platform, so each one you add makes the others stronger."/>
-    <div className="grid lg:grid-cols-3 gap-4 mt-10">${FAB.map(p=>html`<article key=${p.id} className="glass lift p-6 sm:p-7 flex flex-col gap-4 min-w-0" style=${{borderTop:'3px solid '+p.color}}>
+    <div className="grid lg:grid-cols-3 gap-4 mt-10">${FAB.map(p=>html`<article key=${p.id} className="glass lift p-6 sm:p-8 flex flex-col gap-4 min-w-0" style=${{borderTop:'3px solid '+p.color}}>
       <div><p className="mono" style=${{color:p.color}}>${p.tag}</p>
-        <h3 className="display font-extrabold text-3xl text-ink mt-3"><${FabName} p=${p}/></h3>
+        <h3 className="display font-semibold text-3xl text-ink mt-3"><${FabName} p=${p}/></h3>
         <p className="text-ink font-semibold mt-3">${p.line}</p></div>
       <ul className="flex flex-col gap-2.5 text-[.95rem] text-ink border-t border-line pt-4">${p.points.map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${t}</span></li>`)}</ul>
       <div className="mt-auto pt-4 border-t border-line flex flex-col gap-4">
@@ -658,17 +658,17 @@ function PlatformTeaser({products, openProduct}){
     <div className="glass glow-card p-6 sm:p-10 grid lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
       <div className="min-w-0">
         <${Eyebrow}>The FABRIVIA platform<//>
-        <h2 className="display font-bold text-ink mt-4 text-[clamp(1.55rem,3.3vw,2.4rem)]">One simple application for every role. A proven ERP underneath.</h2>
+        <h2 className="display font-semibold text-ink mt-4 text-[clamp(1.55rem,3.3vw,2.4rem)]">One simple application for every role. A proven ERP underneath.</h2>
         <p className="text-mute mt-4">The ${SA} platform brings a CRM, role-based homepages, simpler screens, gated approvals, AI agents, AI-led models and live dashboards together, on an ERPNext core trimmed to what you need.</p>
         <div className="flex flex-wrap gap-2 mt-5">${['FAB-Agent™','FAB-OrgTwin™','FAB-Sales™','Role-based homepages','Gated approvals','ERPNext core'].map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-ink">${t}</span>`)}</div>
-        <div className="mt-7"><a href="/platform" className="btn btn-primary">Explore the platform and catalogue <${Arrow}/></a></div>
+        <div className="mt-8"><a href="/platform" className="btn btn-primary">Explore the platform and catalogue <${Arrow}/></a></div>
       </div>
       <div className="flex flex-col gap-3 min-w-0">
         <p className="mono text-mute">From the catalogue</p>
         ${top.length===0 ? html`<div className="rounded-2xl border border-dashed border-line p-6 text-mute">Products appear here from the catalogue.</div>`
-        : top.map(p=>html`<button key=${p.id} className="rounded-2xl border border-line p-5 text-left lift min-w-0" style=${{background:'var(--panel)'}} onClick=${()=>openProduct(p)}>
+        : top.map(p=>html`<button key=${p.id} className="rounded-2xl border border-line p-6 text-left lift min-w-0" style=${{background:'var(--panel)'}} onClick=${()=>openProduct(p)}>
           <div className="flex items-center justify-between gap-2"><span className="mono" style=${{color:p.category==='AI agent'?'var(--teal)':'var(--gold)'}}>${p.category}</span><span className="text-xs rounded-full border border-line px-2.5 py-0.5 text-mute">${p.status}</span></div>
-          <p className="text-ink font-bold mt-2">${p.name}</p><p className="text-mute text-sm mt-1">${p.summary}</p></button>`)}
+          <p className="text-ink font-semibold mt-2">${p.name}</p><p className="text-mute text-sm mt-1">${p.summary}</p></button>`)}
       </div>
     </div>
   </section>`;
@@ -679,15 +679,15 @@ function Method({full}){
   return html`<section id="method" className="wrap py-20">
     <div className="flex flex-wrap items-end justify-between gap-4">
       <${Head} eyebrow="The WEAVE method" title="Five stages, from the truth to multiplied growth." sub="Witness, Envision, Assemble, Vitalise, Evolve. Review, refine and align first; then Optimise, Build and Scale. Each stage ends with a visible result, so you decide every next step on evidence."/>
-      ${!full && html`<${More} href="/how">The method in detail<//>`}
+      ${!full && html`<${More} href="/how">Read the method in detail<//>`}
     </div>
-    <ol className="grid sm:grid-cols-2 md:grid-cols-5 gap-3 mt-10">${WEAVE.map((w,i)=>html`<li key=${i} className="glass lift p-5 flex flex-col gap-2 min-w-0" style=${{borderTop:'3px solid '+w[6]}}>
-      <span className="display font-extrabold text-5xl leading-none" style=${{color:w[6]}} aria-hidden="true">${w[0]}</span>
-      <h3 className="display font-bold text-lg mt-2" style=${{color:w[6]}}>${w[1]}</h3>
-      <p className="mono text-mute" style=${{fontSize:'.66rem'}}>${w[2]}</p>
+    <ol className="grid sm:grid-cols-2 md:grid-cols-5 gap-4 mt-10">${WEAVE.map((w,i)=>html`<li key=${i} className="glass lift p-6 flex flex-col gap-2 min-w-0" style=${{borderTop:'3px solid '+w[6]}}>
+      <span className="display font-semibold text-5xl leading-none" style=${{color:w[6]}} aria-hidden="true">${w[0]}</span>
+      <h3 className="display font-semibold text-lg mt-2" style=${{color:w[6]}}>${w[1]}</h3>
+      <p className="mono text-mute">${w[2]}</p>
       ${full && html`<p className="text-mute text-[.93rem]">${T(w[3])}</p><p className="text-ink text-[.93rem]"><span className="mono block text-mute mb-1">Deliverable</span>${T(w[4])}</p>`}
       <p className="mt-auto pt-3 border-t border-line text-ink font-semibold text-[.93rem]">${w[5]}</p></li>`)}</ol>
-    <div className="grid md:grid-cols-5 gap-3 mt-3" aria-hidden="true">
+    <div className="grid md:grid-cols-5 gap-4 mt-3" aria-hidden="true">
       <div className="md:col-span-2 rounded-full border border-line px-4 py-2 text-center text-sm text-ink" style=${{background:'var(--panel)'}}>Discovery · fixed scope, about 6 weeks</div>
       <div className="md:col-span-3 rounded-full border border-line px-4 py-2 text-center text-sm text-mute">Optimise, Build and Scale · priced after Discovery</div>
     </div>
@@ -806,12 +806,12 @@ function BrandBand(){
     <div className="wrap py-20 grid lg:grid-cols-[1.25fr_1fr] gap-10 items-center">
       <div className="min-w-0">
         <p className="mono" style=${{color:'#FF8FB0'}}>Review · Optimise · Build · Scale</p>
-        <h2 id="band-h" className="display font-extrabold mt-4 text-[clamp(2rem,4.8vw,3.8rem)]" style=${{color:'#fff'}}>3x–10x performance target. <span style=${{color:'#FF8FB0'}}>Same team.</span></h2>
+        <h2 id="band-h" className="display font-semibold mt-4 text-[clamp(2rem,4.8vw,3.8rem)]" style=${{color:'#fff'}}>3x–10x performance target. <span style=${{color:'#FF8FB0'}}>Same team.</span></h2>
         <p className="mt-5 text-lg max-w-xl" style=${{color:'#E7DDF3'}}>Agents take the repetitive work. Your people review and approve. Output grows without headcount growing at the same pace.</p>
         <a href="#contact" className="btn btn-light mt-8">Book a Discovery <${Arrow}/></a>
       </div>
-      <dl className="grid grid-cols-3 gap-3">
-        ${[[60,'+','years of founder experience'],[6,'','group companies on the journey'],[3,'','FAB products on one platform']].map(k=>html`<div key=${k[2]} className="band-stat"><dt className="display font-extrabold text-[clamp(2rem,4vw,3rem)]"><${CountUp} to=${k[0]} suffix=${k[1]}/></dt><dd className="text-sm mt-1" style=${{color:'#E7DDF3'}}>${k[2]}</dd></div>`)}
+      <dl className="grid grid-cols-3 gap-4">
+        ${[[60,'+','years of founder experience'],[6,'','group companies on the journey'],[3,'','FAB products on one platform']].map(k=>html`<div key=${k[2]} className="band-stat"><dt className="display font-semibold text-[clamp(2rem,4vw,3rem)]"><${CountUp} to=${k[0]} suffix=${k[1]}/></dt><dd className="text-sm mt-1" style=${{color:'#E7DDF3'}}>${k[2]}</dd></div>`)}
       </dl>
     </div>
   </section>`;
@@ -829,7 +829,7 @@ function Showcase({full,enquire}){
     <div className="flex flex-col gap-16 mt-12">${FAB.map((p,i)=>html`<article key=${p.id} className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
       <div className=${'min-w-0 '+(i%2?'lg:order-2':'')}>
         <div className="flex items-center gap-3"><${IconTile} n=${FAB_ICON[p.id]} color=${p.color}/><p className="mono" style=${{color:p.color}}>${p.tag}</p></div>
-        <h3 className="display font-extrabold text-[clamp(1.8rem,3.4vw,2.6rem)] text-ink mt-4"><${FabName} p=${p}/></h3>
+        <h3 className="display font-semibold text-[clamp(1.8rem,3.4vw,2.6rem)] text-ink mt-4"><${FabName} p=${p}/></h3>
         <p className="text-ink text-lg font-semibold mt-3">${p.line}</p>
         <ul className="flex flex-col gap-2.5 text-[.98rem] text-ink mt-5">${(full?p.points:p.points.slice(0,3)).map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${t}</span></li>`)}</ul>
         <p className="text-mute mt-5"><span className="mono block mb-1" style=${{color:p.color}}>The result</span>${p.outcome}</p>
@@ -852,10 +852,10 @@ function MapCard(){
       ${[20,55,95,130].map(y=>html`<line key=${'h'+y} x1="0" y1=${y} x2="320" y2=${y} stroke="var(--line)" strokeWidth="1"/>`)}
       ${[40,110,190,260].map(x=>html`<line key=${'v'+x} x1=${x} y1="0" x2=${x} y2="150" stroke="var(--line)" strokeWidth="1"/>`)}
       <path d="M-10 118 C 70 98, 140 92, 200 70 S 300 34, 335 26" stroke="var(--gold)" strokeWidth="6" fill="none" strokeLinecap="round" opacity=".55"/>
-      <text x="236" y="40" fill="var(--mute)" style=${{font:'600 9px var(--body)'}}>BLR–MSR Highway</text>
+      <text x="236" y="40" fill="var(--mute)" style=${{font:'600 12px var(--body)'}}>BLR–MSR Highway</text>
       <g transform="translate(150 70)"><circle r="20" fill="var(--gold)" opacity=".18"/><path d="M0 8s-10-8.8-10-16a10 10 0 0 1 20 0c0 7.2-10 16-10 16z" fill="var(--gold)"/><circle cy="-8" r="3.6" fill="#fff"/></g>
     </svg>
-    <div className="p-4 flex items-center justify-between gap-3"><div><p className="text-ink font-semibold">Bidadi Industrial Area</p><p className="text-mute text-sm">Bengaluru, KA 562109</p></div><span className="text-teal font-semibold text-sm inline-flex items-center gap-1.5 shrink-0">Directions <${Arrow}/></span></div>
+    <div className="p-4 flex items-center justify-between gap-3"><div><p className="text-ink font-semibold">Bidadi Industrial Area</p><p className="text-mute text-sm">Bengaluru, KA 562109</p></div><span className="link font-semibold text-sm inline-flex items-center gap-1.5 shrink-0">Get directions <${Arrow}/></span></div>
   </a>`;
 }
 function Place(){
@@ -864,7 +864,7 @@ function Place(){
       <figure className="photo min-w-0"><img src=${BASE+'photos/bidadi-site.jpg'} alt="The FABRIVIA and Proman campus at Bidadi Industrial Area" loading="lazy" width="1600" height="1000"/></figure>
       <div className="flex flex-col gap-4 min-w-0">
         <${Head} eyebrow="Where we are" title="On the factory floor, not in a tower." sub="We work from Bidadi Industrial Area on the Bengaluru–Mysuru highway, next to the shop floors where our products are proven."/>
-        <div className="glass p-5"><p className="text-ink font-semibold">FABRIVIA Solutions Private Limited</p><p className="text-mute mt-1">Bidadi Industrial Area, BLR-MSR HWY<br/>Bengaluru, KA 562109</p><a href=${MAPS_URL} target="_blank" rel="noopener" className="btn btn-ghost mt-4"><${Icon} n="pin" size=${18}/> Get directions</a></div>
+        <div className="glass p-6"><p className="text-ink font-semibold">FABRIVIA Solutions Private Limited</p><p className="text-mute mt-1">Bidadi Industrial Area, BLR-MSR HWY<br/>Bengaluru, KA 562109</p><a href=${MAPS_URL} target="_blank" rel="noopener" className="btn btn-ghost mt-4"><${Icon} n="pin" size=${18}/> Get directions</a></div>
       </div>
     </div>
   </section>`;
@@ -875,14 +875,14 @@ const CLIENTS = ['PISPL','ACE','QMS Pro','Glazier Tekno Castings','ProShank','Pr
 function Proof(){
   return html`<section id="proof" className="wrap py-20">
     <${Head} eyebrow="Proof" title="Built and running in our own factory first." sub="Before we offer anything to a client, we build it and run it at Proman Group, a multi-division industrial equipment manufacturer. Proman is our client zero."/>
-    <div className="grid lg:grid-cols-[1.1fr_1fr] gap-5 mt-10 items-stretch">
+    <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 mt-10 items-stretch">
       <figure className="photo min-w-0"><img src=${BASE+'photos/shopfloor.jpg'} alt="The Proman shop floor at Bidadi, where FABRIVIA tools run every day" loading="lazy" width="1600" height="1000"/><figcaption>Proman Group · Bidadi, Bengaluru</figcaption></figure>
       <article className="glass p-6 sm:p-8 min-w-0 flex flex-col" style=${{borderColor:'var(--violet)'}}>
-        <div className="flex flex-wrap items-center justify-between gap-3"><p className="display font-bold text-2xl text-ink">Proman Group</p><span className="mono rounded-full border px-3 py-1" style=${{borderColor:'var(--pink)',color:'var(--pink)'}}>Client zero</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><p className="display font-semibold text-2xl text-ink">Proman Group</p><span className="mono" style=${{color:'var(--gold)'}}>Client zero</span></div>
         <p className="text-mute mt-2">Crushing, screening and mineral-processing equipment · Bengaluru</p>
         <p className="mono text-teal mt-6">Running today</p>
         <ul className="flex flex-col gap-2 mt-3 text-ink text-[.95rem]">${PROMAN.map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span>${t}</li>`)}</ul>
-        <div className="mt-6 rounded-2xl border border-line p-4" style=${{background:'var(--panel)'}}><p className="text-ink font-semibold">${AS} is a member of the Proman Group of Companies.</p><p className="text-mute text-sm mt-1">We are welcoming a few early clients, in India and abroad, with the founders closely involved in delivery. <a href="#contact" className="text-teal font-semibold">Talk to us</a></p></div>
+        <div className="mt-6 rounded-2xl border border-line p-4" style=${{background:'var(--panel)'}}><p className="text-ink font-semibold">${AS} is a member of the Proman Group of Companies.</p><p className="text-mute text-sm mt-1">We are welcoming a few early clients, in India and abroad, with the founders closely involved in delivery. <a href="#contact" className="link font-semibold">Talk to us</a></p></div>
       </article>
     </div>
   </section>`;
@@ -895,9 +895,9 @@ function Leaders(){
       <${Head} eyebrow="Leadership" title="Shop-floor depth meets enterprise AI." sub="60+ years between two founders: one who has run factories, one who has built enterprise technology and AI."/>
       <${More} href="/company">Meet the founders<//>
     </div>
-    <div className="grid md:grid-cols-2 gap-5 mt-10">${FOUNDERS.map(f=>html`<a key=${f.name} href="/company" className="glass lift p-4 flex items-center gap-5 min-w-0">
+    <div className="grid md:grid-cols-2 gap-6 mt-10">${FOUNDERS.map(f=>html`<a key=${f.name} href="/company" className="glass lift p-4 flex items-center gap-6 min-w-0">
       <img className="founder-img" src=${BASE+'photos/'+f.photo} alt=${f.name} width="112" height="126" loading="lazy"/>
-      <div className="min-w-0"><p className="display font-bold text-xl text-ink">${f.name}</p><p className="mono text-teal mt-1">${f.role}</p><p className="text-mute text-sm mt-2"><b className="text-ink">${f.years}</b> ${f.unit}</p></div></a>`)}</div>
+      <div className="min-w-0"><p className="display font-semibold text-xl text-ink">${f.name}</p><p className="mono text-teal mt-1">${f.role}</p><p className="text-mute text-sm mt-2"><b className="text-ink">${f.years}</b> ${f.unit}</p></div></a>`)}</div>
   </section>`;
 }
 
@@ -906,7 +906,7 @@ function Trust(){
   return html`<section id="trust" className="wrap py-20">
     <${Head} eyebrow="Trust & ownership" title="Your business, your data, your control." sub="AI only helps if you can trust it. These are the rules every engagement runs on."/>
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">${TRUST.map((t,i)=>html`<div key=${t[0]} className="glass lift p-6 min-w-0">
-      <div className="flex items-center gap-3"><${Check}/><h3 className="text-ink font-bold">${t[0]}</h3></div><p className="text-mute text-[.95rem] mt-2">${T(t[1])}</p></div>`)}</div>
+      <div className="flex items-center gap-3"><${Check}/><h3 className="text-ink font-semibold">${t[0]}</h3></div><p className="text-mute text-[.95rem] mt-2">${T(t[1])}</p></div>`)}</div>
   </section>`;
 }
 
@@ -914,10 +914,10 @@ function Trust(){
 function Engage(){
   return html`<section id="engage" className="wrap py-20">
     <${Head} eyebrow="Ways to engage" title="Start with a clear scope. Commit to the rest on evidence." sub="Discovery has a fixed, agreed scope. Optimise, Build and Scale are each scoped to your specific needs, from the roadmap Discovery produces."/>
-    <div className="grid lg:grid-cols-3 gap-4 mt-10">${ENGAGE.map((e,i)=>html`<article key=${e[0]} className=${'glass p-7 flex flex-col gap-4 min-w-0'+(e[4]?' glow-card':'')} style=${e[4]?{borderColor:'var(--pink)'}:null}>
-      <div className="flex items-center justify-between gap-2"><p className="mono" style=${{color:e[4]?'var(--pink)':'var(--mute)'}}>Step ${i+1}</p>${e[4] && html`<span className="text-xs rounded-full px-2.5 py-0.5 font-bold" style=${{background:'var(--grad)',color:'var(--on)'}}>Start here</span>`}</div>
-      <h3 className="display font-bold text-2xl text-ink">${e[0]}</h3>
-      <div><p className=${'price font-extrabold text-4xl '+(e[4]?'grad-text':'text-ink')}>${e[1]}</p><p className="text-mute text-sm mt-1">${e[2]}</p></div>
+    <div className="grid lg:grid-cols-3 gap-4 mt-10">${ENGAGE.map((e,i)=>html`<article key=${e[0]} className=${'glass p-8 flex flex-col gap-4 min-w-0'+(e[4]?' glow-card':'')} style=${e[4]?{borderColor:'var(--pink)'}:null}>
+      <div className="flex items-center justify-between gap-2"><p className="mono" style=${{color:e[4]?'var(--pink)':'var(--mute)'}}>Step ${i+1}</p>${e[4] && html`<span className="text-xs rounded-full px-2.5 py-0.5 font-semibold" style=${{background:'var(--grad)',color:'var(--on)'}}>Start here</span>`}</div>
+      <h3 className="display font-semibold text-2xl text-ink">${e[0]}</h3>
+      <div><p className=${'price font-semibold text-4xl '+(e[4]?'grad-text':'text-ink')}>${e[1]}</p><p className="text-mute text-sm mt-1">${e[2]}</p></div>
       <ul className="flex flex-col gap-2 text-[.95rem] text-ink border-t border-line pt-4">${e[3].map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${T(t)}</span></li>`)}</ul>
       ${e[4] && html`<a href="#contact" className="btn btn-primary justify-center mt-auto">Book a Discovery <${Arrow}/></a>`}
     </article>`)}</div>
@@ -930,16 +930,16 @@ function Value(){
   return html`<section id="value" className="wrap py-20">
     <${Head} eyebrow="The value math" title="What could 3x–10x mean for you?" sub="Move the sliders to model your own back office. This is an illustrative scenario, not a forecast; your real numbers come from the Discovery baseline."/>
     <div className="grid lg:grid-cols-2 gap-4 mt-10">
-      <div className="glass p-7 flex flex-col gap-6 min-w-0">
+      <div className="glass p-8 flex flex-col gap-6 min-w-0">
         <label htmlFor="v-team" className="block"><span className="flex justify-between text-ink font-semibold"><span>Back-office and operations support team today</span><span className="font-mono">${team}</span></span><input id="v-team" type="range" min="5" max="200" step="5" value=${team} onChange=${e=>setTeam(+e.target.value)} className="mt-3"/></label>
         <label htmlFor="v-growth" className="block"><span className="flex justify-between text-ink font-semibold"><span>Revenue growth you are aiming for</span><span className="font-mono">${growth}x</span></span><input id="v-growth" type="range" min="1.5" max="10" step="0.5" value=${growth} onChange=${e=>setGrowth(+e.target.value)} className="mt-3"/></label>
         <label htmlFor="v-prod" className="block"><span className="flex justify-between text-ink font-semibold"><span>Performance multiple achieved</span><span className="font-mono">${prod}x</span></span><input id="v-prod" type="range" min="1.5" max="10" step="0.5" value=${prod} onChange=${e=>setProd(+e.target.value)} className="mt-3"/></label>
       </div>
-      <div className="glass p-7 min-w-0">
+      <div className="glass p-8 min-w-0">
         <p className="mono text-mute">Team needed at ${growth}x revenue</p>
-        <div className="mt-5"><div className="flex justify-between text-sm text-mute"><span>Traditional: team grows with revenue</span><span className="font-mono text-ink">${trad} people</span></div><div className="bar mt-2" style=${{height:14}}><i style=${{width:'100%',background:'var(--mute)'}}></i></div></div>
-        <div className="mt-5"><div className="flex justify-between text-sm text-mute"><span>With FABRIVIA, at ${prod}x performance</span><span className="font-mono text-ink">${ours} people</span></div><div className="bar mt-2" style=${{height:14}}><i style=${{width:Math.max(4,ours/trad*100)+'%',background:'var(--gold)'}}></i></div></div>
-        <div className="mt-8 pt-6 border-t border-line flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="display font-extrabold text-5xl text-teal">${saved}</span><span className="text-ink">roles of capacity you would not need to hire</span></div>
+        <div className="mt-5"><div className="flex justify-between text-sm text-mute"><span>Traditional: team grows with revenue</span><span className="font-mono text-ink">${trad} people</span></div><div className="bar mt-2" style=${{height:14}}><i style=${{transform:'scaleX(1)',background:'var(--mute)'}}></i></div></div>
+        <div className="mt-5"><div className="flex justify-between text-sm text-mute"><span>With FABRIVIA, at ${prod}x performance</span><span className="font-mono text-ink">${ours} people</span></div><div className="bar mt-2" style=${{height:14}}><i style=${{transform:'scaleX('+Math.max(.04,ours/trad)+')',background:'var(--gold)'}}></i></div></div>
+        <div className="mt-8 pt-6 border-t border-line flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="display font-semibold text-5xl text-teal">${saved}</span><span className="text-ink">roles of capacity you would not need to hire</span></div>
         <p className="text-mute text-sm mt-3">Assumes the team would otherwise grow in line with revenue and that you keep your current team.</p>
       </div>
     </div>
@@ -956,20 +956,20 @@ const FOUNDERS = [
 function Company(){
   return html`<section id="company" className="wrap py-20">
     <${Head} eyebrow="Leadership" title="Built by people who have run factories and built AI." sub="Our founders bring the two things this work needs most: decades on the shop floor, and decades building enterprise technology and AI."/>
-    <div className="grid lg:grid-cols-2 gap-4 mt-10">${FOUNDERS.map(f=>html`<article key=${f.name} className="glass lift p-7 min-w-0 flex flex-col gap-4">
-      <div className="flex items-center gap-5">
+    <div className="grid lg:grid-cols-2 gap-4 mt-10">${FOUNDERS.map(f=>html`<article key=${f.name} className="glass lift p-8 min-w-0 flex flex-col gap-4">
+      <div className="flex items-center gap-6">
         <img className="founder-img lg" src=${BASE+'photos/'+f.photo} alt=${f.name} width="140" height="158" loading="lazy"/>
-        <div className="min-w-0"><h3 className="display font-bold text-2xl text-ink">${f.name}</h3><p className="mono text-teal mt-1">${f.role}</p>
-          ${f.linkedin && html`<a href=${f.linkedin} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm text-ink mt-3 hover:text-teal"><${Icon} n="linkedin" size=${18}/> LinkedIn</a>`}</div>
+        <div className="min-w-0"><h3 className="display font-semibold text-2xl text-ink">${f.name}</h3><p className="mono text-teal mt-1">${f.role}</p>
+          ${f.linkedin && html`<a href=${f.linkedin} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm text-ink mt-3 hover:text-gold"><${Icon} n="linkedin" size=${18}/> LinkedIn</a>`}</div>
       </div>
-      <p className="flex items-baseline gap-3"><span className="display font-extrabold text-4xl grad-text">${f.years}</span><span className="text-mute">${f.unit}</span></p>
+      <p className="flex items-baseline gap-3"><span className="display font-semibold text-4xl grad-text">${f.years}</span><span className="text-mute">${f.unit}</span></p>
       <p className="text-mute">${f.bio}</p>
       <div className="flex flex-wrap gap-2 mt-auto">${f.tags.map(t=>html`<span key=${t} className="text-sm rounded-full border border-line px-3 py-1 text-ink">${t}</span>`)}</div>
     </article>`)}</div>
     <div className="grid sm:grid-cols-3 gap-4 mt-4">
-      ${[['60+','years of combined experience'],['2','worlds joined: shop floor and software'],['1','accountable team, from Discovery to ownership']].map(k=>html`<div key=${k[1]} className="glass p-6"><p className="display font-extrabold text-3xl grad-text">${k[0]}</p><p className="text-mute mt-1">${k[1]}</p></div>`)}
+      ${[['60+','years of combined experience'],['2','worlds joined: shop floor and software'],['1','accountable team, from Discovery to ownership']].map(k=>html`<div key=${k[1]} className="glass p-6"><p className="display font-semibold text-3xl grad-text">${k[0]}</p><p className="text-mute mt-1">${k[1]}</p></div>`)}
     </div>
-    <div className="grid sm:grid-cols-2 gap-4 mt-4">${WHY.slice(2).map(w=>html`<div key=${w[0]} className="glass lift p-6"><h3 className="display font-bold text-lg text-ink">${w[0]}</h3><p className="text-mute mt-2">${w[1]}</p></div>`)}</div>
+    <div className="grid sm:grid-cols-2 gap-4 mt-4">${WHY.slice(2).map(w=>html`<div key=${w[0]} className="glass lift p-6"><h3 className="display font-semibold text-lg text-ink">${w[0]}</h3><p className="text-mute mt-2">${w[1]}</p></div>`)}</div>
   </section>`;
 }
 function Faq(){
@@ -977,7 +977,7 @@ function Faq(){
   return html`<section id="faq" className="wrap py-20">
     <${Head} eyebrow="Questions" title="Questions we hear first."/>
     <div className="mt-8 flex flex-col gap-3 max-w-3xl">${FAQ.map((f,i)=>html`<div key=${i} className="glass overflow-hidden">
-      <button className="w-full flex items-center justify-between gap-4 text-left p-5" aria-expanded=${open===i} onClick=${()=>setOpen(open===i?-1:i)}><span className="text-ink font-semibold">${f[0]}</span><span className="display text-2xl" style=${{color:'var(--gold)',transition:'transform .3s',transform:open===i?'rotate(45deg)':'none'}}>+</span></button>
+      <button className="w-full flex items-center justify-between gap-4 text-left p-6" aria-expanded=${open===i} onClick=${()=>setOpen(open===i?-1:i)}><span className="text-ink font-semibold">${f[0]}</span><span className="display text-2xl" style=${{color:'var(--gold)',transition:'transform .3s',transform:open===i?'rotate(45deg)':'none'}}>+</span></button>
       ${open===i && html`<p className="text-mute px-5 pb-5 -mt-1">${T(f[1])}</p>`}</div>`)}</div>
   </section>`;
 }
@@ -1002,11 +1002,11 @@ function Contact({interest, setInterest, products, site}){
     <div className="glass p-6 sm:p-10 grid lg:grid-cols-[.9fr_1.1fr] gap-10">
       <div className="min-w-0">
         <${Eyebrow}>Start with Discovery<//>
-        <h2 className="display font-extrabold text-ink mt-4 text-[clamp(2rem,4.4vw,3.4rem)]">Let's find <span className="grad-text">your 3x–10x.</span></h2>
+        <h2 className="display font-semibold text-ink mt-4 text-[clamp(2rem,4.4vw,3.4rem)]">Let's find <span className="grad-text">your 3x–10x.</span></h2>
         <p className="text-mute mt-4 max-w-md">Tell us where your business slows down. We will set up an executive conversation and agree the scope of a Discovery, wherever you are.</p>
         <dl className="mt-8 flex flex-col gap-3 text-ink">
-          ${site.email && html`<div><dt className="mono text-mute">Email</dt><dd>${/@/.test(site.email)&&!/\[/.test(site.email)?html`<a className="text-ink hover:text-teal" href=${'mailto:'+site.email}>${site.email}</a>`:site.email}</dd></div>`}
-          ${site.phone && html`<div><dt className="mono text-mute">Phone</dt><dd>${/\d{6}/.test(site.phone.replace(/\D/g,''))?html`<a className="text-ink hover:text-teal" href=${'tel:'+site.phone.replace(/[^\d+]/g,'')}>${site.phone}</a>`:site.phone}</dd></div>`}
+          ${site.email && html`<div><dt className="mono text-mute">Email</dt><dd>${/@/.test(site.email)&&!/\[/.test(site.email)?html`<a className="text-ink hover:text-gold" href=${'mailto:'+site.email}>${site.email}</a>`:site.email}</dd></div>`}
+          ${site.phone && html`<div><dt className="mono text-mute">Phone</dt><dd>${/\d{6}/.test(site.phone.replace(/\D/g,''))?html`<a className="text-ink hover:text-gold" href=${'tel:'+site.phone.replace(/[^\d+]/g,'')}>${site.phone}</a>`:site.phone}</dd></div>`}
           ${site.office && html`<div><dt className="mono text-mute">Address</dt><dd style=${{whiteSpace:'pre-line'}}>${site.office}</dd></div>`}
         </dl>
         <div className="flex flex-wrap gap-3 mt-6">
@@ -1015,7 +1015,7 @@ function Contact({interest, setInterest, products, site}){
         </div>
         <div className="mt-6 max-w-md"><${MapCard}/></div>
       </div>
-      <form className="grid sm:grid-cols-2 gap-3 content-start min-w-0" onSubmit=${submit}>
+      <form className="grid sm:grid-cols-2 gap-4 content-start min-w-0" onSubmit=${submit}>
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Your name</span><input id="c-name" className="field" autoComplete="name" required value=${f.name} onChange=${set('name')}/></label>
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Company</span><input id="c-company" className="field" autoComplete="organization" required value=${f.company} onChange=${set('company')}/></label>
         <label className="flex flex-col gap-1.5 min-w-0"><span className="text-sm font-semibold text-ink">Work email</span><input id="c-email" type="email" className="field" autoComplete="email" required value=${f.email} onChange=${set('email')}/></label>
@@ -1064,10 +1064,10 @@ function setMeta(route){
 
 /* ---------- Privacy policy (draft: have it reviewed by your lawyer) ---------- */
 function Privacy(){
-  const H=({children})=>html`<h2 className="display font-bold text-xl text-ink mt-10">${children}</h2>`;
+  const H=({children})=>html`<h2 className="display font-semibold text-xl text-ink mt-10">${children}</h2>`;
   return html`<section className="wrap py-16"><div className="max-w-3xl text-mute leading-relaxed flex flex-col gap-3">
     <${Eyebrow}>Privacy policy<//>
-    <h1 className="display font-extrabold text-ink text-[clamp(2rem,4.4vw,3rem)] mt-3">How we handle your information</h1>
+    <h1 className="display font-semibold text-ink text-[clamp(2rem,4.4vw,3rem)] mt-3">How we handle your information</h1>
     <p>Last updated: 2 December 2026. This policy explains how Fabrivia Solutions Pvt. Ltd. ("FABRIVIA", "we") collects and uses personal data shared through this website, in line with India's Digital Personal Data Protection Act, 2023 and other data-protection laws that apply to you.</p>
     <${H}>What we collect<//>
     <p>Only what you type into our enquiry form: your name, company, work email, phone number (optional), the product or service you are interested in, and your message. We also keep the date and time of the enquiry and the page you sent it from. The website does not use advertising or tracking cookies.</p>
@@ -1081,7 +1081,7 @@ function Privacy(){
     <p>You can ask to see, correct or erase the personal data we hold about you, withdraw your consent, or raise a grievance. Write to our Grievance Officer at <a className="text-teal" href="mailto:enquiry@fabrivia.in">enquiry@fabrivia.in</a>. We will respond within a reasonable time and in any case within the period set by law. If you are not satisfied, you may approach the Data Protection Board of India.</p>
     <${H}>Changes<//>
     <p>We may update this policy; the date above shows the latest version.</p>
-    <p className="mt-6"><a href="/" className="text-teal font-semibold">Back to home</a></p>
+    <p className="mt-6"><a href="/" className="link font-semibold">Go back to the home page</a></p>
   </div></section>`;
 }
 
