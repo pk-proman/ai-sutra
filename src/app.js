@@ -695,6 +695,7 @@ function Method({full}){
 
 /* ---------- Line icons (24px grid, drawn with the current text colour) ---------- */
 const ICONS = {
+ dash:['M3 4h18v12H3z','M7 12v-2M11 12V8M15 12v-3','M9 20h6M12 16v4'],
  agent:['M4 5h5v5H4z','M15 14h5v5h-5z','M9 7.5h3.5a2 2 0 0 1 2 2V14','M16.5 4l2.5 2.5L16.5 9'],
  twin:['M12 4a3.5 3.5 0 0 0-3.5 3.5A3.5 3.5 0 0 0 6 13.6 3.5 3.5 0 0 0 9.5 20 2.5 2.5 0 0 0 12 17.5z','M12 4a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1 2.5 6.1A3.5 3.5 0 0 1 14.5 20a2.5 2.5 0 0 1-2.5-2.5','M8.5 11h1.5M14 9.5h1.5M14 14.5h1.5'],
  sales:['M4 16l5-5 4 3 7-7','M15 7h5v5','M3 20h18'],
@@ -810,7 +811,7 @@ function BrandBand(){
         <a href="#contact" className="btn btn-light mt-8">Book a Discovery <${Arrow}/></a>
       </div>
       <dl className="grid grid-cols-3 gap-4">
-        ${[[60,'+','years of founder experience'],[6,'','group companies on the journey'],[6,'','FAB products, plus ready-made agents']].map(k=>html`<div key=${k[2]} className="band-stat"><dt className="display font-semibold text-[clamp(2rem,4vw,3rem)]"><${CountUp} to=${k[0]} suffix=${k[1]}/></dt><dd className="text-sm mt-1" style=${{color:'#E7DDF3'}}>${k[2]}</dd></div>`)}
+        ${[[60,'+','years of founder experience'],[6,'','group companies on the journey'],[7,'','FAB products, plus ready-made agents']].map(k=>html`<div key=${k[2]} className="band-stat"><dt className="display font-semibold text-[clamp(2rem,4vw,3rem)]"><${CountUp} to=${k[0]} suffix=${k[1]}/></dt><dd className="text-sm mt-1" style=${{color:'#E7DDF3'}}>${k[2]}</dd></div>`)}
       </dl>
     </div>
   </section>`;
@@ -822,7 +823,7 @@ function Showcase({full,enquire}){
   const screens={'FAB-Agent':html`<${Window} title="FAB-Agent · Automation run" badge="Running"><${AgentFlow}/><//>`,'FAB-OrgTwin':html`<${OrgTwinScreen}/>`,'FAB-Sales':html`<${SalesScreen}/>`};
   return html`<section id="products" className="wrap py-20">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <${Head} eyebrow="FABRIVIA products" title="Products that work together." sub="FAB-Agent, FAB-OrgTwin and FAB-Sales lead the line-up, with FAB-CRM, FAB-Support, FAB-PMS and ready-made agents alongside. All share the same data, approvals and AI layer."/>
+      <${Head} eyebrow="FABRIVIA products" title="Products that work together." sub="FAB-Agent, FAB-OrgTwin and FAB-Sales lead the line-up, with FAB-CRM, FAB-Support, FAB-PMS, FAB-MIS and ready-made agents alongside. All share the same data, approvals and AI layer."/>
       ${!full && html`<${More} href="/products">See all products<//>`}
     </div>
     <div className="flex flex-col gap-16 mt-12">${FAB.map((p,i)=>html`<article key=${p.id} className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
@@ -838,7 +839,7 @@ function Showcase({full,enquire}){
       </div>
       <div className=${'min-w-0 '+(i%2?'lg:order-1':'')}>${screens[p.id]}<p className="text-mute text-xs mt-2">Product preview with sample data</p></div>
     </article>`)}</div>
-    <p className="text-mute text-xs mt-10">FAB-Agent™, FAB-OrgTwin™, FAB-Sales™, FAB-CRM™, FAB-Support™ and FAB-PMS™ are trademarks of Fabrivia Solutions Pvt. Ltd.</p>
+    <p className="text-mute text-xs mt-10">FAB-Agent™, FAB-OrgTwin™, FAB-Sales™, FAB-CRM™, FAB-Support™, FAB-PMS™ and FAB-MIS™ are trademarks of Fabrivia Solutions Pvt. Ltd.</p>
   </section>`;
 }
 
@@ -861,7 +862,13 @@ const FAB_MORE = [
    'Goals cascade from the organisation to each division and each individual KPI',
    'Targets, weightages and scoring for every KPI on one platform',
    'Monthly and quarterly reviews with self, manager and HR sign-off',
-   'Live leadership dashboards, linked to appraisal outcomes'], outcome:'Everyone knows the number they move, and how it adds up to the company goal.' }
+   'Live leadership dashboards, linked to appraisal outcomes'], outcome:'Everyone knows the number they move, and how it adds up to the company goal.' },
+ { id:'FAB-MIS', short:'MIS', icon:'dash', color:'var(--violet)', tag:'Role-based dashboards for leadership', line:'Role-based dashboards for the MD and every C-suite executive, with deep insight across your organisation\'s data in no time.', points:[
+   'Ready dashboards for the MD, CFO, COO, sales head and every C-suite role',
+   'Connects easily to your existing platforms, applications and APIs, including ERPNext, Tally, spreadsheets and databases',
+   'Drill down from company totals to division, plant, customer or order',
+   'Daily and weekly MIS reports delivered to inbox or WhatsApp automatically',
+   'Exceptions and alerts flagged before the monthly review'], outcome:'Organisation-wide visibility for leadership, without waiting for month-end reports.' }
 ];
 const READY_AGENTS = [
  ['Purchase Invoice Automation','finance','Reads supplier invoices, matches them to the PO and goods receipt, and posts them to the ERP for one-tap approval.','No more manual invoice entry'],
@@ -871,7 +878,7 @@ const READY_AGENTS = [
  ['Lead Qualifier','marketing','Scores every incoming lead, asks the qualifying questions and routes hot leads to the right salesperson.','Sales time on best-fit buyers'],
  ['Engineering Design (2D) Automation','bulb','Generates 2D drawings from parameters and standard design templates, with the BOM ready to cost.','New designs out faster']
 ];
-const FAB_ICON2 = {...FAB_ICON,'FAB-CRM':'pin','FAB-Support':'service','FAB-PMS':'flag'};
+const FAB_ICON2 = {...FAB_ICON,'FAB-CRM':'pin','FAB-Support':'service','FAB-PMS':'flag','FAB-MIS':'dash'};
 const ALL_PRODUCTS = () => [...FAB, ...FAB_MORE];
 
 function CrmScreen(){
@@ -896,10 +903,20 @@ function PmsScreen(){
     <div className="grid grid-cols-2 gap-2 mt-2"><div className="kpi"><p className="kpi-l">KPIs on track</p><p className="kpi-v">42 / 50</p></div><div className="kpi"><p className="kpi-l">Reviews done</p><p className="kpi-v">88%</p></div></div>
   <//>`;
 }
+function MisScreen(){
+  const bars=[['Q1',62],['Q2',71],['Q3',84],['Q4 (fcst)',92]];
+  return html`<${Window} title="FAB-MIS · MD dashboard" badge="Live">
+    <div className="flex flex-wrap gap-2">${['MD','CFO','COO','Sales head'].map((r,i)=>html`<span key=${r} className="chip" style=${i?{}:{color:'var(--ink)',borderColor:'var(--gold)'}}>${r}</span>`)}</div>
+    <div className="grid grid-cols-3 gap-2 mt-2">${[['Revenue, YTD','₹48.2 Cr','+18%'],['EBITDA margin','14.6%','+1.2 pts'],['Order book','₹31.5 Cr','+9%']].map(k=>html`<div key=${k[0]} className="kpi"><p className="kpi-l">${k[0]}</p><p className="kpi-v">${k[1]}</p><p className="kpi-d" style=${{color:'var(--teal)'}}>${k[2]}</p></div>`)}</div>
+    <div className="panel mt-2"><p className="kpi-l">Revenue by quarter</p>
+      <div className="flex items-end gap-3 mt-2" style=${{height:84}}>${bars.map(b=>html`<div key=${b[0]} className="flex-1 flex flex-col items-center gap-1 min-w-0"><div className="w-full rounded-md" style=${{height:b[1]*.8+'px',background:b[0].includes('fcst')?'var(--line)':'var(--violet)'}}></div><span className="kpi-l">${b[0]}</span></div>`)}</div></div>
+    <p className="kpi-l mt-2">Sources: ERPNext · Tally · Excel · CRM API</p>
+  <//>`;
+}
 const PRODUCT_SCREEN = {
   'FAB-Agent':()=>html`<${Window} title="FAB-Agent · Automation run" badge="Running"><${AgentFlow}/><//>`,
   'FAB-OrgTwin':()=>html`<${OrgTwinScreen}/>`, 'FAB-Sales':()=>html`<${SalesScreen}/>`,
-  'FAB-CRM':()=>html`<${CrmScreen}/>`, 'FAB-Support':()=>html`<${SupportScreen}/>`, 'FAB-PMS':()=>html`<${PmsScreen}/>`
+  'FAB-CRM':()=>html`<${CrmScreen}/>`, 'FAB-Support':()=>html`<${SupportScreen}/>`, 'FAB-PMS':()=>html`<${PmsScreen}/>`, 'FAB-MIS':()=>html`<${MisScreen}/>`
 };
 const slug = id => id.toLowerCase();
 
@@ -1157,7 +1174,7 @@ const META = {
   '/': ['FABRIVIA | Connecting Processes. Creating Value. Multiplying Growth.','FABRIVIA helps MSMEs and growing companies worldwide multiply performance: review and align procedures, optimise turnaround, build AI agents and scale with AI-led models. 3x–10x with the same team.'],
   '/solutions': ['Solutions by function | FABRIVIA','What changes in marketing, sales, operations, finance, service, people, R&D and leadership, and how each process moves from as-is to measurable value.'],
   '/platform': ['FABRIVIA platform and product catalogue','The FABRIVIA platform: role-based apps, gated approvals, AI agents and AI-led models on an ERPNext core. Browse the product catalogue.'],
-  '/products': ['Products: FAB-Agent, FAB-OrgTwin, FAB-Sales, FAB-CRM, FAB-Support, FAB-PMS | FABRIVIA','Off-the-shelf products ready to deploy: workflow automation, a live digital twin of your organisation, sales, CRM and field force, IT ticketing, performance management, and ready-made AI agents.'],
+  '/products': ['AI Agents and products: FAB-Agent, FAB-OrgTwin, FAB-Sales, FAB-CRM, FAB-Support, FAB-PMS, FAB-MIS | FABRIVIA','AI agents and products ready to deploy: workflow automation, a live digital twin of your organisation, sales, CRM and field force, IT ticketing, performance management, leadership dashboards, and ready-made AI agents.'],
   '/how': ['How we work: the WEAVE method | FABRIVIA','A fixed-scope Discovery, then the WEAVE method: review and align, then Optimise turnaround, Build AI agents and automation, and Scale with AI-led models.'],
   '/company': ['Company and leadership | FABRIVIA','FABRIVIA is founded by an industrialist and a technologist, with Proman Group as client zero.'],
   '/privacy': ['Privacy policy | FABRIVIA','How FABRIVIA collects, uses and protects personal data shared through this website.']
@@ -1235,7 +1252,7 @@ function App(){
     '/': html`<${React.Fragment}><${Hero}/><${Clients}/><${Tint}><${Gaps}/><//><${Method}/><${BrandBand}/><${Showcase} enquire=${enquire}/><${Tint}><${Proof}/><${Leaders}/><//>${contact}<//>`,
     '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, how each step of your operating cycle moves from how it runs today to measurable business value, and the ERPNext core that runs underneath."/><${ErpCore}/><${ItPartner}/><${Tint}><${Departments} full=${true}/><//><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
     '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${ProductIndex} compact=${true}/><${Tint}><${Engine}/><//><${Platform}/><${Tint}><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/><//><${Trust}/>${contact}<//>`,
-    '/products': html`<${React.Fragment}><${PageHero} eyebrow="Products" title=${html`AI Agents, <span className="grad-text">ready to deploy.</span>`} sub="Six FABRIVIA products and a library of ready-made AI agents. Each one is configured to your processes, runs on the FABRIVIA platform with an ERPNext core, and shares the same data and approvals as the others."/><${ProductIndex}/><${ProductDetails} enquire=${enquire}/><${Tint}><${ReadyAgents} enquire=${enquire}/><//>${contact}<//>`,
+    '/products': html`<${React.Fragment}><${PageHero} eyebrow="Products" title=${html`AI Agents, <span className="grad-text">ready to deploy.</span>`} sub="Seven FABRIVIA products and a library of ready-made AI agents. Each one is configured to your processes, runs on the FABRIVIA platform with an ERPNext core, and shares the same data and approvals as the others."/><${ProductIndex}/><${ProductDetails} enquire=${enquire}/><${Tint}><${ReadyAgents} enquire=${enquire}/><//>${contact}<//>`,
     '/how': html`<${React.Fragment}><${PageHero} eyebrow="How we work" title=${html`From review to <span className="grad-text">multiplied growth.</span>`} sub="The WEAVE method: review, refine and align, then Optimise, Build and Scale, for a 3x–10x performance lift with the same team, one evidence-backed stage at a time."/><${Roadmap}/><${Tint}><${Method} full=${true}/><//><${Model}/><${Tint}><${Offer}/><${Engage}/><//><${Value}/><${Tint}><${Faq}/><//>${contact}<//>`,
     '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Clients}/><${Tint}><${Proof}/><//><${Place}/><${Tint}><${Trust}/><//>${contact}<//>`,
     '/privacy': html`<${Privacy}/>`
