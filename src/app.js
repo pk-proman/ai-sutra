@@ -80,7 +80,7 @@ const GAPS = [
  ['Systems that do not talk','Spreadsheets, chat apps and a half-used ERP. Every hand-off is typed again.'],
  ['Skilled people doing repetitive work','Engineers and managers lose hours to chasing, copying and reconciling.'],
  ['Numbers arrive too late','Sales, stock and delivery truth surface at month-end, after the damage.'],
- ['Growth means more headcount','Without automation, every new order needs another pair of hands.']
+ ['IT and AI spend without a plan','Tools are bought one at a time and AI pilots start without a business case, so spend rises and results do not.']
 ];
 const LAYERS = [
  ['Vision & plans','Management\'s vision becomes an annual plan, function targets and weekly measures.','Everyone knows the number they move.'],
@@ -93,12 +93,12 @@ const LAYERS = [
 const PHASES = [
  {k:'Discovery',time:'2–4 weeks',c:'var(--teal)',icon:'bulb',
   goal:'Know where you stand, and where to go.',
-  does:['Review of business and operating procedures across functions','Review of processes, hand-offs and approval paths','Review of the IT systems, software and data flow in place','Business objectives, KPIs and a baseline agreed with leadership'],
-  gets:'A transformation and AI roadmap, with objectives, KPIs, milestones and expected improvements',
+  does:['Review of business and operating procedures across functions','Review of processes, hand-offs and approval paths','Review of applications, infrastructure and data flow, with an AI-readiness check','Business objectives, KPIs and a baseline agreed with leadership'],
+  gets:'The FABRIVIA Digital Enterprise Blueprint: your transformation and AI roadmap, with objectives, KPIs, milestones and expected improvements',
   decide:'Which Stabilise priorities to take forward',
   tools:'Process and IT review playbooks, KPI baseline',
   proman:['Transformation and AI roadmap, with objectives, KPIs, milestones and improvements']},
- {k:'Stabilise',time:'1–3 months',c:'var(--gold)',icon:'flag',
+ {k:'Stabilise',time:'Up to 90 days',c:'var(--gold)',icon:'flag',
   goal:'Fix what hurts most, and see the impact fast.',
   does:['Fix critical process gaps and update operating procedures','Close IT system gaps and optimise the ERP','Bring IT systems and AI agents into sync','Deploy ready-made AI agents and products for critical processes'],
   gets:'Immediate, visible improvement in turnaround, control and data quality',
@@ -127,12 +127,12 @@ const PACKS = [
  ['Leadership Cockpit','The whole business on one screen','var(--violet)','dash',['FAB-MIS dashboards for the MD and leadership','Role-based homepages','FAB-PMS: balanced scorecard and KPIs','Live data from ERP and other systems']]
 ];
 const INDUSTRIES = [
- ['Heavy engineering & equipment','Engineered-to-order machines: long quotations, design changes, project costing and after-sales service.'],
- ['Fabrication & structural','Drawing-driven job work: material planning, sub-contracting, progress tracking and on-time dispatch.'],
- ['Foundry & castings','Melting, moulding and fettling: yield, rejection tracking and order-wise costing.'],
- ['Machining & precision components','High-mix batches: routing, capacity, quality records and customer schedules.'],
- ['Process & mineral equipment','Crushing, screening and processing plants: proposals, installation at site and spares.'],
- ['Industrial distribution & service','Spares, AMCs and field service: stock, service calls and collections.']
+ ['Heavy engineering & equipment','Engineered-to-order machines: long quotations, design changes, project costing and after-sales service.','Enquiry → design → production → dispatch → service'],
+ ['Fabrication & structural','Drawing-driven job work: material planning, sub-contracting, progress tracking and on-time dispatch.','Drawing → material → fabrication → dispatch'],
+ ['Foundry & castings','Melting, moulding and fettling: yield, rejection tracking and order-wise costing.','Order → melt → casting → finishing → invoice'],
+ ['Process & mineral equipment','Crushing, screening and processing plants: proposals, installation at site and spares.','Proposal → manufacture → installation → spares'],
+ ['Infrastructure & construction','Many sites at once: project controls, procurement, equipment and site visibility.','Project → procurement → execution → billing'],
+ ['Trading & distribution','Many products and customers: quotations, stock, logistics and collections.','Lead → quotation → order → delivery → collection']
 ];
 const REGIONS = [
  ['India','Head office and delivery team in Bengaluru, with on-site Discovery and rollout.'],
@@ -147,9 +147,10 @@ const OFFER = [
  ['AI-led scale models','Sales forecasting, design automation, production forecasting and planning, and end-to-end IT ownership on the FABRIVIA platform.','Priced after Discovery']
 ];
 const ENGAGE = [
- ['Discovery','Fixed scope','agreed upfront, 2–4 weeks',['Review of operating procedures, processes and approval paths','Review of IT systems, software and data flow','Objectives, KPIs and a baseline agreed with leadership','A transformation and AI roadmap: Stabilise, Build and Scale, with milestones and expected impact'],true],
- ['Stabilise & Build','Scoped to you','priced after Discovery',['Critical process and IT gaps fixed','ERP optimised, systems and agents in sync','Ready-made AI agents and products deployed','Solutions across functions, with role-based dashboards'],false],
- ['Scale & run','Scoped to you','priced after Discovery',['AI models: sales forecasting, production planning, design automation','Group-level MIS and visual insights','Managed FABRIVIA platform and end-to-end IT ownership','Regular value reviews against the KPIs'],false]
+ ['Digital Discovery','Fixed fee','2–4 weeks',['Review of procedures, processes and approval paths','Review of applications, infrastructure and data','Objectives, KPIs and a baseline agreed with leadership','Your Digital Enterprise Blueprint'],true],
+ ['90-day Stabilise','Fixed scope','up to 90 days',['Critical process and IT gaps fixed','ERP optimised, systems and agents in sync','Priority workflows automated with ready-made agents','Essential management dashboards'],false],
+ ['Enterprise transformation','Milestones','Build and Scale, 6–18 months',['Solutions across functions','Role-based dashboards and homepages','AI models for agreed use cases','Measured against the Blueprint KPIs'],false],
+ ['Managed digital operations','Retainer','monthly, ongoing',['Application support and IT desk','Cloud hosting and operations','Platform and agents kept up to date','Regular value reviews'],false]
 ];
 const REVIEW = ['Business and operating procedures (SOPs)','Processes and hand-offs across functions','Turnaround times and approval paths','Software, IT and data flow','Repetitive tasks ready for automation','Roles and skills'];
 const HORIZONS = [
@@ -208,7 +209,7 @@ const Head = ({eyebrow, title, sub}) => html`<div className="max-w-3xl">
   ${sub && html`<p className="text-mute mt-4 text-lg max-w-2xl">${T(sub)}</p>`}</div>`;
 
 /* ---------- Nav ---------- */
-const LINKS = [['Approach','/how'],['Solutions','/solutions'],['Products','/products'],['Industries','/industries'],['Case studies','/case-studies'],['Company','/company']];
+const LINKS = [['Approach','/how'],['Services','/solutions'],['Products','/products'],['Industries','/industries'],['Case studies','/case-studies'],['Company','/company']];
 function Nav({route}){
   const [open,setOpen] = useState(false);
   const links = LINKS;
@@ -260,7 +261,7 @@ function Hero({enquire}){
         <p className="text-mute text-lg mt-5 max-w-xl">We fix how your business runs, then put your systems and AI to work, in four phases: Discovery, Stabilise, Build and Scale. Each one is tied to your business objectives and shows measurable results. Built and proven in a major heavy-engineering equipment manufacturing group.</p>
         <div className="flex flex-wrap gap-3 mt-8">
           <a href="#contact" onClick=${demo} className="btn btn-primary">Book a Discovery call <${Arrow}/></a>
-          <a href="/how" className="btn btn-ghost">See our approach</a>
+          <a href="/assessment" className="btn btn-ghost">Take the 3-minute assessment</a>
         </div>
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 max-w-xl">
           ${HOME_PROOF.map(k=>html`<div key=${k[1]} className="glass p-4 min-w-0"><dt className="display font-semibold text-xl grad-text whitespace-nowrap">${k[0]}</dt><dd className="text-ink text-sm mt-1">${k[1]}</dd><dd className="text-mute text-xs mt-1">${k[2]}</dd></div>`)}
@@ -297,7 +298,7 @@ function Gaps(){
   const pick=v=>{ held.current=true; setWoven(v); };
   const pos=woven?WOVEN:APART;
   return html`<section id="gaps" className="wrap py-20">
-    <${Head} eyebrow="Why growth stalls" title="Most businesses don't lack effort. They lose it in the gaps." sub="Between the boardroom and the shop floor, between one system and the next, between what people know and what the business can see."/>
+    <${Head} eyebrow="Why growth stalls" title="Your business has grown. Have your systems kept up?" sub="Most businesses don't lack effort. They lose it in the gaps: between functions, between systems, and between what people know and what the business can see."/>
     <div className="grid lg:grid-cols-[1fr_1.05fr] gap-4 mt-10 items-stretch">
       <div className="glass glow-card p-6 sm:p-6 min-w-0 flex flex-col">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Compare today with FABRIVIA">
@@ -1118,7 +1119,7 @@ function Steps3(){
 function Journey(){
   return html`<section id="journey" className="wrap py-20">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <${Head} eyebrow="Our approach" title="Four phases. Results at every step." sub="Each phase ends with a measurable result and a decision that is yours: go further, or stop. You only commit to what the evidence justifies."/>
+      <${Head} eyebrow="The FABRIVIA Transformation Framework" title="Four phases. Results at every step." sub="Each phase ends with a measurable result and a decision that is yours: go further, or stop. You only commit to what the evidence justifies."/>
       <${More} href="/how">See the full approach<//>
     </div>
     <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 relative">${PHASES.map((ph,i)=>html`<li key=${ph.k} className="glass p-6 flex flex-col gap-3 min-w-0" style=${{borderTop:'3px solid '+ph.c}}>
@@ -1170,7 +1171,7 @@ function StartHere({enquire}){
         <div className="flex items-center justify-between gap-2"><p className="mono text-teal">Discovery</p><span className="text-xs rounded-full border border-line px-2.5 py-1 text-ink">${d.time} · fixed scope</span></div>
         <h3 className="display font-semibold text-2xl text-ink">Your transformation and AI roadmap.</h3>
         <ul className="flex flex-col gap-2.5 text-ink">${d.does.map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${t}</span></li>`)}</ul>
-        <p className="text-mute text-sm">You receive a roadmap with objectives, KPIs, milestones and expected improvements across Stabilise, Build and Scale.</p>
+        <p className="text-mute text-sm">You receive the FABRIVIA Digital Enterprise Blueprint: objectives, KPIs, milestones and expected improvements across Stabilise, Build and Scale. Not sure yet? <a href="/assessment" className="link">Take the free maturity assessment</a>.</p>
         <a href="#contact" onClick=${e=>go(e,'Discovery')} className="btn btn-primary justify-center mt-auto">Book a Discovery call <${Arrow}/></a>
       </article>
       <div className="grid md:grid-cols-3 gap-4 min-w-0">${PACKS.map(pk=>html`<article key=${pk[0]} className="glass p-6 flex flex-col gap-3 min-w-0" style=${{borderTop:'3px solid '+pk[2]}}>
@@ -1189,18 +1190,150 @@ function StartHere({enquire}){
 function Industries({full}){
   return html`<section id="industries" className="wrap py-20">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <${Head} eyebrow="Industries and regions" title="Built for manufacturing and engineering MSMEs." sub="We know the shop floor because we run one. We work with companies in India, the Middle East, Europe and the USA."/>
+      <${Head} eyebrow="Industries and regions" title="Manufacturing and engineering first." sub="We know the shop floor because we run one. We also serve infrastructure, construction and trading companies, in India, the Middle East, Europe and the USA."/>
       ${!full && html`<${More} href="/industries">See industries we serve<//>`}
     </div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">${INDUSTRIES.map((it,i)=>html`<article key=${it[0]} className="glass p-6 min-w-0" style=${{borderTop:'3px solid '+['var(--gold)','var(--teal)','var(--pink)','var(--violet)'][i%4]}}>
       <h3 className="display font-semibold text-lg text-ink">${it[0]}</h3>
-      ${full ? html`<p className="text-mute text-[.95rem] mt-2">${it[1]}</p>` : null}
+      ${full ? html`<p className="text-mute text-[.95rem] mt-2">${it[1]}</p><p className="text-ink text-sm mt-3 pt-3 border-t border-line">${it[2]}</p>` : html`<p className="text-mute text-sm mt-2">${it[2]}</p>`}
     </article>`)}</div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">${REGIONS.map(r=>html`<div key=${r[0]} className="glass p-5 flex gap-3 min-w-0">
       <span className="shrink-0"><${IconTile} n="pin" color="var(--teal)" size=${36}/></span>
       <span className="min-w-0"><span className="text-ink font-semibold block">${r[0]}</span><span className="text-mute text-sm">${r[1]}</span></span>
     </div>`)}</div>
   </section>`;
+}
+
+/* ---------- Six service pillars (four lead, two that make it last) ---------- */
+const SERVICES = [
+ ['Digital strategy & advisory','bulb','var(--teal)',['Digital maturity assessment','IT strategy and technology roadmap','Enterprise architecture','Technology selection and vendor evaluation','IT governance, security and risk'],'A clear, prioritised transformation roadmap'],
+ ['Business process transformation','flag','var(--gold)',['Process re-engineering','SOP design and standardisation','Workflow and approval optimisation','Cross-functional process integration','KPIs and performance management'],'Standardised, measurable operations'],
+ ['Enterprise applications & integration','software','var(--pink)',['ERP: ERPNext, or integration with yours','CRM and business applications','API and system integration','Data architecture and business intelligence','Role-based homepages and apps'],'Connected systems and one source of data'],
+ ['AI & intelligent automation','ai','var(--violet)',['AI agents and agentic workflows','Document intelligence: invoices, GRNs, drawings','Generative AI applications','Machine learning and forecasting','Process automation'],'Less manual effort, better decisions'],
+ ['Software engineering','digital','var(--teal)',['Custom enterprise software','Web and mobile apps','Cloud-native solutions','Products on the FABRIVIA platform'],'Technology built around your processes'],
+ ['Managed technology & cloud','cloud','var(--gold)',['Application support and IT desk','Cloud hosting, storage and operations','Hardware and licences','Security and compliance advisory','Continuous optimisation and AI adoption'],'Technology that keeps running and improving']
+];
+const OUTCOMES6 = [['Productivity','Less manual effort'],['Process efficiency','Standardised workflows'],['Management control','Real-time visibility'],['Data','Reliable, integrated information'],['Decisions','AI-assisted insight'],['Scalability','Growth without matching headcount']];
+function Services({full}){
+  const lead=SERVICES.slice(0,4), rest=SERVICES.slice(4);
+  return html`<section id="services" className="wrap py-20">
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <${Head} eyebrow="What we do" title="Strategy and execution, under one accountable partner." sub="Four capabilities lead every transformation. Software engineering and managed technology make it last."/>
+      ${!full && html`<${More} href="/solutions">See all services<//>`}
+    </div>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">${lead.map(sv=>html`<article key=${sv[0]} className="glass p-6 flex flex-col gap-3 min-w-0" style=${{borderTop:'3px solid '+sv[2]}}>
+      <${IconTile} n=${sv[1]} color=${sv[2]} size=${40}/>
+      <h3 className="display font-semibold text-lg text-ink">${sv[0]}</h3>
+      <ul className="flex flex-col gap-1.5 text-[.93rem] text-mute">${(full?sv[3]:sv[3].slice(0,3)).map(t=>html`<li key=${t} className="flex gap-2"><span className="inline-block w-1.5 h-1.5 rounded-full shrink-0 mt-2" style=${{background:sv[2]}}></span><span>${t}</span></li>`)}</ul>
+      <p className="mt-auto pt-3 border-t border-line text-ink font-semibold text-[.95rem]"><span className="mono block text-mute mb-1">Outcome</span>${sv[4]}</p>
+    </article>`)}</div>
+    <div className="grid md:grid-cols-2 gap-4 mt-4">${rest.map(sv=>html`<article key=${sv[0]} className="glass p-5 flex gap-4 min-w-0">
+      <span className="shrink-0"><${IconTile} n=${sv[1]} color=${sv[2]} size=${36}/></span>
+      <span className="min-w-0"><span className="text-ink font-semibold block">${sv[0]}</span><span className="text-mute text-sm">${full?sv[3].join(' · '):sv[4]}</span></span>
+    </article>`)}</div>
+    ${full && html`<div className="glass p-6 sm:p-8 mt-4"><p className="mono text-mute">What improves</p>
+      <dl className="grid grid-cols-2 lg:grid-cols-6 gap-6 mt-4">${OUTCOMES6.map(o=>html`<div key=${o[0]} className="min-w-0"><dt className="text-ink font-semibold">${o[0]}</dt><dd className="text-mute text-sm mt-1">${o[1]}</dd></div>`)}</dl>
+      <p className="text-mute text-xs mt-4">We quote measured results only from completed work, such as the Proman Group case study.</p></div>`}
+  </section>`;
+}
+
+/* ---------- The Discovery deliverable ---------- */
+const BLUEPRINT = ['Current-state business and process map','Digital maturity score: processes, people, data, applications and infrastructure','Process dependency and hand-off map','Application and integration architecture','AI and automation opportunity matrix','Target-state architecture','Prioritised initiatives with business cases','Objectives, KPIs, milestones and investment estimates'];
+function Blueprint(){
+  return html`<section id="blueprint" className="wrap py-20">
+    <div className="grid lg:grid-cols-[.9fr_1.1fr] gap-10 items-start">
+      <div className="min-w-0">
+        <${Head} eyebrow="What Discovery delivers" title="The FABRIVIA Digital Enterprise Blueprint." sub="One document that governs everything after it: where you stand, where you are going, and what each step is worth."/>
+        <p className="text-mute mt-6">It is yours to keep, whether or not you continue with us.</p>
+      </div>
+      <ol className="grid sm:grid-cols-2 gap-3 min-w-0">${BLUEPRINT.map((b,i)=>html`<li key=${b} className="glass p-4 flex gap-3 min-w-0"><span className="display font-semibold text-teal shrink-0 w-6">${i+1}</span><span className="text-ink text-[.95rem]">${b}</span></li>`)}</ol>
+    </div>
+  </section>`;
+}
+
+/* ---------- Digital maturity assessment ---------- */
+const DIMS = [
+ ['Processes & operations','var(--gold)',['Our operating procedures are documented, current and followed across functions.','Hand-offs between sales, design, purchase, production and finance follow a defined path.','Approvals happen inside a system, not on phone calls or chat.']],
+ ['Enterprise applications','var(--pink)',['Our core work runs in an ERP or business applications, not in spreadsheets.','Our applications share data automatically, without re-typing.','Each person has the screens they need for their role.']],
+ ['Data & reporting','var(--teal)',['Management sees sales, production, stock and cash on a live dashboard.','We trust our numbers without reconciling them by hand.','Month-end reports are ready within a few days.']],
+ ['Automation & AI readiness','var(--violet)',['Repetitive work such as invoice entry and reports is automated.','We know where AI could save time or improve decisions.','Our teams use AI tools in daily work, with clear rules.']],
+ ['People & governance','var(--gold)',['Someone owns digital transformation and has the time to drive it.','Teams are trained on the systems they use.','We have clear rules for data access, backups and security.']]
+];
+const SCALE4 = ['Not at all','Partly','Mostly','Fully'];
+function Assessment({enquire}){
+  const total=DIMS.reduce((n,d)=>n+d[2].length,0);
+  const [ans,setAns]=useState({});
+  const done=Object.keys(ans).length;
+  const dimScore=di=>{ const q=DIMS[di][2]; const v=q.map((_,qi)=>ans[di+'-'+qi]); if(v.some(x=>x==null)) return null; return Math.round(v.reduce((a,b)=>a+b,0)/(q.length*3)*100); };
+  const scores=DIMS.map((_,i)=>dimScore(i));
+  const complete=done===total;
+  const overall=complete?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
+  const level=overall==null?null:overall<40?['Foundational','Start with Discovery, then a 90-day Stabilise to fix the critical gaps.','var(--gold)']:overall<70?['Developing','Discovery will confirm the priorities; Stabilise and Build will connect your functions.','var(--teal)']:['Advanced','You are ready to Build further and Scale with AI. Discovery will target the highest-value use cases.','var(--violet)'];
+  const send=e=>{ e.preventDefault(); const lines=DIMS.map((d,i)=>d[0]+': '+scores[i]+'/100').join('; ');
+    enquire({name:'Discovery',message:'Digital maturity scorecard: overall '+overall+'/100 ('+level[0]+'). '+lines+'. I would like to discuss a Discovery.'}); };
+  return html`<section id="assessment" className="wrap py-12">
+    <div className="grid lg:grid-cols-[1.3fr_.7fr] gap-6 items-start">
+      <form className="flex flex-col gap-4 min-w-0" onSubmit=${e=>e.preventDefault()}>
+        ${DIMS.map((d,di)=>html`<fieldset key=${d[0]} className="glass p-6 min-w-0" style=${{borderTop:'3px solid '+d[1]}}>
+          <legend className="sr-only">${d[0]}</legend>
+          <p className="mono" style=${{color:d[1]}}>${di+1} of ${DIMS.length} · ${d[0]}</p>
+          ${d[2].map((q,qi)=>{ const k=di+'-'+qi; return html`<div key=${k} className="mt-5">
+            <p className="text-ink font-semibold" id=${'q'+k}>${q}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3" role="radiogroup" aria-labelledby=${'q'+k}>${SCALE4.map((lab,v)=>html`<label key=${lab} className=${'rounded-xl border px-3 min-h-[44px] flex items-center justify-center text-sm text-center cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-[var(--gold)] '+(ans[k]===v?'text-ink font-semibold':'text-mute border-line')} style=${ans[k]===v?{borderColor:d[1],background:'var(--panel)'}:null}>
+              <input type="radio" className="sr-only" name=${'q'+k} checked=${ans[k]===v} onChange=${()=>setAns({...ans,[k]:v})}/>${lab}</label>`)}</div>
+          </div>`; })}
+        </fieldset>`)}
+      </form>
+      <aside className="glass p-6 sm:p-8 lg:sticky lg:top-24 min-w-0" aria-live="polite">
+        <p className="mono text-mute">Your scorecard</p>
+        ${complete ? html`<p className="display font-semibold text-6xl mt-3" style=${{color:level[2]}}>${overall}<span className="text-2xl text-mute">/100</span></p>
+          <p className="text-ink font-semibold text-xl mt-1">${level[0]}</p><p className="text-mute text-sm mt-2">${level[1]}</p>`
+        : html`<p className="text-ink font-semibold text-lg mt-3">${done} of ${total} answered</p><p className="text-mute text-sm mt-1">Answer all ${total} statements to see your overall score. It takes about three minutes.</p>`}
+        <ul className="flex flex-col gap-3 mt-6">${DIMS.map((d,i)=>html`<li key=${d[0]}>
+          <div className="flex justify-between gap-2 text-sm"><span className="text-ink">${d[0]}</span><span className="text-mute">${scores[i]==null?'–':scores[i]}</span></div>
+          <div className="h-2 rounded-full mt-1.5" style=${{background:'var(--edge)'}}><div className="h-2 rounded-full" style=${{width:(scores[i]||0)+'%',background:d[1],transition:'width .25s'}}></div></div>
+        </li>`)}</ul>
+        <button type="button" disabled=${!complete} onClick=${send} className="btn btn-primary justify-center w-full mt-6 disabled:opacity-50">Send my scorecard and book Discovery <${Arrow}/></button>
+        <p className="text-mute text-xs mt-3">Your answers stay in your browser until you choose to send them.</p>
+      </aside>
+    </div>
+  </section>`;
+}
+
+/* ---------- Digital transformation for MSMEs (acquisition page) ---------- */
+const FAILS = [
+ ['Software is bought before processes are fixed','A new system on top of unclear procedures only makes the confusion faster.'],
+ ['Big-company playbooks','Programmes designed for corporations are too slow and too costly for an MSME.'],
+ ['No one owns it','Leaders are busy running the business, so the change has no driver.'],
+ ['Tools that don\'t talk','Each new app adds another place to type the same data again.'],
+ ['AI without a business case','Pilots impress in a demo, then never reach daily work.']
+];
+const ORDER3 = [
+ ['Standardise','var(--gold)','Clear procedures, hand-offs and approval paths, agreed across functions. This is what makes everything after it work.'],
+ ['Integrate','var(--teal)','One ERP core with connected applications, so data is entered once and used everywhere.'],
+ ['Automate','var(--violet)','AI agents and automation on top of clean processes and data, where they save the most time and money.']
+];
+function Msme(){
+  return html`<${React.Fragment}>
+    <section className="wrap py-16">
+      <${Head} eyebrow="Why it fails" title="Why digital transformation often fails MSMEs." sub="Not for lack of effort or budget. Five patterns repeat."/>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-10">${FAILS.map((f,i)=>html`<article key=${f[0]} className="glass p-5 min-w-0"><p className="mono text-pink">${i+1}</p><h3 className="text-ink font-semibold mt-2">${f[0]}</h3><p className="text-mute text-sm mt-2">${f[1]}</p></article>`)}</div>
+    </section>
+    <${Tint}><section className="wrap py-16">
+      <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-10 items-start">
+        <${Head} eyebrow="Software alone is not enough" title="Standardise. Integrate. Automate. In that order." sub="Buying software does not transform a business. The order of the work does."/>
+        <ol className="flex flex-col gap-4 min-w-0">${ORDER3.map((o,i)=>html`<li key=${o[0]} className="glass p-6 flex gap-4 min-w-0" style=${{borderLeft:'4px solid '+o[1]}}>
+          <span className="display font-semibold text-3xl shrink-0" style=${{color:o[1]}}>${i+1}</span>
+          <span className="min-w-0"><span className="display font-semibold text-xl text-ink block">${o[0]}</span><span className="text-mute">${o[2]}</span></span></li>`)}</ol>
+      </div>
+    </section><//>
+    <section className="wrap py-16">
+      <${Head} eyebrow="Where AI pays" title="AI creates value when it is tied to a business number." sub="Each AI use case starts with a KPI agreed in Discovery and is measured against it. At Proman Group, for example:"/>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+        ${[['Quotations','12–18 days → 2–3 days','Proposal & Quotation Engine'],['Purchasing','PR to purchase invoice, automated','PR-to-PI agent'],['Purchase orders','Every PO reviewed before release','PO review agent'],['Sales','Team performance reported automatically','Sales performance report agent']].map(x=>html`<article key=${x[0]} className="glass p-6 min-w-0"><p className="mono text-teal">${x[0]}</p><p className="display font-semibold text-xl text-ink mt-2">${x[1]}</p><p className="text-mute text-sm mt-2">${x[2]}</p></article>`)}
+      </div>
+    </section>
+  <//>`;
 }
 
 /* ---------- Where we are: address, a stylised map and directions ---------- */
@@ -1279,15 +1412,15 @@ function Trust(){
 /* ---------- Ways to engage and pricing ---------- */
 function Engage(){
   return html`<section id="engage" className="wrap py-20">
-    <${Head} eyebrow="Ways to engage" title="Start with a clear scope. Commit to the rest on evidence." sub="Discovery has a fixed, agreed scope. Stabilise, Build and Scale are each scoped to your needs, from the roadmap Discovery produces."/>
-    <div className="grid lg:grid-cols-3 gap-4 mt-10">${ENGAGE.map((e,i)=>html`<article key=${e[0]} className=${'glass p-8 flex flex-col gap-4 min-w-0'+(e[4]?' glow-card':'')} style=${e[4]?{borderColor:'var(--pink)'}:null}>
+    <${Head} eyebrow="Ways to engage" title="Four ways to engage. Commit on evidence." sub="Start with a fixed-fee Discovery. Every later engagement is scoped from the Blueprint it produces."/>
+    <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-10">${ENGAGE.map((e,i)=>html`<article key=${e[0]} className=${'glass p-8 flex flex-col gap-4 min-w-0'+(e[4]?' glow-card':'')} style=${e[4]?{borderColor:'var(--pink)'}:null}>
       <div className="flex items-center justify-between gap-2"><p className="mono" style=${{color:e[4]?'var(--pink)':'var(--mute)'}}>Step ${i+1}</p>${e[4] && html`<span className="text-xs rounded-full px-2.5 py-0.5 font-semibold" style=${{background:'var(--grad)',color:'var(--on)'}}>Start here</span>`}</div>
-      <h3 className="display font-semibold text-2xl text-ink">${e[0]}</h3>
-      <div><p className=${'price font-semibold text-4xl '+(e[4]?'grad-text':'text-ink')}>${e[1]}</p><p className="text-mute text-sm mt-1">${e[2]}</p></div>
+      <h3 className="display font-semibold text-xl text-ink">${e[0]}</h3>
+      <div><p className=${'price font-semibold text-2xl '+(e[4]?'grad-text':'text-ink')}>${e[1]}</p><p className="text-mute text-sm mt-1">${e[2]}</p></div>
       <ul className="flex flex-col gap-2 text-[.95rem] text-ink border-t border-line pt-4">${e[3].map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${T(t)}</span></li>`)}</ul>
       ${e[4] && html`<a href="#contact" className="btn btn-primary justify-center mt-auto">Book a Discovery <${Arrow}/></a>`}
     </article>`)}</div>
-    <p className="text-mute text-sm mt-4">The Discovery scope and fee are agreed with you in a short call before we start.</p>
+    <p className="text-mute text-sm mt-4">Durations are indicative. Scope follows what Discovery finds, and the Discovery scope and fee are agreed with you in a short call before we start.</p>
   </section>`;
 }
 function Value(){
@@ -1349,10 +1482,11 @@ function Faq(){
 }
 
 /* ---------- Contact: posts to /api/enquiry.php (email + optional ERPNext Lead) ---------- */
-function Contact({interest, setInterest, products, site}){
+function Contact({interest, setInterest, products, site, prefill}){
   site=site||{};
   const blank={name:'',company:'',email:'',phone:'',message:'',website:'',consent:false};
   const [f,setF]=useState(blank); const [state,setState]=useState('idle');
+  useEffect(()=>{ if(prefill) setF(x=>({...x,message:prefill})); },[prefill]);
   const set=k=>e=>setF({...f,[k]:e.target.type==='checkbox'?e.target.checked:e.target.value});
   async function submit(e){
     e.preventDefault(); if(state==='saving') return;
@@ -1401,14 +1535,16 @@ function Contact({interest, setInterest, products, site}){
 function Footer(){
   return html`<footer className="wrap pb-12 pt-4"><div className="border-t border-line pt-8 grid md:grid-cols-[1.2fr_1fr_auto] gap-6 items-start">
     <div><${Logo}/><p className="text-ink text-sm mt-3 max-w-sm font-semibold">${TAGLINE}</p><p className="text-mute text-sm mt-1 max-w-sm">AI-led digital transformation for growing MSMEs in India, the Middle East, Europe and the USA.</p></div>
-    <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer">${[['Home','/']].concat(LINKS).concat([['Contact','#contact'],['Privacy','/privacy']]).map(l=>html`<a key=${l[1]} href=${l[1]} className="navlink">${T(l[0])}</a>`)}</nav>
+    <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer">${[['Home','/']].concat(LINKS).concat([['Free assessment','/assessment'],['MSME guide','/msme'],['Contact','#contact'],['Privacy','/privacy']]).map(l=>html`<a key=${l[1]} href=${l[1]} className="navlink">${T(l[0])}</a>`)}</nav>
     <p className="text-mute text-sm">© 2026 Fabrivia Solutions Pvt. Ltd.<br/>A member of the Proman Group of Companies</p></div></footer>`;
 }
 
 /* ---------- App ---------- */
 const META = {
   '/': ['FABRIVIA | AI-led digital transformation for growing MSMEs','AI-led digital transformation for manufacturing and engineering MSMEs in India, the Middle East, Europe and the USA, in four phases: Discovery, Stabilise, Build and Scale. Proven across six companies of a heavy-engineering equipment group.'],
-  '/solutions': ['Solutions by function | FABRIVIA','What changes in marketing, sales, operations, finance, service, people, R&D and leadership, and how each process moves from as-is to measurable value.'],
+  '/solutions': ['Services: strategy, process transformation, enterprise integration and AI automation | FABRIVIA','Six service pillars for growing MSMEs: digital strategy and advisory, business process transformation, enterprise applications and integration, AI and intelligent automation, software engineering, and managed technology and cloud.'],
+  '/assessment': ['Free digital maturity assessment for MSMEs | FABRIVIA','Fifteen statements across processes, applications, data, automation and AI, and people. Get an instant scorecard and a suggested starting point for your digital transformation.'],
+  '/msme': ['Digital transformation for MSMEs: why it fails and how to get it right | FABRIVIA','Why digital transformation often fails MSMEs, why software alone is not enough, the order that works (standardise, integrate, automate), and where AI really pays.'],
   '/platform': ['FABRIVIA platform and product catalogue','The FABRIVIA platform: role-based apps, gated approvals, AI agents and AI-led models on an ERPNext core. Browse the product catalogue.'],
   '/products': ['AI Agents and products: FAB-Agent, FAB-OrgTwin, FAB-Sales, FAB-CRM, FAB-Support, FAB-PMS, FAB-MIS | FABRIVIA','AI agents and products ready to deploy: workflow automation, a live digital twin of your organisation, sales, CRM and field force, IT ticketing, performance management, leadership dashboards, and ready-made AI agents.'],
   '/how': ['Our approach: Discovery, Stabilise, Build, Scale | FABRIVIA','AI-led digital transformation in four phases: a 2–4 week Discovery and roadmap, Stabilise in 1–3 months, Build in 3–6 months and Scale over 6–18 months, each with measurable results.'],
@@ -1458,7 +1594,7 @@ function Privacy(){
 function App(){
   const [active,setActiveRaw]=useState(0); const touched=useRef(false);
   const [products,setProducts]=useState([]); const [dbState,setDbState]=useState('loading');
-  const [modal,setModal]=useState(null); const [interest,setInterest]=useState('Discovery');
+  const [modal,setModal]=useState(null); const [interest,setInterest]=useState('Discovery'); const [prefill,setPrefill]=useState('');
   const [site,setSite]=useState({email:'enquiry@fabrivia.in',phone:'+91 96632 01264',whatsapp_number:'',office:OFFICE});
   useEffect(()=>{ fetch(BASE+'content/site.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j) setSite(j); }).catch(()=>{}); },[]);
   const setActive=(i,user)=>{ if(user) touched.current=true; setActiveRaw(i); };
@@ -1467,7 +1603,7 @@ function App(){
       rows.sort((a,b)=>(a.order||100)-(b.order||100)||(a.name||'').localeCompare(b.name||'')); setProducts(rows); setDbState('ready'); })
       .catch(()=>{ if(!dead) setDbState('none'); });
     return ()=>{ dead=true; }; },[]);
-  const enquire=p=>{ setInterest(p.name); setModal(null); const el=document.getElementById('contact'); if(el) el.scrollIntoView({behavior:'smooth'}); };
+  const enquire=p=>{ setInterest(p.name); if(p.message) setPrefill(p.message); setModal(null); const el=document.getElementById('contact'); if(el) el.scrollIntoView({behavior:'smooth'}); };
   const here=()=>HASH?normPath(location.hash.startsWith('#/')?location.hash.slice(1):'/'):normPath(location.pathname);
   const [route,setRoute]=useState(here);
   /* Internal links: client-side navigation with real URLs (/solutions, /platform, ...) */
@@ -1485,13 +1621,15 @@ function App(){
     const els=[...document.querySelectorAll('main section:not(#top)')]; const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px'});
     els.forEach(el=>{ const r=el.getBoundingClientRect(); if(r.top>innerHeight){ el.classList.add('reveal'); io.observe(el); } }); return ()=>io.disconnect(); },[route]);
   useEffect(()=>{ setMeta(route); },[route]);
-  const contact=html`<${Contact} interest=${interest} setInterest=${setInterest} products=${products} site=${site}/>`;
+  const contact=html`<${Contact} interest=${interest} setInterest=${setInterest} products=${products} site=${site} prefill=${prefill}/>`;
   const pages={
-    '/': html`<${React.Fragment}><${Hero} enquire=${enquire}/><${Clients}/><${Tint}><${Gaps}/><//><${Journey}/><${Tint}><${StartHere} enquire=${enquire}/><//><${ProductIndex} compact=${true} eyebrow="Products and AI agents" title="Ready-made tools that speed up every phase." sub="Proven FABRIVIA products and AI agents, configured to your refined procedures and running on one platform."/><${Tint}><${Proof}/><//><${Industries}/><${Tint}><${Leaders}/><//>${contact}<//>`,
-    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Solutions" title=${html`Every function, every process, <span className="grad-text">connected.</span>`} sub="What changes in each function, how each step of your operating cycle moves from how it runs today to measurable business value, and the ERPNext core that runs underneath."/><${ErpCore}/><${ItPartner}/><${Tint}><${Departments} full=${true}/><//><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
+    '/': html`<${React.Fragment}><${Hero} enquire=${enquire}/><${Clients}/><${Tint}><${Gaps}/><//><${Journey}/><${Tint}><${Services}/><//><${StartHere} enquire=${enquire}/><${ProductIndex} compact=${true} eyebrow="Products and AI agents" title="Ready-made tools that speed up every phase." sub="Proven FABRIVIA products and AI agents, configured to your refined procedures and running on one platform."/><${Tint}><${Proof}/><//><${Industries}/><${Tint}><${Leaders}/><//>${contact}<//>`,
+    '/solutions': html`<${React.Fragment}><${PageHero} eyebrow="Services" title=${html`From strategy to execution, <span className="grad-text">every function connected.</span>`} sub="Six service pillars, what changes in each function, and the ERPNext core that runs underneath."/><${Services} full=${true}/><${Tint}><${ErpCore}/><//><${ItPartner}/><${Tint}><${Departments} full=${true}/><//><${Cycle} active=${active} setActive=${setActive}/>${contact}<//>`,
     '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${ProductIndex} compact=${true}/><${Tint}><${Engine}/><//><${Platform}/><${Tint}><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/><//><${Trust}/>${contact}<//>`,
     '/products': html`<${React.Fragment}><${PageHero} eyebrow="Products" title=${html`AI Agents, <span className="grad-text">ready to deploy.</span>`} sub="Seven FABRIVIA products and a library of ready-made AI agents. Each one is configured to your processes, runs on the FABRIVIA platform with an ERPNext core, and shares the same data and approvals as the others."/><${ProductIndex}/><${ProductDetails} enquire=${enquire}/><${Tint}><${ReadyAgents} enquire=${enquire}/><//><${Platform}/><${Tint}><${Engine}/><//>${contact}<//>`,
-    '/how': html`<${React.Fragment}><${PageHero} eyebrow="Our approach" title=${html`Discovery. Stabilise. Build. <span className="grad-text">Scale.</span>`} sub="AI-led digital transformation in four phases. We fix how the business runs first, then put systems and AI to work, with a measurable result and a decision that is yours at the end of every phase."/><${PhaseDetail}/><${Tint}><${StartHere} enquire=${enquire}/><//><${Model}/><${Tint}><${Engage}/><//><${Trust}/><${Tint}><${Faq}/><//>${contact}<//>`,
+    '/how': html`<${React.Fragment}><${PageHero} eyebrow="The FABRIVIA Transformation Framework" title=${html`Discovery. Stabilise. Build. <span className="grad-text">Scale.</span>`} sub="AI-led digital transformation in four phases. We fix how the business runs first, then put systems and AI to work, with a measurable result and a decision that is yours at the end of every phase."/><${PhaseDetail}/><${Tint}><${Blueprint}/><//><${Engage}/><${Tint}><${StartHere} enquire=${enquire}/><//><${Model}/><${Tint}><${Trust}/><//><${Faq}/>${contact}<//>`,
+    '/assessment': html`<${React.Fragment}><${PageHero} eyebrow="Digital maturity assessment" title=${html`Where does your business stand <span className="grad-text">today?</span>`} sub="Fifteen statements across five areas: processes, applications, data, automation and AI, and people. You get an instant scorecard and a suggested starting point. No sign-up needed."/><${Assessment} enquire=${enquire}/>${contact}<//>`,
+    '/msme': html`<${React.Fragment}><${PageHero} eyebrow="Digital transformation for MSMEs" title=${html`Why it often fails, <span className="grad-text">and how to get it right.</span>`} sub="A plain guide for owners and leaders of growing manufacturing, engineering and trading companies: what goes wrong, the order that works, and where AI really pays."/><${Msme}/><${Tint}><${Journey}/><//>${contact}<//>`,
     '/industries': html`<${React.Fragment}><${PageHero} eyebrow="Industries" title=${html`Built for manufacturing and <span className="grad-text">engineering MSMEs.</span>`} sub="Our roots are in heavy engineering, fabrication and castings. We work with growing companies in India, the Middle East, Europe and the USA."/><${Industries} full=${true}/><${Tint}><${Journey}/><//><${Trust}/>${contact}<//>`,
     '/case-studies': html`<${React.Fragment}><${PageHero} eyebrow="Case studies" title=${html`Proven in our own group <span className="grad-text">before we offer it to you.</span>`} sub="Proman Group, a multi-division heavy-engineering equipment manufacturer, went through every phase first. Here is what was delivered in each one."/><${Proof}/><${Tint}><${PhaseDetail}/><//><${Clients}/>${contact}<//>`,
     '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Clients}/><${Tint}><${Proof}/><//><${Place}/><${Tint}><${Trust}/><//>${contact}<//>`,
