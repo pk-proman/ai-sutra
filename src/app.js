@@ -1397,6 +1397,96 @@ function Msme(){
   <//>`;
 }
 
+/* ---------- Company page: who we are, belief, story, principles, why us, commitments ---------- */
+const STORY = [
+ ['The challenge','Growth creates complexity','Disconnected applications, manual workflows, fragmented data and limited visibility become barriers to the next stage of growth.','var(--gold)'],
+ ['The opportunity','Transformation needs a joined-up view','Businesses need more than another software implementation. They need clarity on processes, priorities, architecture and the outcomes technology should deliver.','var(--teal)'],
+ ['Our ambition','Make intelligence practical','Bring enterprise-grade thinking, integrated technology and responsible AI within reach of growing businesses, and make it work every day.','var(--violet)']
+];
+const PRINCIPLES = [
+ ['Business outcomes first','Technology investments should solve real business problems and deliver measurable value.'],
+ ['Processes before automation','Standardise and improve workflows before introducing automation and AI.'],
+ ['Integration over fragmentation','Connect functions, applications and information into one coherent system.'],
+ ['Intelligence by design','Embed AI and data where they create genuine operational value.'],
+ ['Partnership over projects','Work alongside customers with shared accountability and transparent delivery.'],
+ ['Continuous evolution','Build capabilities that adapt as businesses grow and their needs change.']
+];
+const COMPARE = [
+ ['Starting with a product before understanding the business','Begin with Discovery and a prioritised roadmap'],
+ ['Optimising applications one at a time','Connect processes, applications and data'],
+ ['Automating processes without reviewing them','Standardise and improve workflows before automating'],
+ ['Treating AI as a standalone experiment','Embed AI into everyday operations'],
+ ['Measuring project completion','Measure agreed milestones and business outcomes']
+];
+const COMMITS = [
+ ['Clear commitments','Transparent scope, investment, responsibilities and milestones.'],
+ ['Security by design','Careful data handling, access control and security practices suited to each engagement.'],
+ ['Responsible AI','Human oversight, sound governance and practical use of AI in business workflows.'],
+ ['Measurable progress','Agreed success measures, regular reviews and visibility of delivery.'],
+ ['Knowledge transfer','Your teams learn to understand, operate and evolve what we deliver.'],
+ ['Long-term partnership','Support, optimisation and guidance as your business evolves.']
+];
+function WhoWeAre(){
+  return html`<section id="who" className="wrap py-20">
+    <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-10 items-center">
+      <div className="min-w-0">
+        <${Head} eyebrow="Who we are" title="Technology should move your business forward, not add another layer of complexity."/>
+        <p className="text-mute text-lg mt-5">Fabrivia Solutions Private Limited is an AI-led digital transformation and technology company. We help businesses modernise operations, integrate their systems and put intelligent automation to work.</p>
+        <p className="text-mute mt-4">We bring business strategy, process excellence and technology execution together: from understanding how an organisation works today, to designing and delivering what it needs next.</p>
+      </div>
+      <figure className="glass p-8 min-w-0" style=${{borderLeft:'4px solid var(--gold)'}}>
+        <blockquote className="display font-semibold text-xl text-ink leading-snug">“Transformation starts with understanding the business, and succeeds when strategy, processes, people, data and technology move together.”</blockquote>
+        <figcaption className="mono text-mute mt-5">The FABRIVIA belief</figcaption>
+      </figure>
+    </div>
+  </section>`;
+}
+function FounderNote(){
+  return html`<section id="founders-note" className="wrap pt-20">
+    <div className="glass p-6 sm:p-10 grid lg:grid-cols-[.8fr_1.2fr] gap-8 min-w-0">
+      <${Head} eyebrow="A note from the founders" title="A more practical way to transform a business."/>
+      <div className="min-w-0 text-ink flex flex-col gap-4">
+        <p>We founded Fabrivia to close the gap between business ambition and technology execution.</p>
+        <p className="text-mute">Digital transformation should not begin with buying software or chasing the latest technology. It should begin with understanding the business: its processes, people, data, constraints and ambitions.</p>
+        <p className="text-mute">We have done this first in our own group's factories. Our commitment is to work alongside our customers in the same way, deliver practical improvements early, and build capabilities that support long-term growth.</p>
+        <p className="font-semibold mt-2">Prashant Kumar and R S Raghavan <span className="text-mute font-normal">· Founders</span></p>
+      </div>
+    </div>
+  </section>`;
+}
+function Story(){
+  return html`<section id="story" className="wrap py-20">
+    <${Head} eyebrow="Our story" title="Why FABRIVIA. Why now." sub="Technology has never been more accessible, yet many growing businesses still struggle to make it work as one connected system."/>
+    <div className="grid md:grid-cols-3 gap-4 mt-10">${STORY.map(t=>html`<article key=${t[0]} className="glass p-6 min-w-0" style=${{borderTop:'3px solid '+t[3]}}>
+      <p className="mono" style=${{color:t[3]}}>${t[0]}</p><h3 className="display font-semibold text-xl text-ink mt-2">${t[1]}</h3><p className="text-mute mt-2">${t[2]}</p></article>`)}</div>
+  </section>`;
+}
+function Principles(){
+  return html`<section id="principles" className="wrap py-20">
+    <${Head} eyebrow="Our philosophy" title="Transformation begins with understanding the business." sub="Six principles guide how we think, design and deliver."/>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">${PRINCIPLES.map((t,i)=>html`<article key=${t[0]} className="glass p-6 flex gap-4 min-w-0">
+      <span className="display font-semibold text-2xl shrink-0" style=${{color:['var(--gold)','var(--teal)','var(--pink)','var(--violet)'][i%4]}}>${i+1}</span>
+      <span className="min-w-0"><span className="text-ink font-semibold text-lg block">${t[0]}</span><span className="text-mute block mt-1">${t[1]}</span></span></article>`)}</div>
+  </section>`;
+}
+function WhyUs(){
+  return html`<section id="why-us" className="wrap py-20">
+    <${Head} eyebrow="Why FABRIVIA" title="One partner, from strategy to intelligent execution." sub="We connect decisions that are usually split across separate advisory, software and automation contracts."/>
+    <div className="glass mt-10 overflow-hidden min-w-0">
+      <div className="grid grid-cols-2 border-b border-line"><p className="p-4 sm:p-5 mono text-mute">Where fragmented engagements fall short</p><p className="p-4 sm:p-5 mono text-teal border-l border-line">The FABRIVIA approach</p></div>
+      ${COMPARE.map(r=>html`<div key=${r[0]} className="grid grid-cols-2 border-b border-line last:border-b-0">
+        <p className="p-4 sm:p-5 text-mute text-[.95rem]">${r[0]}</p><p className="p-4 sm:p-5 text-ink font-semibold text-[.95rem] border-l border-line flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${r[1]}</span></p></div>`)}
+    </div>
+  </section>`;
+}
+function Commitments(){
+  return html`<section id="commitments" className="wrap py-20">
+    <${Head} eyebrow="Our commitment" title="Transformation with accountability." sub="Every engagement is transparent, responsible and grounded in how your business really works."/>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">${COMMITS.map(t=>html`<article key=${t[0]} className="glass p-6 min-w-0" style=${{borderLeft:'3px solid var(--teal)'}}>
+      <h3 className="text-ink font-semibold text-lg">${t[0]}</h3><p className="text-mute mt-1">${t[1]}</p></article>`)}</div>
+  </section>`;
+}
+
 /* ---------- Where we are: address, a stylised map and directions ---------- */
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Big+Banyan+Tree+Road+KIADB+Kumbalgodu+Bengaluru+560074';
 function MapCard(){
@@ -1611,7 +1701,7 @@ const META = {
   '/how': ['Our approach: Discovery, Stabilise, Build, Scale | FABRIVIA','AI-led digital transformation in four phases: a 2–4 week Discovery and roadmap, Stabilise in 1–3 months, Build in 3–6 months and Scale over 6–18 months, each with measurable results.'],
   '/industries': ['Industries, domains and markets | FABRIVIA','Digital transformation and AI for manufacturing and engineering, infrastructure and construction, trading and distribution, and business services. Domains: engineering, manufacturing, supply chain, airline operations (cabin crew, in-flight, emergency response) and talent acquisition. Focus markets: India and the Middle East.'],
   '/case-studies': ['Case study: Proman Group | FABRIVIA','How a multi-division heavy-engineering equipment manufacturer went through Discovery, Stabilise, Build and Scale, with results from each phase.'],
-  '/company': ['Company and leadership | FABRIVIA','FABRIVIA is founded by an industrialist and a technologist, with Proman Group as client zero.'],
+  '/company': ['About FABRIVIA: founders, story and principles | FABRIVIA','Fabrivia Solutions is an AI-led digital transformation and technology company founded by an industrialist and a technologist. Our story, principles, commitments and leadership.'],
   '/privacy': ['Privacy policy | FABRIVIA','How FABRIVIA collects, uses and protects personal data shared through this website.']
 };
 const ROUTES = Object.keys(META);
@@ -1695,7 +1785,7 @@ function App(){
     '/msme': html`<${React.Fragment}><${PageHero} eyebrow="Digital transformation for MSMEs" title=${html`Why it often fails, <span className="grad-text">and how to get it right.</span>`} sub="A plain guide for owners and leaders of growing manufacturing, engineering and trading companies: what goes wrong, the order that works, and where AI really pays."/><${Msme}/><${Tint}><${Blueprint}/><//><${Journey}/>${contact}<//>`,
     '/industries': html`<${React.Fragment}><${PageHero} eyebrow="Industries and domains" title=${html`Manufacturing and engineering first, <span className="grad-text">with deep domain know-how.</span>`} sub="Four industries, five domains, and a focus on India and the Middle East, with clients in Europe and the USA."/><${Industries} full=${true}/><${Tint}><${Journey}/><//><${Trust}/>${contact}<//>`,
     '/case-studies': html`<${React.Fragment}><${PageHero} eyebrow="Case studies" title=${html`Proven in our own group <span className="grad-text">before we offer it to you.</span>`} sub="Proman Group, a multi-division heavy-engineering equipment manufacturer, went through every phase first. Here is what was delivered in each one."/><${Proof}/><${Tint}><${PhaseDetail}/><//><${Clients}/>${contact}<//>`,
-    '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Clients}/><${Tint}><${Proof}/><//><${Place}/><${Tint}><${Trust}/><//>${contact}<//>`,
+    '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`Building intelligent enterprises. <span className="grad-text">Enabling sustainable growth.</span>`} sub="Fabrivia helps growing businesses connect processes, integrate technology and harness AI to build intelligent, scalable enterprises. A member of the Proman Group of Companies."/><${WhoWeAre}/><${Tint}><${FounderNote}/><${Company}/><//><${Story}/><${Tint}><${Principles}/><//><${WhyUs}/><${Tint}><${Commitments}/><//><${Clients}/><${Place}/>${contact}<//>`,
     '/privacy': html`<${Privacy}/>`
   };
   const page=pages[route]||pages['/'];
