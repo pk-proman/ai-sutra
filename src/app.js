@@ -127,18 +127,23 @@ const PACKS = [
  ['Leadership Cockpit','The whole business on one screen','var(--violet)','dash',['FAB-MIS dashboards for the MD and leadership','Role-based homepages','FAB-PMS: balanced scorecard and KPIs','Live data from ERP and other systems']]
 ];
 const INDUSTRIES = [
- ['Heavy engineering & equipment','Engineered-to-order machines: long quotations, design changes, project costing and after-sales service.','Enquiry → design → production → dispatch → service'],
- ['Fabrication & structural','Drawing-driven job work: material planning, sub-contracting, progress tracking and on-time dispatch.','Drawing → material → fabrication → dispatch'],
- ['Foundry & castings','Melting, moulding and fettling: yield, rejection tracking and order-wise costing.','Order → melt → casting → finishing → invoice'],
- ['Process & mineral equipment','Crushing, screening and processing plants: proposals, installation at site and spares.','Proposal → manufacture → installation → spares'],
- ['Infrastructure & construction','Many sites at once: project controls, procurement, equipment and site visibility.','Project → procurement → execution → billing'],
- ['Trading & distribution','Many products and customers: quotations, stock, logistics and collections.','Lead → quotation → order → delivery → collection']
+ ['Manufacturing & engineering','ERP, production planning, procurement, inventory, quality and service automation.','Lead → production → dispatch → service','gear',['Heavy engineering & equipment','Fabrication & structural','Foundry & castings','Process & mineral equipment']],
+ ['Infrastructure & construction','Project controls, procurement, equipment management and site visibility across locations.','Project → procurement → execution → billing','flag',[]],
+ ['Trading & distribution','Lead-to-order integration, inventory, logistics and customer intelligence.','Lead → quotation → order → delivery → collection','sales',[]],
+ ['Business services','CRM, workflow automation, document intelligence and AI assistants.','Lead → delivery → invoicing','service',[]]
+];
+const DOMAINS = [
+ ['Engineering','bulb','var(--teal)',['2D and 3D design automation','Drawing and revision management','Techno-commercial proposals and quotations']],
+ ['Manufacturing','gear','var(--gold)',['Production planning and forecasting','Shop-floor tracking and quality','Maintenance and plant MIS']],
+ ['Supply chain','finance','var(--pink)',['Purchase request to supplier invoice','GRN, inventory and stores','Logistics and dispatch']],
+ ['Airline operations','pin','var(--violet)',['Cabin crew management','In-flight operations','Emergency response']],
+ ['Talent acquisition','people','var(--teal)',['Sourcing and screening','Interview and selection workflows','Offer and onboarding']]
 ];
 const REGIONS = [
- ['India','Head office and delivery team in Bengaluru, with on-site Discovery and rollout.'],
- ['Middle East','UAE and the GCC: remote delivery, with on-site workshops for Discovery and go-live.'],
- ['Europe','Remote-first delivery with overlapping working hours, and hosting in your region.'],
- ['USA','Remote-first delivery with planned overlap hours, and hosting in your region.']
+ ['India','Focus market','Head office and delivery team in Bengaluru, with on-site Discovery and rollout.'],
+ ['Middle East','Focus market','UAE and the GCC: on-site workshops for Discovery and go-live, remote delivery in between.'],
+ ['Europe','Also serving','Remote-first delivery with overlapping working hours, and hosting in your region.'],
+ ['USA','Also serving','Remote-first delivery with planned overlap hours, and hosting in your region.']
 ];
 const OFFER = [
  ['Discovery & roadmap','We review, refine and align your business and operating procedures, processes, software and data across every function, and turn them into a roadmap in three phases: Optimise, Build and Scale.','Fixed scope · about 6 weeks'],
@@ -182,7 +187,7 @@ const FAQ = [
  ['How soon will we see results?','Stabilise is designed for immediate impact, within 1 to 3 months: critical gaps fixed and the first AI agents live. Build brings connected functions and live dashboards within 3 to 6 months, and Scale multiplies output over 6 to 18 months. Every phase is measured against the KPIs set in Discovery.'],
  ['Is our data safe with AI?','Your data stays on a dedicated site, hosted in India or your region, with role-based access. Agents act through approvals, every action is logged, and sensitive steps use private or zero-retention models.'],
  ['Who is this built for?','Growing MSMEs and mid-sized companies in India, the Middle East, Europe and the USA that want more output without growing headcount at the same pace. Manufacturing and engineering come first: our roots are in equipment, fabrication and castings.'],
- ['Do you work with companies outside India?','Yes. We work with companies in India, the Middle East, Europe and the USA. Delivery is remote-first with overlapping working hours, with on-site workshops for Discovery and go-live where they help, and hosting in your region.']
+ ['Do you work with companies outside India?','Yes. India and the Middle East are our focus markets, and we also serve companies in Europe and the USA. Delivery is remote-first with overlapping working hours, with on-site workshops for Discovery and go-live where they help, and hosting in your region.']
 ];
 const OFFICE = 'FABRIVIA Solutions Private Limited\nBidadi Industrial Area, BLR-MSR HWY\nBengaluru, KA 562109';
 const CATS = ['All','Platform','AI agent','App','Dashboard','Service'];
@@ -1188,18 +1193,29 @@ function StartHere({enquire}){
 
 /* ---------- Industries and regions ---------- */
 function Industries({full}){
+  const tops=['var(--gold)','var(--teal)','var(--pink)','var(--violet)'];
   return html`<section id="industries" className="wrap py-20">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <${Head} eyebrow="Industries and regions" title="Manufacturing and engineering first." sub="We know the shop floor because we run one. We also serve infrastructure, construction and trading companies, in India, the Middle East, Europe and the USA."/>
-      ${!full && html`<${More} href="/industries">See industries we serve<//>`}
+      <${Head} eyebrow="Industries, domains and markets" title="Industries we serve. Domains we know deeply." sub="Manufacturing and engineering first: we know the shop floor because we run one. Our focus markets are India and the Middle East, and we also serve clients in Europe and the USA."/>
+      ${!full && html`<${More} href="/industries">See industries and domains<//>`}
     </div>
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">${INDUSTRIES.map((it,i)=>html`<article key=${it[0]} className="glass p-6 min-w-0" style=${{borderTop:'3px solid '+['var(--gold)','var(--teal)','var(--pink)','var(--violet)'][i%4]}}>
-      <h3 className="display font-semibold text-lg text-ink">${it[0]}</h3>
-      ${full ? html`<p className="text-mute text-[.95rem] mt-2">${it[1]}</p><p className="text-ink text-sm mt-3 pt-3 border-t border-line">${it[2]}</p>` : html`<p className="text-mute text-sm mt-2">${it[2]}</p>`}
+    <p className="mono text-mute mt-10">Industries</p>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-3">${INDUSTRIES.map((it,i)=>html`<article key=${it[0]} className="glass p-6 flex flex-col gap-2 min-w-0" style=${{borderTop:'3px solid '+tops[i%4]}}>
+      <${IconTile} n=${it[3]} color=${tops[i%4]} size=${36}/>
+      <h3 className="display font-semibold text-lg text-ink mt-1">${it[0]}</h3>
+      <p className="text-mute text-[.93rem]">${it[1]}</p>
+      ${full && it[4].length ? html`<ul className="flex flex-wrap gap-1.5 mt-1">${it[4].map(t=>html`<li key=${t} className="text-xs rounded-full border border-line px-2.5 py-1 text-ink">${t}</li>`)}</ul>` : null}
+      <p className="text-ink text-sm mt-auto pt-3 border-t border-line">${it[2]}</p>
     </article>`)}</div>
-    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">${REGIONS.map(r=>html`<div key=${r[0]} className="glass p-5 flex gap-3 min-w-0">
-      <span className="shrink-0"><${IconTile} n="pin" color="var(--teal)" size=${36}/></span>
-      <span className="min-w-0"><span className="text-ink font-semibold block">${r[0]}</span><span className="text-mute text-sm">${r[1]}</span></span>
+    <p className="mono text-mute mt-10">Domains</p>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-3">${DOMAINS.map(d=>html`<article key=${d[0]} className="glass p-5 flex flex-col gap-2 min-w-0">
+      <div className="flex items-center gap-3"><${IconTile} n=${d[1]} color=${d[2]} size=${32}/><h3 className="text-ink font-semibold">${d[0]}</h3></div>
+      <ul className="flex flex-col gap-1.5 text-sm text-mute mt-1">${d[3].map(t=>html`<li key=${t} className="flex gap-2"><span className="inline-block w-1.5 h-1.5 rounded-full shrink-0 mt-2" style=${{background:d[2]}}></span><span>${t}</span></li>`)}</ul>
+    </article>`)}</div>
+    <p className="mono text-mute mt-10">Markets</p>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-3">${REGIONS.map((r,i)=>html`<div key=${r[0]} className="glass p-5 flex gap-3 min-w-0" style=${i<2?{borderColor:'var(--teal)'}:null}>
+      <span className="shrink-0"><${IconTile} n="pin" color=${i<2?'var(--teal)':'var(--violet)'} size=${36}/></span>
+      <span className="min-w-0"><span className="text-ink font-semibold block">${r[0]}</span><span className=${'inline-block whitespace-nowrap text-xs rounded-full px-2 py-0.5 mt-1 '+(i<2?'text-teal border border-current':'text-mute border border-line')}>${r[1]}</span><span className="text-mute text-sm block mt-1">${r[2]}</span></span>
     </div>`)}</div>
   </section>`;
 }
@@ -1579,7 +1595,7 @@ function Contact({interest, setInterest, products, site, prefill}){
 }
 function Footer(){
   return html`<footer className="wrap pb-12 pt-4"><div className="border-t border-line pt-8 grid md:grid-cols-[1.2fr_1fr_auto] gap-6 items-start">
-    <div><${Logo}/><p className="text-ink text-sm mt-3 max-w-sm font-semibold">${TAGLINE}</p><p className="text-mute text-sm mt-1 max-w-sm">AI-led digital transformation for growing MSMEs in India, the Middle East, Europe and the USA.</p></div>
+    <div><${Logo}/><p className="text-ink text-sm mt-3 max-w-sm font-semibold">${TAGLINE}</p><p className="text-mute text-sm mt-1 max-w-sm">AI-led digital transformation for growing MSMEs. Focused on India and the Middle East; also serving Europe and the USA.</p></div>
     <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer">${[['Home','/']].concat(LINKS).concat([['Free assessment','/assessment'],['Blueprint guide','/how#blueprint'],['MSME guide','/msme'],['Contact','#contact'],['Privacy','/privacy']]).map(l=>html`<a key=${l[1]} href=${l[1]} className="navlink">${T(l[0])}</a>`)}</nav>
     <p className="text-mute text-sm">© 2026 Fabrivia Solutions Pvt. Ltd.<br/>A member of the Proman Group of Companies</p></div></footer>`;
 }
@@ -1593,7 +1609,7 @@ const META = {
   '/platform': ['FABRIVIA platform and product catalogue','The FABRIVIA platform: role-based apps, gated approvals, AI agents and AI-led models on an ERPNext core. Browse the product catalogue.'],
   '/products': ['AI Agents and products: FAB-Agent, FAB-OrgTwin, FAB-Sales, FAB-CRM, FAB-Support, FAB-PMS, FAB-MIS | FABRIVIA','AI agents and products ready to deploy: workflow automation, a live digital twin of your organisation, sales, CRM and field force, IT ticketing, performance management, leadership dashboards, and ready-made AI agents.'],
   '/how': ['Our approach: Discovery, Stabilise, Build, Scale | FABRIVIA','AI-led digital transformation in four phases: a 2–4 week Discovery and roadmap, Stabilise in 1–3 months, Build in 3–6 months and Scale over 6–18 months, each with measurable results.'],
-  '/industries': ['Industries and regions | FABRIVIA','Digital transformation and AI for heavy engineering, fabrication, foundry, machining, process equipment and industrial service companies in India, the Middle East, Europe and the USA.'],
+  '/industries': ['Industries, domains and markets | FABRIVIA','Digital transformation and AI for manufacturing and engineering, infrastructure and construction, trading and distribution, and business services. Domains: engineering, manufacturing, supply chain, airline operations (cabin crew, in-flight, emergency response) and talent acquisition. Focus markets: India and the Middle East.'],
   '/case-studies': ['Case study: Proman Group | FABRIVIA','How a multi-division heavy-engineering equipment manufacturer went through Discovery, Stabilise, Build and Scale, with results from each phase.'],
   '/company': ['Company and leadership | FABRIVIA','FABRIVIA is founded by an industrialist and a technologist, with Proman Group as client zero.'],
   '/privacy': ['Privacy policy | FABRIVIA','How FABRIVIA collects, uses and protects personal data shared through this website.']
@@ -1677,7 +1693,7 @@ function App(){
     '/how': html`<${React.Fragment}><${PageHero} eyebrow="The FABRIVIA Transformation Framework" title=${html`Discovery. Stabilise. Build. <span className="grad-text">Scale.</span>`} sub="AI-led digital transformation in four phases. We fix how the business runs first, then put systems and AI to work, with a measurable result and a decision that is yours at the end of every phase."/><${PhaseDetail}/><${Tint}><${Blueprint}/><//><${Engage}/><${Tint}><${StartHere} enquire=${enquire}/><//><${Model}/><${Tint}><${Trust}/><//><${Faq}/>${contact}<//>`,
     '/assessment': html`<${React.Fragment}><${PageHero} eyebrow="Digital maturity assessment" title=${html`Where does your business stand <span className="grad-text">today?</span>`} sub="Fifteen statements across five areas: processes, applications, data, automation and AI, and people. You get an instant scorecard and a suggested starting point. No sign-up needed."/><${Assessment} enquire=${enquire}/><section className="wrap pb-8"><div className="max-w-xl"><${GuideDownload} compact=${true}/></div></section>${contact}<//>`,
     '/msme': html`<${React.Fragment}><${PageHero} eyebrow="Digital transformation for MSMEs" title=${html`Why it often fails, <span className="grad-text">and how to get it right.</span>`} sub="A plain guide for owners and leaders of growing manufacturing, engineering and trading companies: what goes wrong, the order that works, and where AI really pays."/><${Msme}/><${Tint}><${Blueprint}/><//><${Journey}/>${contact}<//>`,
-    '/industries': html`<${React.Fragment}><${PageHero} eyebrow="Industries" title=${html`Built for manufacturing and <span className="grad-text">engineering MSMEs.</span>`} sub="Our roots are in heavy engineering, fabrication and castings. We work with growing companies in India, the Middle East, Europe and the USA."/><${Industries} full=${true}/><${Tint}><${Journey}/><//><${Trust}/>${contact}<//>`,
+    '/industries': html`<${React.Fragment}><${PageHero} eyebrow="Industries and domains" title=${html`Manufacturing and engineering first, <span className="grad-text">with deep domain know-how.</span>`} sub="Four industries, five domains, and a focus on India and the Middle East, with clients in Europe and the USA."/><${Industries} full=${true}/><${Tint}><${Journey}/><//><${Trust}/>${contact}<//>`,
     '/case-studies': html`<${React.Fragment}><${PageHero} eyebrow="Case studies" title=${html`Proven in our own group <span className="grad-text">before we offer it to you.</span>`} sub="Proman Group, a multi-division heavy-engineering equipment manufacturer, went through every phase first. Here is what was delivered in each one."/><${Proof}/><${Tint}><${PhaseDetail}/><//><${Clients}/>${contact}<//>`,
     '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Clients}/><${Tint}><${Proof}/><//><${Place}/><${Tint}><${Trust}/><//>${contact}<//>`,
     '/privacy': html`<${Privacy}/>`
