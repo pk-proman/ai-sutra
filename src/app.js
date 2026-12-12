@@ -189,7 +189,7 @@ const FAQ = [
  ['Who is this built for?','Growing MSMEs and mid-sized companies in India, the Middle East, Europe and the USA that want more output without growing headcount at the same pace. Manufacturing and engineering come first: our roots are in equipment, fabrication and castings.'],
  ['Do you work with companies outside India?','Yes. India and the Middle East are our focus markets, and we also serve companies in Europe and the USA. Delivery is remote-first with overlapping working hours, with on-site workshops for Discovery and go-live where they help, and hosting in your region.']
 ];
-const OFFICE = 'FABRIVIA Solutions Private Limited\nBidadi Industrial Area, BLR-MSR HWY\nBengaluru, KA 562109';
+const OFFICE = 'Fabrivia Solutions Private Limited\nNo. 5, Phase 2, Big Banyan Tree Road, KIADB\nKumbalgodu, Bengaluru, Karnataka 560074';
 const CATS = ['All','Platform','AI agent','App','Dashboard','Service'];
 const SEGS = ['Sales','Execution','Finance','Support','Closure','Cross-cycle'];
 const STATUSES = ['In pilot','In build','Planned'];
@@ -1398,7 +1398,7 @@ function Msme(){
 }
 
 /* ---------- Where we are: address, a stylised map and directions ---------- */
-const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Bidadi+Industrial+Area+Bengaluru+562109';
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Big+Banyan+Tree+Road+KIADB+Kumbalgodu+Bengaluru+560074';
 function MapCard(){
   return html`<a href=${MAPS_URL} target="_blank" rel="noopener" className="map-card lift" aria-label="Open FABRIVIA's location in Google Maps">
     <svg viewBox="0 0 320 150" className="w-full" aria-hidden="true">
@@ -1406,19 +1406,19 @@ function MapCard(){
       ${[20,55,95,130].map(y=>html`<line key=${'h'+y} x1="0" y1=${y} x2="320" y2=${y} stroke="var(--line)" strokeWidth="1"/>`)}
       ${[40,110,190,260].map(x=>html`<line key=${'v'+x} x1=${x} y1="0" x2=${x} y2="150" stroke="var(--line)" strokeWidth="1"/>`)}
       <path d="M-10 118 C 70 98, 140 92, 200 70 S 300 34, 335 26" stroke="var(--gold)" strokeWidth="6" fill="none" strokeLinecap="round" opacity=".55"/>
-      <text x="196" y="40" fill="var(--mute)" style=${{font:'600 12px var(--body)'}}>BLR–MSR Highway</text>
+      <text x="196" y="40" fill="var(--mute)" style=${{font:'600 12px var(--body)'}}>Big Banyan Tree Rd</text>
       <g transform="translate(150 70)"><circle r="20" fill="var(--gold)" opacity=".18"/><path d="M0 8s-10-8.8-10-16a10 10 0 0 1 20 0c0 7.2-10 16-10 16z" fill="var(--gold)"/><circle cy="-8" r="3.6" fill="#fff"/></g>
     </svg>
-    <div className="p-4 flex items-center justify-between gap-3"><div><p className="text-ink font-semibold">Bidadi Industrial Area</p><p className="text-mute text-sm">Bengaluru, KA 562109</p></div><span className="link font-semibold text-sm inline-flex items-center gap-1.5 shrink-0">Get directions <${Arrow}/></span></div>
+    <div className="p-4 flex items-center justify-between gap-3"><div><p className="text-ink font-semibold">KIADB, Kumbalgodu</p><p className="text-mute text-sm">Bengaluru, Karnataka 560074</p></div><span className="link font-semibold text-sm inline-flex items-center gap-1.5 shrink-0">Get directions <${Arrow}/></span></div>
   </a>`;
 }
 function Place(){
   return html`<section id="place" className="wrap py-20">
     <div className="grid lg:grid-cols-[1.3fr_1fr] gap-6 items-stretch">
-      <figure className="photo min-w-0"><img src=${BASE+'photos/bidadi-site.jpg'} alt="The FABRIVIA and Proman campus at Bidadi Industrial Area" loading="lazy" width="1600" height="1000"/></figure>
+      <figure className="photo min-w-0"><img src=${BASE+'photos/bidadi-site.jpg'} alt="The FABRIVIA office at Kumbalgodu, Bengaluru" loading="lazy" width="1600" height="1000"/></figure>
       <div className="flex flex-col gap-4 min-w-0">
-        <${Head} eyebrow="Where we are" title="On the factory floor, not in a tower." sub="We work from Bidadi Industrial Area on the Bengaluru–Mysuru highway, next to the shop floors where our products are proven."/>
-        <div className="glass p-6"><p className="text-ink font-semibold">FABRIVIA Solutions Private Limited</p><p className="text-mute mt-1">Bidadi Industrial Area, BLR-MSR HWY<br/>Bengaluru, KA 562109</p><a href=${MAPS_URL} target="_blank" rel="noopener" className="btn btn-ghost mt-4"><${Icon} n="pin" size=${18}/> Get directions</a></div>
+        <${Head} eyebrow="Where we are" title="On the factory floor, not in a tower." sub="Our office is in the KIADB industrial area at Kumbalgodu, Bengaluru, close to the factories where our products are proven."/>
+        <div className="glass p-6"><p className="text-ink font-semibold">Fabrivia Solutions Private Limited</p><p className="text-mute mt-1">No. 5, Phase 2, Big Banyan Tree Road, KIADB<br/>Kumbalgodu, Bengaluru, Karnataka 560074</p><p className="text-mute mt-2">Mobile: <a className="link" href="tel:+919663201264">+91 96632 01264</a></p><a href=${MAPS_URL} target="_blank" rel="noopener" className="btn btn-ghost mt-4"><${Icon} n="pin" size=${18}/> Get directions</a></div>
       </div>
     </div>
   </section>`;
@@ -1567,7 +1567,7 @@ function Contact({interest, setInterest, products, site, prefill}){
         <p className="text-mute mt-4 max-w-md">In a 30-minute call we talk through where procedures, hand-offs, systems and data are holding your business back, and agree whether a 2–4 week Discovery is the right start. India, the Middle East, Europe or the USA.</p>
         <dl className="mt-8 flex flex-col gap-3 text-ink">
           ${site.email && html`<div><dt className="mono text-mute">Email</dt><dd>${/@/.test(site.email)&&!/\[/.test(site.email)?html`<a className="text-ink hover:text-gold" href=${'mailto:'+site.email}>${site.email}</a>`:site.email}</dd></div>`}
-          ${site.phone && html`<div><dt className="mono text-mute">Phone</dt><dd>${/\d{6}/.test(site.phone.replace(/\D/g,''))?html`<a className="text-ink hover:text-gold" href=${'tel:'+site.phone.replace(/[^\d+]/g,'')}>${site.phone}</a>`:site.phone}</dd></div>`}
+          ${site.phone && html`<div><dt className="mono text-mute">Mobile</dt><dd>${/\d{6}/.test(site.phone.replace(/\D/g,''))?html`<a className="text-ink hover:text-gold" href=${'tel:'+site.phone.replace(/[^\d+]/g,'')}>${site.phone}</a>`:site.phone}</dd></div>`}
           ${site.office && html`<div><dt className="mono text-mute">Address</dt><dd style=${{whiteSpace:'pre-line'}}>${site.office}</dd></div>`}
         </dl>
         <div className="flex flex-wrap gap-3 mt-6">
@@ -1597,7 +1597,7 @@ function Footer(){
   return html`<footer className="wrap pb-12 pt-4"><div className="border-t border-line pt-8 grid md:grid-cols-[1.2fr_1fr_auto] gap-6 items-start">
     <div><${Logo}/><p className="text-ink text-sm mt-3 max-w-sm font-semibold">${TAGLINE}</p><p className="text-mute text-sm mt-1 max-w-sm">AI-led digital transformation for growing MSMEs. Focused on India and the Middle East; also serving Europe and the USA.</p></div>
     <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer">${[['Home','/']].concat(LINKS).concat([['Free assessment','/assessment'],['Blueprint guide','/how#blueprint'],['MSME guide','/msme'],['Contact','#contact'],['Privacy','/privacy']]).map(l=>html`<a key=${l[1]} href=${l[1]} className="navlink">${T(l[0])}</a>`)}</nav>
-    <p className="text-mute text-sm">© 2026 Fabrivia Solutions Pvt. Ltd.<br/>A member of the Proman Group of Companies</p></div></footer>`;
+    <p className="text-mute text-sm">© 2026 Fabrivia Solutions Pvt. Ltd.<br/>A member of the Proman Group of Companies<br/>No. 5, Phase 2, Big Banyan Tree Road, KIADB,<br/>Kumbalgodu, Bengaluru, Karnataka 560074<br/>Mobile: <a className="link" href="tel:+919663201264">+91 96632 01264</a></p></div></footer>`;
 }
 
 /* ---------- App ---------- */
