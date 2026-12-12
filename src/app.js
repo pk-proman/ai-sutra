@@ -247,8 +247,8 @@ const LIFT = [
 ];
 /* Home proof: real numbers from Proman Group. Edit here when the figures change. */
 const HOME_PROOF = [
- ['12–18 → 2–3','days to send a quotation','after the process was redesigned and automated'],
- ['6','group companies live','procedures, ERP and agents in daily use'],
+ ['10 divisions','and 9 locations connected','to one integrated MIS platform'],
+ ['Every request','tracked, from customer service to internal IT support','service automation on one consolidated dashboard'],
  ['4 regions','India · Middle East · Europe · USA','remote-first, on-site when it helps']
 ];
 function Hero({enquire}){
