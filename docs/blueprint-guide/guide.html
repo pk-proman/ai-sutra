@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The FABRIVIA Digital Enterprise Blueprint</title>
+<style>
+/* VOICE: calm, consultancy-grade. IDEA: an engineering drawing set — numbered sheets, title block. TYPE: Inter. COLOUR: ink, crimson, violet, teal on white. */
+@page{size:A4;margin:0}
+:root{--ink:#17122A;--mute:#5B5670;--line:#E6E1EE;--cr:#D21E55;--vi:#5E2B8C;--te:#077367;--pk:#A8247F;--soft:#F7F4FA}
+*{box-sizing:border-box}
+body{margin:0;font:10.5pt/1.55 Inter,'DejaVu Sans',sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:210mm;height:297mm;padding:18mm 18mm 22mm;position:relative;page-break-after:always;overflow:hidden}
+.sheet:last-child{page-break-after:auto}
+.foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--mute);border-top:1px solid var(--line);padding-top:3mm}
+.k{font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--te);font-weight:600}
+h1{font-size:30pt;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:21pt;line-height:1.15;margin:3mm 0 3mm;font-weight:700;letter-spacing:-.01em}
+h3{font-size:11.5pt;margin:0 0 1.5mm;font-weight:600}
+p{margin:0 0 3mm}.mute{color:var(--mute)}
+.lead{font-size:12pt;color:var(--mute);max-width:150mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.card{border:1px solid var(--line);border-radius:3mm;padding:5mm;background:#fff}
+.num{font-weight:700;font-size:15pt;color:var(--cr);line-height:1}
+ul{margin:0;padding-left:4.5mm}li{margin:0 0 1.3mm}
+.tag{display:inline-block;font-size:8pt;border:1px solid var(--line);border-radius:10mm;padding:.6mm 2.5mm;color:var(--ink)}
+.sample{font-size:7.5pt;color:var(--mute);font-style:italic}
+</style></head><body>
+
+<!-- 1 Cover -->
+<section class="sheet" style="padding:0">
+  <div style="height:120mm;padding:18mm;display:flex;flex-direction:column;justify-content:space-between">
+    <img src="logo-crop.png" style="width:95mm">
+    <div><p class="k">A guide to Discovery</p>
+      <h1 style="font-size:36pt;max-width:160mm">The FABRIVIA Digital Enterprise Blueprint</h1></div>
+  </div>
+  <div style="position:absolute;inset:120mm 0 0 0;background:linear-gradient(135deg,#17122A 0%,#2B1446 55%,#5E2B8C 100%);color:#fff;padding:18mm">
+    <p style="font-size:14pt;max-width:140mm;color:#E9E2F5">What you receive from Discovery, how it is built in 2–4 weeks, and how it governs every step of your AI-led digital transformation.</p>
+    <div style="display:flex;gap:4mm;margin-top:14mm">
+      <div style="flex:1;border-top:2px solid #2ED8BE;padding-top:3mm"><b>Discovery</b><br><span style="color:#C9BEDD;font-size:9pt">2–4 weeks</span></div>
+      <div style="flex:1;border-top:2px solid #FF4775;padding-top:3mm"><b>Stabilise</b><br><span style="color:#C9BEDD;font-size:9pt">Up to 90 days</span></div>
+      <div style="flex:1;border-top:2px solid #E64BAA;padding-top:3mm"><b>Build</b><br><span style="color:#C9BEDD;font-size:9pt">3–6 months</span></div>
+      <div style="flex:1;border-top:2px solid #A879FF;padding-top:3mm"><b>Scale</b><br><span style="color:#C9BEDD;font-size:9pt">6–18 months, ongoing</span></div>
+    </div>
+    <img src="fabrivia-mark-dark.png" style="position:absolute;right:-10mm;bottom:-8mm;width:120mm;opacity:.16">
+    <div style="position:absolute;left:18mm;bottom:14mm;font-size:9pt;color:#C9BEDD">fabrivia.in · enquiry@fabrivia.in<br>Fabrivia Solutions Pvt. Ltd. · A member of the Proman Group of Companies</div>
+  </div>
+</section>
+
+<!-- 2 Why -->
+<section class="sheet">
+  <p class="k">Why a Blueprint</p>
+  <h2>Most transformations fail before the first line of software.</h2>
+  <p class="lead">Growing companies rarely lack effort or budget. They lose time and money in the gaps: between functions, between systems, and between what people know and what the business can see.</p>
+  <div class="grid2" style="margin-top:8mm">
+    <div class="card"><h3>What usually goes wrong</h3><ul class="mute">
+      <li>Software is bought before procedures are fixed</li><li>Programmes are designed for large corporations</li>
+      <li>No one inside has the time to own the change</li><li>New tools add one more place to type the same data</li><li>AI pilots start without a business case</li></ul></div>
+    <div class="card" style="background:var(--soft)"><h3>What the Blueprint changes</h3><ul>
+      <li>One agreed picture of how the business runs today</li><li>Objectives and KPIs set by leadership, with a baseline</li>
+      <li>Every initiative ranked by business value and effort</li><li>A sequence that works: standardise, integrate, then automate</li><li>A document you keep, whether or not you continue with us</li></ul></div>
+  </div>
+  <h3 style="margin-top:10mm">The order of the work matters</h3>
+  <div style="display:flex;gap:4mm;margin-top:3mm">
+    <div class="card" style="flex:1;border-left:3mm solid var(--cr)"><div class="num">1</div><h3 style="margin-top:2mm">Standardise</h3><p class="mute" style="margin:0">Clear procedures, hand-offs and approval paths, agreed across functions.</p></div>
+    <div class="card" style="flex:1;border-left:3mm solid var(--te)"><div class="num" style="color:var(--te)">2</div><h3 style="margin-top:2mm">Integrate</h3><p class="mute" style="margin:0">One ERP core and connected applications: data entered once, used everywhere.</p></div>
+    <div class="card" style="flex:1;border-left:3mm solid var(--vi)"><div class="num" style="color:var(--vi)">3</div><h3 style="margin-top:2mm">Automate</h3><p class="mute" style="margin:0">AI agents and automation on clean processes and data, where they pay most.</p></div>
+  </div>
+  <div class="foot"><span>The FABRIVIA Digital Enterprise Blueprint</span><span>2</span></div>
+</section>
+
+<!-- 3 Contents -->
+<section class="sheet">
+  <p class="k">What you receive</p>
+  <h2>Eight parts, one governing document.</h2>
+  <p class="lead">The Blueprint is the output of Discovery and the reference for every later phase. Each part answers one question leadership needs settled.</p>
+  <div class="grid2" style="margin-top:6mm;gap:4mm">
+    <div class="card"><div class="num">1</div><h3 style="margin-top:2mm">Current-state business and process map</h3><p class="mute" style="margin:0">How does work really flow today, function by function, from enquiry to cash?</p></div>
+    <div class="card"><div class="num">2</div><h3 style="margin-top:2mm">Digital maturity score</h3><p class="mute" style="margin:0">Where do you stand on processes, people, data, applications and infrastructure?</p></div>
+    <div class="card"><div class="num">3</div><h3 style="margin-top:2mm">Process dependency and hand-off map</h3><p class="mute" style="margin:0">Where does work wait, get re-typed or depend on one person?</p></div>
+    <div class="card"><div class="num">4</div><h3 style="margin-top:2mm">Application and integration architecture</h3><p class="mute" style="margin:0">Which systems hold which data, and which ones fail to talk to each other?</p></div>
+    <div class="card"><div class="num">5</div><h3 style="margin-top:2mm">AI and automation opportunity matrix</h3><p class="mute" style="margin:0">Which tasks should agents and automation take on first, by value and effort?</p></div>
+    <div class="card"><div class="num">6</div><h3 style="margin-top:2mm">Target-state architecture</h3><p class="mute" style="margin:0">What does the connected business look like once Build is complete?</p></div>
+    <div class="card"><div class="num">7</div><h3 style="margin-top:2mm">Prioritised initiatives with business cases</h3><p class="mute" style="margin:0">What do we do first in Stabilise, Build and Scale, and what is each worth?</p></div>
+    <div class="card"><div class="num">8</div><h3 style="margin-top:2mm">Objectives, KPIs, milestones and investment</h3><p class="mute" style="margin:0">How will progress be measured, by when, and at what cost?</p></div>
+  </div>
+  <div class="foot"><span>The FABRIVIA Digital Enterprise Blueprint</span><span>3</span></div>
+</section>
+
+<!-- 4 How Discovery works -->
+<section class="sheet">
+  <p class="k">How Discovery works</p>
+  <h2>Two to four weeks, with your team, on your site.</h2>
+  <p class="lead">A typical four-week plan is shown below. Smaller companies can complete Discovery in two weeks; the steps stay the same.</p>
+  <table style="width:100%;border-collapse:collapse;margin-top:6mm;font-size:10pt">
+    <tr style="background:var(--soft)"><th style="text-align:left;padding:3mm;width:22mm">Week</th><th style="text-align:left;padding:3mm">What happens</th><th style="text-align:left;padding:3mm;width:58mm">Output</th></tr>
+    <tr><td style="padding:3mm;border-top:1px solid var(--line);font-weight:600;color:var(--te)">1</td><td style="padding:3mm;border-top:1px solid var(--line)">Kick-off with leadership; business objectives agreed; interviews with function heads</td><td style="padding:3mm;border-top:1px solid var(--line)" class="mute">Objectives and a list of priority processes</td></tr>
+    <tr><td style="padding:3mm;border-top:1px solid var(--line);font-weight:600;color:var(--te)">2</td><td style="padding:3mm;border-top:1px solid var(--line)">Process and SOP walk-throughs on the floor; review of applications, infrastructure and data</td><td style="padding:3mm;border-top:1px solid var(--line)" class="mute">Current-state and hand-off maps; systems inventory</td></tr>
+    <tr><td style="padding:3mm;border-top:1px solid var(--line);font-weight:600;color:var(--te)">3</td><td style="padding:3mm;border-top:1px solid var(--line)">Analysis: maturity scoring, KPI baseline, AI and automation opportunities, target state</td><td style="padding:3mm;border-top:1px solid var(--line)" class="mute">Maturity score; opportunity matrix; target architecture</td></tr>
+    <tr><td style="padding:3mm;border-top:1px solid var(--line);font-weight:600;color:var(--te)">4</td><td style="padding:3mm;border-top:1px solid var(--line)">Roadmap and business cases; leadership read-out and decision on Stabilise priorities</td><td style="padding:3mm;border-top:1px solid var(--line)" class="mute">The Blueprint, presented and handed over</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:9mm">
+    <div class="card"><h3>What we need from you</h3><ul class="mute">
+      <li>A sponsor from leadership, usually the MD or CEO</li><li>About two hours with each function head</li>
+      <li>Read-only access to your ERP and key systems</li><li>Existing SOPs, reports and a few sample documents</li></ul></div>
+    <div class="card"><h3>What you can expect from us</h3><ul class="mute">
+      <li>A fixed scope and fee, agreed before we start</li><li>Senior people on site, not just a questionnaire</li>
+      <li>Confidentiality, with an NDA if you prefer</li><li>A Blueprint you own outright</li></ul></div>
+  </div>
+  <div class="foot"><span>The FABRIVIA Digital Enterprise Blueprint</span><span>4</span></div>
+</section>
+
+<!-- 5 Sample pages -->
+<section class="sheet">
+  <p class="k">Inside the Blueprint</p>
+  <h2>A look at two of the eight parts.</h2>
+  <p class="sample">Illustrative example for a fictional mid-sized engineering company. Your Blueprint is built from your own data.</p>
+  <div class="card" style="margin-top:4mm">
+    <h3>Part 2 · Digital maturity score</h3>
+    <div style="display:grid;grid-template-columns:1fr 4fr 12mm;gap:2.5mm 4mm;align-items:center;margin-top:3mm;font-size:9.5pt">
+      <span>Processes</span><div style="height:3mm;background:var(--line);border-radius:2mm"><div style="width:38%;height:100%;background:var(--cr);border-radius:2mm"></div></div><b>38</b>
+      <span>People</span><div style="height:3mm;background:var(--line);border-radius:2mm"><div style="width:52%;height:100%;background:var(--pk);border-radius:2mm"></div></div><b>52</b>
+      <span>Data</span><div style="height:3mm;background:var(--line);border-radius:2mm"><div style="width:31%;height:100%;background:var(--te);border-radius:2mm"></div></div><b>31</b>
+      <span>Applications</span><div style="height:3mm;background:var(--line);border-radius:2mm"><div style="width:45%;height:100%;background:var(--vi);border-radius:2mm"></div></div><b>45</b>
+      <span>Infrastructure</span><div style="height:3mm;background:var(--line);border-radius:2mm"><div style="width:60%;height:100%;background:var(--cr);border-radius:2mm"></div></div><b>60</b>
+    </div>
+    <p class="mute" style="margin:3mm 0 0;font-size:9pt">Reading: infrastructure is adequate, but data is entered several times and procedures differ between plants. Stabilise should start with procedures and the ERP, not new tools.</p>
+  </div>
+  <div class="card" style="margin-top:5mm">
+    <h3>Part 5 · AI and automation opportunity matrix</h3>
+    <div style="position:relative;height:88mm;margin:4mm 0 0 8mm;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
+      <div style="position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--line)"></div>
+      <div style="position:absolute;top:50%;left:0;right:0;border-top:1px dashed var(--line)"></div>
+      <span style="position:absolute;left:2mm;top:2mm;font-size:8pt;color:var(--te);font-weight:600">Do first: high value, low effort</span>
+      <span style="position:absolute;right:2mm;top:2mm;font-size:8pt;color:var(--vi);font-weight:600">Plan for Build and Scale</span>
+      <span style="position:absolute;left:2mm;bottom:2mm;font-size:8pt;color:var(--mute)">Quick fixes</span>
+      <span style="position:absolute;right:2mm;bottom:2mm;font-size:8pt;color:var(--mute)">Avoid for now</span>
+      <div style="position:absolute;left:10%;top:22%" class="tag">Purchase invoice entry</div>
+      <div style="position:absolute;left:24%;top:36%" class="tag">PO review</div>
+      <div style="position:absolute;left:6%;top:42%" class="tag">Sales performance report</div>
+      <div style="position:absolute;left:56%;top:16%" class="tag">Quotation engine</div>
+      <div style="position:absolute;left:62%;top:32%" class="tag">Production planning</div>
+      <div style="position:absolute;left:70%;top:38%" class="tag">Sales forecasting</div>
+      <div style="position:absolute;left:12%;top:68%" class="tag">GRN capture</div>
+      <div style="position:absolute;left:58%;top:74%" class="tag">Chatbot for website</div>
+      <span style="position:absolute;left:-8mm;top:50%;transform:rotate(-90deg) translateX(-50%);transform-origin:left top;font-size:8pt;color:var(--mute)">Business value</span>
+    </div>
+    <p style="text-align:center;font-size:8pt;color:var(--mute);margin:2mm 0 0">Effort to implement</p>
+  </div>
+  <div class="foot"><span>The FABRIVIA Digital Enterprise Blueprint</span><span>5</span></div>
+</section>
+
+<!-- 6 From Blueprint to results -->
+<section class="sheet">
+  <p class="k">From Blueprint to results</p>
+  <h2>Four phases. A decision that is yours at the end of each.</h2>
+  <table style="width:100%;border-collapse:collapse;margin-top:5mm;font-size:9.5pt">
+    <tr style="background:var(--soft)"><th style="text-align:left;padding:3mm;width:30mm">Phase</th><th style="text-align:left;padding:3mm">What happens</th><th style="text-align:left;padding:3mm;width:48mm">Then you decide</th></tr>
+    <tr><td style="padding:3mm;border-top:1px solid var(--line)"><b style="color:var(--te)">Discovery</b><br><span class="mute">2–4 weeks</span></td><td style="padding:3mm;border-top:1px solid var(--line)">Procedures, processes and IT systems reviewed; objectives and KPIs agreed; the Blueprint delivered</td><td style="padding:3mm;border-top:1px solid var(--line)" class="mute">Which Stabilise priorities to take forward</td></tr>
+    <tr><td style="padding:3mm;border-top:1px solid var(--line)"><b style="color:var(--cr)">Stabilise</b><br><span class="mute">Up to 90 days</span></td><td style="padding:3mm;border-top:1px solid var(--line)">Critical process and IT gaps fixed; ERP optimised; systems and agents in sync; ready-made agents deployed</td><td style="padding:3mm;border-top:1px solid var(--line)" class="mute">Which functions to build out next</td></tr>
+    <tr><td style="padding:3mm;border-top:1px solid var(--line)"><b style="color:var(--pk)">Build</b><br><span class="mute">3–6 months</span></td><td style="padding:3mm;border-top:1px solid var(--line)">Solutions across functions; management and role-based dashboards; adoption and training</td><td style="padding:3mm;border-top:1px solid var(--line)" class="mute">Which AI use cases to scale</td></tr>
+    <tr><td style="padding:3mm;border-top:1px solid var(--line)"><b style="color:var(--vi)">Scale</b><br><span class="mute">6–18 months, ongoing</span></td><td style="padding:3mm;border-top:1px solid var(--line)">AI models for forecasting, production planning and design automation; group-level insight</td><td style="padding:3mm;border-top:1px solid var(--line)" class="mute">Scope and cadence of ongoing improvement</td></tr>
+  </table>
+  <p class="mute" style="font-size:8.5pt;margin-top:2mm">Durations are indicative. Scope follows what Discovery finds.</p>
+  <div class="card" style="margin-top:7mm;background:var(--soft)">
+    <p class="k" style="color:var(--cr)">Case study · Proman Group</p>
+    <h3 style="font-size:13pt">A multi-division heavy-engineering equipment manufacturer near Bengaluru</h3>
+    <div class="grid2" style="margin-top:3mm;gap:3mm 6mm;font-size:9.5pt">
+      <div><b>Discovery</b><br><span class="mute">Transformation and AI roadmap with objectives, KPIs, milestones and improvements</span></div>
+      <div><b>Stabilise</b><br><span class="mute">Improved operating procedures; ERP optimised; 3 AI agents: PR-to-PI, PO review, sales team performance report</span></div>
+      <div><b>Build</b><br><span class="mute">Proposal &amp; Quotation Engine; service app; foundry ERP; IT support desk automation; MIS and role-based homepages</span></div>
+      <div><b>Scale (under way)</b><br><span class="mute">2D and 3D design automation; sales forecasting; production planning and forecasting; group-level MIS</span></div>
+    </div>
+    <div style="display:flex;gap:4mm;margin-top:5mm">
+      <div class="card" style="flex:1"><p class="k" style="color:var(--mute)">Before</p><b style="font-size:16pt">12–18 days</b><br><span class="mute">to send a quotation</span></div>
+      <div class="card" style="flex:1;border-color:var(--te)"><p class="k">After</p><b style="font-size:16pt">2–3 days</b><br><span class="mute">with the Proposal &amp; Quotation Engine</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>The FABRIVIA Digital Enterprise Blueprint</span><span>6</span></div>
+</section>
+
+<!-- 7 Next steps -->
+<section class="sheet" style="padding:0">
+  <div style="position:absolute;inset:0;background:linear-gradient(160deg,#17122A 0%,#2B1446 60%,#5E2B8C 100%);color:#fff;padding:22mm 18mm">
+    <p class="k" style="color:#2ED8BE">Next steps</p>
+    <h2 style="font-size:28pt;color:#fff;max-width:150mm">Your transformation starts with knowing where you stand.</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-top:12mm">
+      <div style="border-top:2px solid #2ED8BE;padding-top:3mm"><b>1. Take the assessment</b><p style="color:#C9BEDD;font-size:9.5pt;margin-top:1.5mm">Fifteen statements, three minutes, an instant scorecard.<br>fabrivia.in/assessment</p></div>
+      <div style="border-top:2px solid #FF4775;padding-top:3mm"><b>2. Book a Discovery call</b><p style="color:#C9BEDD;font-size:9.5pt;margin-top:1.5mm">Thirty minutes with a founder to agree whether Discovery is the right start.</p></div>
+      <div style="border-top:2px solid #A879FF;padding-top:3mm"><b>3. Receive your Blueprint</b><p style="color:#C9BEDD;font-size:9.5pt;margin-top:1.5mm">In 2–4 weeks, with a decision on Stabilise that is yours to make.</p></div>
+    </div>
+    <div style="margin-top:20mm;font-size:11pt;line-height:1.8">
+      <b style="font-size:13pt">Talk to us</b><br>
+      enquiry@fabrivia.in · +91 96632 01264<br>fabrivia.in<br>
+      <span style="color:#C9BEDD;font-size:9.5pt">Fabrivia Solutions Pvt. Ltd., Bidadi Industrial Area, BLR-MSR Highway, Bengaluru, Karnataka 562109, India<br>Serving India, the Middle East, Europe and the USA · A member of the Proman Group of Companies</span>
+    </div>
+    <img src="fabrivia-mark-dark.png" style="position:absolute;right:12mm;bottom:22mm;width:60mm">
+    <div style="position:absolute;left:18mm;bottom:12mm;font-size:8pt;color:#9C90B5">© 2026 Fabrivia Solutions Pvt. Ltd. FAB product names are trademarks of Fabrivia Solutions Pvt. Ltd.</div>
+  </div>
+</section>
+</body></html>

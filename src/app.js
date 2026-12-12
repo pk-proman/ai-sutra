@@ -1171,7 +1171,7 @@ function StartHere({enquire}){
         <div className="flex items-center justify-between gap-2"><p className="mono text-teal">Discovery</p><span className="text-xs rounded-full border border-line px-2.5 py-1 text-ink">${d.time} · fixed scope</span></div>
         <h3 className="display font-semibold text-2xl text-ink">Your transformation and AI roadmap.</h3>
         <ul className="flex flex-col gap-2.5 text-ink">${d.does.map(t=>html`<li key=${t} className="flex gap-2"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${t}</span></li>`)}</ul>
-        <p className="text-mute text-sm">You receive the FABRIVIA Digital Enterprise Blueprint: objectives, KPIs, milestones and expected improvements across Stabilise, Build and Scale. Not sure yet? <a href="/assessment" className="link">Take the free maturity assessment</a>.</p>
+        <p className="text-mute text-sm">You receive the FABRIVIA Digital Enterprise Blueprint: objectives, KPIs, milestones and expected improvements across Stabilise, Build and Scale. Not sure yet? <a href="/assessment" className="link">Take the free maturity assessment</a> or <a href="/how#blueprint" className="link">get the Blueprint guide</a>.</p>
         <a href="#contact" onClick=${e=>go(e,'Discovery')} className="btn btn-primary justify-center mt-auto">Book a Discovery call <${Arrow}/></a>
       </article>
       <div className="grid md:grid-cols-3 gap-4 min-w-0">${PACKS.map(pk=>html`<article key=${pk[0]} className="glass p-6 flex flex-col gap-3 min-w-0" style=${{borderTop:'3px solid '+pk[2]}}>
@@ -1245,10 +1245,55 @@ function Blueprint(){
       <div className="min-w-0">
         <${Head} eyebrow="What Discovery delivers" title="The FABRIVIA Digital Enterprise Blueprint." sub="One document that governs everything after it: where you stand, where you are going, and what each step is worth."/>
         <p className="text-mute mt-6">It is yours to keep, whether or not you continue with us.</p>
+        <div className="mt-6"><${GuideDownload}/></div>
       </div>
       <ol className="grid sm:grid-cols-2 gap-3 min-w-0">${BLUEPRINT.map((b,i)=>html`<li key=${b} className="glass p-4 flex gap-3 min-w-0"><span className="display font-semibold text-teal shrink-0 w-6">${i+1}</span><span className="text-ink text-[.95rem]">${b}</span></li>`)}</ol>
     </div>
   </section>`;
+}
+
+/* ---------- Blueprint guide: a short form, then the PDF ---------- */
+const GUIDE_PDF = 'downloads/fabrivia-digital-enterprise-blueprint-guide.pdf';
+function GuideDownload({compact}){
+  const blank={name:'',company:'',email:'',website:'',consent:false};
+  const [f,setF]=useState(blank); const [state,setState]=useState('idle');
+  const set=k=>e=>setF({...f,[k]:e.target.type==='checkbox'?e.target.checked:e.target.value});
+  const href=BASE+GUIDE_PDF;
+  async function submit(e){
+    e.preventDefault(); if(state==='saving') return;
+    if(!f.name.trim()||!f.company.trim()||!f.email.trim()) return setState('missing');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return setState('email');
+    if(!f.consent) return setState('consent');
+    setState('saving');
+    try{
+      const r=await fetch(BASE+'api/enquiry.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,phone:'',interest:'Blueprint guide',message:'Downloaded the Digital Enterprise Blueprint guide.',page:location.pathname})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok){ setState('ready'); return; }
+      if(j.error==='email'||j.error==='missing'||j.error==='consent'){ setState(j.error); return; }
+      setState('ready');
+    }catch(err){ setState('ready'); }
+  }
+  const err={email:'Please check the email address.',missing:'Please fill in your name, company and email.',consent:'Please tick the box so we can send you the guide and follow up.'}[state];
+  const input='w-full rounded-xl border border-line bg-transparent px-3 min-h-[44px] text-ink text-base';
+  return html`<div className=${'glass p-6 sm:p-8 min-w-0'+(compact?'':' glow-card')} style=${compact?null:{borderColor:'var(--teal)'}}>
+    <div className="flex gap-4 items-start">
+      <div className="shrink-0 w-14 h-[74px] rounded-md border border-line flex flex-col justify-end p-1.5" style=${{background:'linear-gradient(160deg,#17122A,#5E2B8C)'}} aria-hidden="true"><span className="block h-1 rounded bg-white/70 w-8"></span><span className="block h-1 rounded bg-white/40 w-6 mt-1"></span></div>
+      <div className="min-w-0"><p className="mono text-teal">Free guide · PDF · 7 pages</p>
+        <h3 className="display font-semibold text-xl text-ink mt-1">The Digital Enterprise Blueprint</h3>
+        <p className="text-mute text-sm mt-1">What Discovery delivers, how it runs in 2–4 weeks, sample pages, and the Proman case study.</p></div>
+    </div>
+    ${state==='ready' ? html`<div className="mt-5" role="status"><p className="text-ink font-semibold">Thank you. Your guide is ready.</p>
+      <a href=${href} target="_blank" rel="noopener" className="btn btn-primary justify-center w-full mt-3">Download the guide (PDF) <${Arrow}/></a></div>`
+    : html`<form className="grid gap-3 mt-5" onSubmit=${submit} noValidate>
+      <label className="grid gap-1 text-sm text-ink">Your name<input className=${input} autoComplete="name" value=${f.name} onChange=${set('name')} required/></label>
+      <label className="grid gap-1 text-sm text-ink">Company<input className=${input} autoComplete="organization" value=${f.company} onChange=${set('company')} required/></label>
+      <label className="grid gap-1 text-sm text-ink">Work email<input className=${input} type="email" autoComplete="email" value=${f.email} onChange=${set('email')} required/></label>
+      <input type="text" name="website" tabIndex="-1" autoComplete="off" className="hidden" value=${f.website} onChange=${set('website')} aria-hidden="true"/>
+      <label className="flex gap-2 items-start text-sm text-mute min-h-[44px]"><input type="checkbox" className="mt-1 w-4 h-4" checked=${f.consent} onChange=${set('consent')}/><span>Send me the guide, and FABRIVIA may contact me about it.</span></label>
+      ${err && html`<p className="text-sm" style=${{color:'var(--gold)'}} role="alert">${err}</p>`}
+      <button className="btn btn-primary justify-center" disabled=${state==='saving'}>${state==='saving'?'One moment…':'Get the free guide'} <${Arrow}/></button>
+    </form>`}
+  </div>`;
 }
 
 /* ---------- Digital maturity assessment ---------- */
@@ -1535,7 +1580,7 @@ function Contact({interest, setInterest, products, site, prefill}){
 function Footer(){
   return html`<footer className="wrap pb-12 pt-4"><div className="border-t border-line pt-8 grid md:grid-cols-[1.2fr_1fr_auto] gap-6 items-start">
     <div><${Logo}/><p className="text-ink text-sm mt-3 max-w-sm font-semibold">${TAGLINE}</p><p className="text-mute text-sm mt-1 max-w-sm">AI-led digital transformation for growing MSMEs in India, the Middle East, Europe and the USA.</p></div>
-    <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer">${[['Home','/']].concat(LINKS).concat([['Free assessment','/assessment'],['MSME guide','/msme'],['Contact','#contact'],['Privacy','/privacy']]).map(l=>html`<a key=${l[1]} href=${l[1]} className="navlink">${T(l[0])}</a>`)}</nav>
+    <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer">${[['Home','/']].concat(LINKS).concat([['Free assessment','/assessment'],['Blueprint guide','/how#blueprint'],['MSME guide','/msme'],['Contact','#contact'],['Privacy','/privacy']]).map(l=>html`<a key=${l[1]} href=${l[1]} className="navlink">${T(l[0])}</a>`)}</nav>
     <p className="text-mute text-sm">© 2026 Fabrivia Solutions Pvt. Ltd.<br/>A member of the Proman Group of Companies</p></div></footer>`;
 }
 
@@ -1612,7 +1657,9 @@ function App(){
       const a=e.target.closest&&e.target.closest('a[href]'); if(!a) return; const href=a.getAttribute('href');
       if(!href||href[0]!=='/'||href.startsWith('//')||a.target) return;
       const to=normPath(href.split('#')[0]); if(!ROUTES.includes(to)) return;
-      e.preventDefault(); if(to!==here()){ if(HASH) location.hash='#'+to; else history.pushState({},'',to==='/'?'/':to+'/'); setRoute(to); window.scrollTo(0,0); } };
+      const frag=href.split('#')[1]||'';
+      e.preventDefault(); if(to!==here()){ if(HASH) location.hash='#'+to; else history.pushState({},'',(to==='/'?'/':to+'/')+(frag?'#'+frag:'')); setRoute(to); window.scrollTo(0,0); }
+      if(frag) setTimeout(()=>{ const el=document.getElementById(frag); if(el) el.scrollIntoView({behavior:'smooth'}); },80); };
     const onPop=()=>{ if(!HASH||location.hash==='' ||location.hash.startsWith('#/')) setRoute(here()); };
     document.addEventListener('click',onClick); window.addEventListener('popstate',onPop); window.addEventListener('hashchange',onPop);
     return ()=>{ document.removeEventListener('click',onClick); window.removeEventListener('popstate',onPop); window.removeEventListener('hashchange',onPop); }; },[]);
@@ -1628,8 +1675,8 @@ function App(){
     '/platform': html`<${React.Fragment}><${PageHero} eyebrow="FABRIVIA platform" title=${html`The platform that connects <span className="grad-text">every process into one.</span>`} sub="The FABRIVIA platform brings FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ together with a simple application for every role, gated approvals and an enriched databank, on a proven ERPNext core. Start with one product, or deploy the whole platform."/><${ProductIndex} compact=${true}/><${Tint}><${Engine}/><//><${Platform}/><${Tint}><${Catalogue} products=${products} dbState=${dbState} openProduct=${setModal}/><//><${Trust}/>${contact}<//>`,
     '/products': html`<${React.Fragment}><${PageHero} eyebrow="Products" title=${html`AI Agents, <span className="grad-text">ready to deploy.</span>`} sub="Seven FABRIVIA products and a library of ready-made AI agents. Each one is configured to your processes, runs on the FABRIVIA platform with an ERPNext core, and shares the same data and approvals as the others."/><${ProductIndex}/><${ProductDetails} enquire=${enquire}/><${Tint}><${ReadyAgents} enquire=${enquire}/><//><${Platform}/><${Tint}><${Engine}/><//>${contact}<//>`,
     '/how': html`<${React.Fragment}><${PageHero} eyebrow="The FABRIVIA Transformation Framework" title=${html`Discovery. Stabilise. Build. <span className="grad-text">Scale.</span>`} sub="AI-led digital transformation in four phases. We fix how the business runs first, then put systems and AI to work, with a measurable result and a decision that is yours at the end of every phase."/><${PhaseDetail}/><${Tint}><${Blueprint}/><//><${Engage}/><${Tint}><${StartHere} enquire=${enquire}/><//><${Model}/><${Tint}><${Trust}/><//><${Faq}/>${contact}<//>`,
-    '/assessment': html`<${React.Fragment}><${PageHero} eyebrow="Digital maturity assessment" title=${html`Where does your business stand <span className="grad-text">today?</span>`} sub="Fifteen statements across five areas: processes, applications, data, automation and AI, and people. You get an instant scorecard and a suggested starting point. No sign-up needed."/><${Assessment} enquire=${enquire}/>${contact}<//>`,
-    '/msme': html`<${React.Fragment}><${PageHero} eyebrow="Digital transformation for MSMEs" title=${html`Why it often fails, <span className="grad-text">and how to get it right.</span>`} sub="A plain guide for owners and leaders of growing manufacturing, engineering and trading companies: what goes wrong, the order that works, and where AI really pays."/><${Msme}/><${Tint}><${Journey}/><//>${contact}<//>`,
+    '/assessment': html`<${React.Fragment}><${PageHero} eyebrow="Digital maturity assessment" title=${html`Where does your business stand <span className="grad-text">today?</span>`} sub="Fifteen statements across five areas: processes, applications, data, automation and AI, and people. You get an instant scorecard and a suggested starting point. No sign-up needed."/><${Assessment} enquire=${enquire}/><section className="wrap pb-8"><div className="max-w-xl"><${GuideDownload} compact=${true}/></div></section>${contact}<//>`,
+    '/msme': html`<${React.Fragment}><${PageHero} eyebrow="Digital transformation for MSMEs" title=${html`Why it often fails, <span className="grad-text">and how to get it right.</span>`} sub="A plain guide for owners and leaders of growing manufacturing, engineering and trading companies: what goes wrong, the order that works, and where AI really pays."/><${Msme}/><${Tint}><${Blueprint}/><//><${Journey}/>${contact}<//>`,
     '/industries': html`<${React.Fragment}><${PageHero} eyebrow="Industries" title=${html`Built for manufacturing and <span className="grad-text">engineering MSMEs.</span>`} sub="Our roots are in heavy engineering, fabrication and castings. We work with growing companies in India, the Middle East, Europe and the USA."/><${Industries} full=${true}/><${Tint}><${Journey}/><//><${Trust}/>${contact}<//>`,
     '/case-studies': html`<${React.Fragment}><${PageHero} eyebrow="Case studies" title=${html`Proven in our own group <span className="grad-text">before we offer it to you.</span>`} sub="Proman Group, a multi-division heavy-engineering equipment manufacturer, went through every phase first. Here is what was delivered in each one."/><${Proof}/><${Tint}><${PhaseDetail}/><//><${Clients}/>${contact}<//>`,
     '/company': html`<${React.Fragment}><${PageHero} eyebrow="Company" title=${html`A young company with <span className="grad-text">deep roots.</span>`} sub="FABRIVIA was founded by an industrialist and a technologist to help MSMEs and growing companies around the world multiply performance through process excellence and AI. Connecting Processes. Creating Value. Multiplying Growth."/><${Company}/><${Clients}/><${Tint}><${Proof}/><//><${Place}/><${Tint}><${Trust}/><//>${contact}<//>`,
