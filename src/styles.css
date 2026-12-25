@@ -49,7 +49,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16p
 .pill.on{background:var(--gold);color:#fff;border-color:transparent;font-weight:600}
 .navlink{position:relative;color:var(--mute);padding-block:12px;transition:color .2s ease-out}
 .navlink:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
-.navlink:hover,.navlink.on{color:var(--ink)}.navlink:hover:after,.navlink.on:after{transform:scaleX(1)}
+.navlink:hover,.navlink.on{color:var(--ink)}
+.navlink:focus-visible{outline:none;box-shadow:0 0 0 2px var(--teal);border-radius:999px;padding-inline:.5rem;margin-inline:-.5rem}.navlink:hover:after,.navlink.on:after{transform:scaleX(1)}
 .field{min-height:44px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;color:var(--ink);font:inherit}
 .field::placeholder{color:var(--mute)}
 select.field option{background:var(--bg2);color:var(--ink)}

@@ -224,11 +224,12 @@ function Nav({route}){
         <${Logo}/>
         <div className="hidden lg:flex items-center gap-8 text-sm">${links.map(l=>html`<a key=${l[1]} className=${'navlink'+(route===l[1].slice(1)?' on':'')} aria-current=${route===l[1].slice(1)?'page':undefined} href=${l[1]}>${T(l[0])}</a>`)}</div>
         <div className="flex items-center gap-2">
+          <a href="/assessment" className="navlink font-semibold text-ink whitespace-nowrap hidden lg:inline-block">Free assessment</a>
           <a href="#contact" className="btn btn-primary text-sm nav-cta" style=${{padding:'.6rem 1.1rem'}}>Book Discovery</a>
           <button id="nav-toggle" className="lg:hidden pill" aria-expanded=${open} onClick=${()=>setOpen(!open)}>${open?'Close':'Menu'}</button>
         </div>
       </nav>
-      ${open && html`<div className="glass mt-2 p-4 flex flex-col gap-3 lg:hidden">${links.map(l=>html`<a key=${l[1]} href=${l[1]} className="text-ink py-1" onClick=${()=>setOpen(false)}>${T(l[0])}</a>`)}<a href="#contact" className="btn btn-primary justify-center" onClick=${()=>setOpen(false)}>Book Discovery</a></div>`}
+      ${open && html`<div className="glass mt-2 p-4 flex flex-col gap-3 lg:hidden">${links.map(l=>html`<a key=${l[1]} href=${l[1]} className="text-ink py-1" onClick=${()=>setOpen(false)}>${T(l[0])}</a>`)}<a href="#contact" className="btn btn-primary justify-center" onClick=${()=>setOpen(false)}>Book Discovery</a><a href="/assessment" className="btn btn-ghost justify-center" onClick=${()=>setOpen(false)}>Free 3-minute assessment</a></div>`}
     </div></header>`;
 }
 
@@ -620,6 +621,14 @@ const ERP_MODULES = [
  ['HR & payroll','Employees, attendance, leave, payroll inputs'],
  ['Service & support','Tickets, warranty, maintenance visits']
 ];
+const ERP_LIFE = [
+ ['Migration','From Tally, spreadsheets or another ERP: masters, open balances and history moved and checked.'],
+ ['Version upgrades','Planned upgrades to new ERPNext versions, tested on a copy before go-live.'],
+ ['Managed ERP operations','Hosting, backups, monitoring and user support, with agreed response times.'],
+ ['Customisation','Forms, workflows, print formats and reports, without forking the core.'],
+ ['Integration','Connected to FAB products, WhatsApp and the apps you already use.'],
+ ['Performance','Database tuning, faster reports and housekeeping as your data grows.']
+];
 const ERP_WHY = [
  ['Open source, no licence fees','You pay for the work that fits it to your business, not per-user licences.'],
  ['Integrated with the FABRIVIA platform','FAB-Agent™, FAB-OrgTwin™ and FAB-Sales™ read and write the same live data, so nothing is typed twice.'],
@@ -644,6 +653,16 @@ function ErpCore(){
           <p className="text-mute text-xs mt-3">ERPNext is open-source software by Frappe Technologies; FABRIVIA implements, integrates and supports it.</p>
         </div>
       </div>
+      <div className="mt-10 pt-8 border-t border-line">
+        <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="mono text-teal">Your long-term ERP partner</p><h3 className="display font-semibold text-2xl text-ink mt-2">Not just a new setup. The whole ERP lifecycle.</h3></div><p className="text-mute text-sm max-w-md">Already on ERPNext or another ERP? We migrate, upgrade, run and improve it.</p></div>
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-6 gap-3 mt-6">${ERP_LIFE.map((l,i)=>html`<li key=${l[0]} className="rounded-2xl border border-line p-4 min-w-0" style=${{background:'var(--panel)'}}>
+          <p className="flex items-center gap-2"><span className="display font-semibold text-gold">${i+1}</span><span className="text-ink font-semibold">${l[0]}</span></p>
+          <p className="text-mute text-sm mt-1">${l[1]}</p></li>`)}</ol>
+        <div className="mt-4 rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center gap-4" style=${{borderColor:'var(--gold)',background:'var(--panel)'}}>
+          <span className="shrink-0"><${IconTile} n="gear" color="var(--gold)" size=${40}/></span>
+          <div className="min-w-0"><p className="text-ink font-semibold">Specialised foundry ERP</p><p className="text-mute text-[.95rem]">Built and running at a foundry in our own group: melting, moulding and fettling, yield and rejection tracking, and order-wise costing on ERPNext.</p></div>
+        </div>
+      </div>
     </div>
   </section>`;
 }
@@ -653,12 +672,12 @@ const IT_PILLARS = [
  ['Cloud hosting & storage','var(--teal)',['Managed cloud servers, hosted in India or your region','Secure storage with automated, tested backups','Monitoring, security patching and disaster recovery','Capacity that scales up as the business grows']],
  ['AI models','var(--pink)',['Right-sized AI models chosen for each job','Private or zero-retention models for sensitive data','Agents and forecasting models tuned on your own data','Usage and cost tracked, so AI spend stays in check']],
  ['Software','var(--violet)',['ERPNext, the FABRIVIA platform and FAB products','Business and productivity licences sourced and managed','Integrations with the apps you already use','Upgrades, user access and renewals handled for you']],
- ['Hardware','var(--gold)',['Laptops, desktops, servers and networking','Shop-floor devices: tablets, scanners, label printers, sensors','Sourced, set up and covered under maintenance','Asset register, so you know what you own and where']],
- ['Digital','var(--teal)',['Websites, customer portals and WhatsApp Business','Digital workflows that replace paper and spreadsheets','Cyber-security basics: access control, backups, awareness','Training so every team uses the tools well']]
+ ['Digital','var(--teal)',['Websites, customer portals and WhatsApp Business','Digital workflows that replace paper and spreadsheets','Cyber-security basics: access control, backups, awareness','Training so every team uses the tools well']],
+ ['Shop-floor devices','var(--gold)',['Tablets, barcode scanners, label printers and sensors','Connected to ERPNext and your agents, so data is captured where work happens','Set up and covered under maintenance','Office IT supplied on request, as part of a managed estate']]
 ];
 const IT_ONE = [
  ['One point of contact','One team answers for every system, so problems never bounce between vendors.'],
- ['One plan, one bill','Digital, AI, software, hardware and cloud planned together and billed together.'],
+ ['One plan, one bill','Digital, AI, software, cloud and devices planned together and billed together.'],
  ['Agreed service levels','Support with clear response times, and regular reviews of what is working.'],
  ['Built to grow with you','Start with what you need today, and add capacity, users and AI as you scale.']
 ];
@@ -666,8 +685,8 @@ function ItPartner(){
   return html`<section id="it-partner" className="wrap py-12">
     <div className="glass glow-card p-6 sm:p-10" style=${{borderColor:'var(--violet)'}}>
       <div className="flex flex-wrap items-center gap-2"><p className="mono" style=${{color:'var(--gold)'}}>New ·</p><p className="mono text-teal">Cloud hosting, storage and end-to-end IT</p></div>
-      <h2 className="display font-semibold text-ink mt-4 text-[clamp(1.75rem,3.6vw,2.7rem)] max-w-4xl">One partner for all your <span className="grad-text">Digital, AI, Software, Hardware and Cloud</span> needs.</h2>
-      <p className="text-mute mt-4 text-lg max-w-3xl">${SA} takes care of your whole IT estate, from the laptop on a desk and the scanner on the shop floor to the cloud servers, software and AI models behind them. You run the business; we keep the technology working, secure and ready to grow.</p>
+      <h2 className="display font-semibold text-ink mt-4 text-[clamp(1.75rem,3.6vw,2.7rem)] max-w-4xl">One partner for all your <span className="grad-text">Digital, AI, Software and Cloud</span> needs, down to the devices on your shop floor.</h2>
+      <p className="text-mute mt-4 text-lg max-w-3xl">${SA} takes care of your whole technology estate, from the cloud servers, software and AI models to the scanners and tablets on the shop floor that feed them. You run the business; we keep the technology working, secure and ready to grow.</p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">${IT_PILLARS.map(p=>html`<article key=${p[0]} className="rounded-2xl border border-line p-6 min-w-0 flex flex-col gap-3" style=${{background:'var(--panel)',borderTop:'3px solid '+p[1]}}>
         <${IconTile} n=${IT_ICONS[IT_PILLARS.indexOf(p)]} color=${p[1]} size=${40}/><h3 className="display font-semibold text-lg" style=${{color:p[1]}}>${p[0]}</h3>
         <ul className="flex flex-col gap-2 text-[.93rem] text-ink">${p[2].map(t=>html`<li key=${t} className="flex gap-2"><i className="inline-block w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style=${{background:p[1]}}></i><span>${t}</span></li>`)}</ul></article>`)}</div>
@@ -684,19 +703,19 @@ const FAB = [
    'Runs multi-step processes end to end, across functions and systems',
    'Takes repetitive work off people: data entry, matching, follow-ups, reminders and reports',
    'Approval gates and a full log of every action keep people in control',
-   'Ready-made agents for sales, purchase, finance and service to start from'], outcome:'Your team moves from doing everything to reviewing and approving.' },
+   'Ready-made agents for sales, purchase, finance and service to start from'], outcome:'Your team moves from doing everything to reviewing and approving.', proof:'At Proman, agents now handle purchase request to invoice, PO review and the weekly sales team report.' },
  { id:'FAB-OrgTwin', short:'OrgTwin', color:'var(--violet)', tag:'Digital brain of your organisation', line:'One live model of your organisation: every process, data flow and workflow on one platform.', points:[
    'Connects every process, data flow and workflow into one platform',
    'Ask in plain language and get insight from live data in seconds',
    'Builds relevant, meaningful presentations from your real-time data, instantly',
    'Live dashboards from the shop floor to the boardroom',
-   'Flags bottlenecks and risks before they become surprises'], outcome:'Decisions made on live facts, not last month\'s reports.' },
+   'Flags bottlenecks and risks before they become surprises'], outcome:'Decisions made on live facts, not last month\'s reports.', proof:'Review packs are generated from live data, instead of being stitched together from spreadsheets.' },
  { id:'FAB-Sales', short:'Sales', color:'var(--pink)', tag:'Quote-to-cash sales platform', line:'Everything from enquiry to paid invoice: quotes, orders, customer updates and collections in one place.', points:[
    'Quotations priced from live costs, with gated approvals',
    'Sales orders that flow straight into planning and dispatch',
    'Customer communication on WhatsApp and email, all in one record',
    'Invoicing and collections, with AI sales forecasts on top',
-   'Works with FAB-CRM (Fieldwise) for leads, pipeline and field visits'], outcome:'Faster quotes, more wins, and cash in sooner.' }
+   'Works with FAB-CRM (Fieldwise) for leads, pipeline and field visits'], outcome:'Faster quotes, more wins, and cash in sooner.', proof:'At Proman, quotation turnaround fell from 12–18 days to 2–3 days.' }
 ];
 const FabName = ({p}) => html`<span className="fabname"><span className="fab">FAB-</span>${p.short}<sup>™</sup></span>`;
 function FabProducts({enquire}){
@@ -785,7 +804,7 @@ const ICONS = {
 const Icon = ({n,size=24,color='currentColor',sw=1.7}) => html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke=${color} strokeWidth=${sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">${(ICONS[n]||[]).map((d,i)=>html`<path key=${i} d=${d}/>`)}</svg>`;
 const IconTile = ({n,color,size=44}) => html`<span className="icon-tile shrink-0" style=${{width:size,height:size,color:color,borderColor:color}}><${Icon} n=${n} size=${Math.round(size*0.55)}/></span>`;
 const DEPT_ICONS = ['marketing','tag','gear','finance','service','people','bulb','flag'];
-const IT_ICONS = ['cloud','ai','software','hardware','digital'];
+const IT_ICONS = ['cloud','ai','software','digital','hardware'];
 
 /* ---------- Full-width tinted band, to give the long pages a rhythm ---------- */
 const Tint = ({children}) => html`<div className="tint">${children}</div>`;
@@ -916,25 +935,25 @@ const FAB_MORE = [
    'Field-force management: beat plans, GPS check-ins, visit reports and photos from the mobile app',
    'Service calls and site visits scheduled, tracked and closed in the field',
    'Follow-up reminders, so no customer is forgotten',
-   'A live manager view of visits, pipeline and team performance'], outcome:'More visits, more follow-ups, and nothing lost between the field and the office.' },
+   'A live manager view of visits, pipeline and team performance'], outcome:'More visits, more follow-ups, and nothing lost between the field and the office.', proof:'Every lead, visit and follow-up sits in one record, on the phone in the field.' },
  { id:'FAB-Support', short:'Support', icon:'service', color:'var(--violet)', tag:'IT support and ticketing', line:'An IT help desk for your company: every request logged, assigned and resolved on time.', points:[
    'Raise tickets by web, email or WhatsApp',
    'Automatic routing by category and priority, with SLA timers',
    'IT asset register linked to every ticket',
    'Knowledge base, so common issues are solved without a ticket',
-   'Reports on volumes, response times and recurring issues'], outcome:'Faster fixes, fewer repeat issues, and IT you can measure.' },
+   'Reports on volumes, response times and recurring issues'], outcome:'Faster fixes, fewer repeat issues, and IT you can measure.', proof:'At Proman, every internal IT request is tracked to closure on one dashboard.' },
  { id:'FAB-PMS', short:'PMS', icon:'flag', color:'var(--gold)', tag:'Performance management', line:'A balanced scorecard for the whole organisation, cascaded from company goals to division and individual KPIs.', points:[
    'Organisation-level balanced scorecard: financial, customer, process, and learning and growth',
    'Goals cascade from the organisation to each division and each individual KPI',
    'Targets, weightages and scoring for every KPI on one platform',
    'Monthly and quarterly reviews with self, manager and HR sign-off',
-   'Live leadership dashboards, linked to appraisal outcomes'], outcome:'Everyone knows the number they move, and how it adds up to the company goal.' },
+   'Live leadership dashboards, linked to appraisal outcomes'], outcome:'Everyone knows the number they move, and how it adds up to the company goal.', proof:'Company goals cascade to division and individual KPIs on one balanced scorecard.' },
  { id:'FAB-MIS', short:'MIS', icon:'dash', color:'var(--violet)', tag:'Role-based dashboards for leadership', line:'Role-based dashboards for the MD and every C-suite executive, with deep insight across your organisation\'s data in no time.', points:[
    'Ready dashboards for the MD, CFO, COO, sales head and every C-suite role',
    'Connects easily to your existing platforms, applications and APIs, including ERPNext, Tally, spreadsheets and databases',
    'Drill down from company totals to division, plant, customer or order',
    'Daily and weekly MIS reports delivered to inbox or WhatsApp automatically',
-   'Exceptions and alerts flagged before the monthly review'], outcome:'Organisation-wide visibility for leadership, without waiting for month-end reports.' }
+   'Exceptions and alerts flagged before the monthly review'], outcome:'Organisation-wide visibility for leadership, without waiting for month-end reports.', proof:'At Proman, 10 divisions and 9 locations report into one integrated MIS.' }
 ];
 const READY_AGENTS = [
  ['Purchase Invoice Automation','finance','Reads supplier invoices, matches them to the PO and goods receipt, and posts them to the ERP for one-tap approval.','No more manual invoice entry'],
@@ -996,6 +1015,7 @@ function ProductIndex({compact,eyebrow,title,sub}){
         <h3 className="display font-semibold text-xl text-ink mt-1"><${FabName} p=${p}/>${p.sub && html`<span className="text-mute text-base font-normal"> · ${p.sub}</span>`}</h3>
         <p className="mono" style=${{color:p.color}}>${p.tag}</p>
         <p className="text-mute text-[.95rem]">${p.line}</p>
+        ${p.proof && html`<p className="text-ink text-[.93rem] font-semibold flex gap-2 pt-3 border-t border-line"><span className="shrink-0 mt-0.5"><${Check}/></span><span>${p.proof}</span></p>`}
         <span className="link font-semibold text-sm mt-auto pt-2 inline-flex items-center gap-1.5">${compact?'See all products':'See details'} <${Arrow}/></span></a>`)}
       <a href=${compact?'/products':'#ready-agents'} className="glass lift p-6 flex flex-col gap-3 min-w-0" style=${{borderColor:'var(--gold)'}}>
         <div className="flex items-center justify-between gap-3"><${IconTile} n="agent" color="var(--gold)" size=${40}/><span className="mono" style=${{color:'var(--teal)'}}>${READY_AGENTS.length} ready</span></div>
@@ -1227,7 +1247,7 @@ const SERVICES = [
  ['Enterprise applications & integration','software','var(--pink)',['ERP: ERPNext, or integration with yours','CRM and business applications','API and system integration','Data architecture and business intelligence','Role-based homepages and apps'],'Connected systems and one source of data'],
  ['AI & intelligent automation','ai','var(--violet)',['AI agents and agentic workflows','Document intelligence: invoices, GRNs, drawings','Generative AI applications','Machine learning and forecasting','Process automation'],'Less manual effort, better decisions'],
  ['Software engineering','digital','var(--teal)',['Custom enterprise software','Web and mobile apps','Cloud-native solutions','Products on the FABRIVIA platform'],'Technology built around your processes'],
- ['Managed technology & cloud','cloud','var(--gold)',['Application support and IT desk','Cloud hosting, storage and operations','Hardware and licences','Security and compliance advisory','Continuous optimisation and AI adoption'],'Technology that keeps running and improving']
+ ['Managed technology & cloud','cloud','var(--gold)',['Application support and IT desk','Cloud hosting, storage and operations','Shop-floor devices and software licences','Security and compliance advisory','Continuous optimisation and AI adoption'],'Technology that keeps running and improving']
 ];
 const OUTCOMES6 = [['Productivity','Less manual effort'],['Process efficiency','Standardised workflows'],['Management control','Real-time visibility'],['Data','Reliable, integrated information'],['Decisions','AI-assisted insight'],['Scalability','Growth without matching headcount']];
 function Services({full}){
@@ -1324,6 +1344,7 @@ const SCALE4 = ['Not at all','Partly','Mostly','Fully'];
 function Assessment({enquire}){
   const total=DIMS.reduce((n,d)=>n+d[2].length,0);
   const [ans,setAns]=useState({});
+  const [ld,setLd]=useState({name:'',company:'',email:'',whatsapp:'',website:'',consent:false}); const [ls,setLs]=useState('idle');
   const done=Object.keys(ans).length;
   const dimScore=di=>{ const q=DIMS[di][2]; const v=q.map((_,qi)=>ans[di+'-'+qi]); if(v.some(x=>x==null)) return null; return Math.round(v.reduce((a,b)=>a+b,0)/(q.length*3)*100); };
   const scores=DIMS.map((_,i)=>dimScore(i));
@@ -1332,6 +1353,17 @@ function Assessment({enquire}){
   const level=overall==null?null:overall<40?['Foundational','Start with Discovery, then a 90-day Stabilise to fix the critical gaps.','var(--gold)']:overall<70?['Developing','Discovery will confirm the priorities; Stabilise and Build will connect your functions.','var(--teal)']:['Advanced','You are ready to Build further and Scale with AI. Discovery will target the highest-value use cases.','var(--violet)'];
   const send=e=>{ e.preventDefault(); const lines=DIMS.map((d,i)=>d[0]+': '+scores[i]+'/100').join('; ');
     enquire({name:'Discovery',message:'Digital maturity scorecard: overall '+overall+'/100 ('+level[0]+'). '+lines+'. I would like to discuss a Discovery.'}); };
+  const scoreText=()=>'Digital maturity scorecard: overall '+overall+'/100 ('+level[0]+'). '+DIMS.map((d,i)=>d[0]+': '+scores[i]+'/100').join('; ')+'.';
+  const lset=k=>e=>setLd({...ld,[k]:e.target.type==='checkbox'?e.target.checked:e.target.value});
+  async function capture(e){ e.preventDefault(); if(ls==='saving') return;
+    if(!ld.name.trim()||!ld.company.trim()) return setLs('missing');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ld.email.trim())) return setLs('email');
+    if(!ld.consent) return setLs('consent');
+    setLs('saving');
+    try{ const r=await fetch(BASE+'api/enquiry.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:ld.name,company:ld.company,email:ld.email,phone:ld.whatsapp,website:ld.website,consent:true,interest:'Assessment scorecard',message:scoreText()+(ld.whatsapp?' Prefers WhatsApp: '+ld.whatsapp+'.':''),page:location.pathname})});
+      const j=await r.json().catch(()=>({})); setLs(r.ok&&j.ok?'done':(j.error==='email'?'email':'fail')); }catch(err){ setLs('fail'); } }
+  const lerr={missing:'Please add your name and company.',email:'Please check the email address.',consent:'Please tick the box so we can reply.',fail:'That did not go through. Please try again, or email enquiry@fabrivia.in.'}[ls];
+  const linp='w-full rounded-xl border border-line bg-transparent px-3 min-h-[44px] text-ink text-base';
   return html`<section id="assessment" className="wrap py-12">
     <div className="grid lg:grid-cols-[1.3fr_.7fr] gap-6 items-start">
       <form className="flex flex-col gap-4 min-w-0" onSubmit=${e=>e.preventDefault()}>
@@ -1345,7 +1377,7 @@ function Assessment({enquire}){
           </div>`; })}
         </fieldset>`)}
       </form>
-      <aside className="glass p-6 sm:p-8 lg:sticky lg:top-24 min-w-0" aria-live="polite">
+      <aside className=${'glass p-6 sm:p-8 min-w-0'+(complete?'':' lg:sticky lg:top-24')} aria-live="polite">
         <p className="mono text-mute">Your scorecard</p>
         ${complete ? html`<p className="display font-semibold text-6xl mt-3" style=${{color:level[2]}}>${overall}<span className="text-2xl text-mute">/100</span></p>
           <p className="text-ink font-semibold text-xl mt-1">${level[0]}</p><p className="text-mute text-sm mt-2">${level[1]}</p>`
@@ -1354,8 +1386,21 @@ function Assessment({enquire}){
           <div className="flex justify-between gap-2 text-sm"><span className="text-ink">${d[0]}</span><span className="text-mute">${scores[i]==null?'–':scores[i]}</span></div>
           <div className="h-2 rounded-full mt-1.5" style=${{background:'var(--edge)'}}><div className="h-2 rounded-full" style=${{width:(scores[i]||0)+'%',background:d[1],transition:'width .25s'}}></div></div>
         </li>`)}</ul>
-        <button type="button" disabled=${!complete} onClick=${send} className="btn btn-primary justify-center w-full mt-6 disabled:opacity-50">Send my scorecard and book Discovery <${Arrow}/></button>
-        <p className="text-mute text-xs mt-3">Your answers stay in your browser until you choose to send them.</p>
+        ${!complete ? html`<p className="text-mute text-xs mt-6">Your answers stay in your browser until you choose to send them.</p>`
+        : ls==='done' ? html`<div className="mt-6 rounded-2xl border p-4" style=${{borderColor:'var(--teal)'}} role="status"><p className="text-ink font-semibold">Thank you. Your scorecard is with us.</p><p className="text-mute text-sm mt-1">We will reply within one business day with what we would look at first.</p><a href="#contact" onClick=${send} className="link font-semibold text-sm inline-flex items-center gap-1.5 mt-3 min-h-[44px]">Or book a Discovery call now <${Arrow}/></a></div>`
+        : html`<form className="grid gap-2.5 mt-6 pt-6 border-t border-line" onSubmit=${capture} noValidate>
+          <p className="text-ink font-semibold">Get a free read-out of your score</p>
+          <p className="text-mute text-sm -mt-1">We reply within one business day with what we would look at first.</p>
+          <label className="grid gap-1 text-sm text-ink">Your name<input className=${linp} autoComplete="name" value=${ld.name} onChange=${lset('name')}/></label>
+          <label className="grid gap-1 text-sm text-ink">Company<input className=${linp} autoComplete="organization" value=${ld.company} onChange=${lset('company')}/></label>
+          <label className="grid gap-1 text-sm text-ink">Work email<input className=${linp} type="email" autoComplete="email" value=${ld.email} onChange=${lset('email')}/></label>
+          <label className="grid gap-1 text-sm text-ink">WhatsApp number <span className="text-mute">(optional)</span><input className=${linp} type="tel" autoComplete="tel" placeholder="+91 98xxx xxxxx" value=${ld.whatsapp} onChange=${lset('whatsapp')}/></label>
+          <input type="text" tabIndex="-1" autoComplete="off" className="hidden" value=${ld.website} onChange=${lset('website')} aria-hidden="true"/>
+          <label className="flex gap-2 items-start text-sm text-mute min-h-[44px]"><input type="checkbox" className="mt-1 w-4 h-4" checked=${ld.consent} onChange=${lset('consent')}/><span>FABRIVIA may contact me about my scorecard.</span></label>
+          ${lerr && html`<p className="text-sm" style=${{color:'var(--gold)'}} role="alert">${lerr}</p>`}
+          <button className="btn btn-primary justify-center" disabled=${ls==='saving'}>${ls==='saving'?'Sending…':'Send my scorecard'} <${Arrow}/></button>
+          <a href="#contact" onClick=${send} className="link font-semibold text-sm text-center min-h-[44px] inline-flex items-center justify-center">Or book a Discovery call</a>
+        </form>`}
       </aside>
     </div>
   </section>`;
@@ -1764,6 +1809,7 @@ function App(){
       if(!href||href[0]!=='/'||href.startsWith('//')||a.target) return;
       const to=normPath(href.split('#')[0]); if(!ROUTES.includes(to)) return;
       const frag=href.split('#')[1]||'';
+      if(e.detail) a.blur();
       e.preventDefault(); if(to!==here()){ if(HASH) location.hash='#'+to; else history.pushState({},'',(to==='/'?'/':to+'/')+(frag?'#'+frag:'')); setRoute(to); window.scrollTo(0,0); }
       if(frag) setTimeout(()=>{ const el=document.getElementById(frag); if(el) el.scrollIntoView({behavior:'smooth'}); },80); };
     const onPop=()=>{ if(!HASH||location.hash==='' ||location.hash.startsWith('#/')) setRoute(here()); };
