@@ -199,13 +199,13 @@ const Arrow = () => html`<svg width="16" height="16" viewBox="0 0 16 16" fill="n
 const Check = () => html`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="var(--teal)" strokeWidth="1.5"/><path d="M5.5 9.2l2.3 2.3 4.7-5" stroke="var(--teal)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
 const ASSET = BASE+'brand/';
 const Logo = () => html`<a href="/" className="flex items-center gap-2.5 min-h-[44px]" aria-label="FABRIVIA home">
-  <${Mark} size=${36}/>
+  <${Mark} size=${40}/>
   <span className="wordmark">FABRI<span className="via">VIA</span></span></a>`;
-/* FABRIVIA mark: the woven-thread symbol from the logo. A lighter version is used on dark backgrounds. */
+/* FABRIVIA mark: The Via, three process nodes joined by one path that forms an F. A lighter version is used on dark backgrounds. */
 function Mark({size}){
-  return html`<span className="mark shrink-0" style=${{height:size+'px',width:Math.round(size*1.246)+'px'}} aria-hidden="true">
-    <img className="mark-l" src=${ASSET+'fabrivia-mark.png'} alt="" width=${Math.round(size*1.246)} height=${size}/>
-    <img className="mark-d" src=${ASSET+'fabrivia-mark-dark.png'} alt="" width=${Math.round(size*1.246)} height=${size}/></span>`;
+  return html`<span className="mark shrink-0" style=${{height:size+'px',width:size+'px'}} aria-hidden="true">
+    <img className="mark-l" src=${ASSET+'fabrivia-mark.svg'} alt="" width=${size} height=${size}/>
+    <img className="mark-d" src=${ASSET+'fabrivia-mark-dark.svg'} alt="" width=${size} height=${size}/></span>`;
 }
 const Eyebrow = ({children}) => html`<p className="mono text-teal">${Array.isArray(children)?children.map(T):T(children)}</p>`;
 const Head = ({eyebrow, title, sub}) => html`<div className="max-w-3xl">

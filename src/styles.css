@@ -1,3 +1,4 @@
+@font-face{font-family:'Sora';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/sora-600.woff2') format('woff2')}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -102,10 +103,10 @@ input[type=range]{accent-color:var(--gold);width:100%;height:44px}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px;flex-shrink:0}
 
-/* FABRIVIA brand: wordmark in Montserrat, VIA in the brand crimson; the mark has a light and a dark version */
-.wordmark{font-family:'Montserrat',var(--body);font-weight:800;font-size:1.28rem;letter-spacing:.01em;color:var(--ink);line-height:1;white-space:nowrap}
+/* FABRIVIA brand: wordmark in Sora 600, VIA in the brand crimson; the mark has a light and a dark version */
+.wordmark{font-family:'Sora',var(--body);font-weight:600;font-size:1.3rem;letter-spacing:.01em;color:var(--ink);line-height:1;white-space:nowrap}
 .wordmark .via,.brand .via{color:var(--gold);-webkit-text-fill-color:var(--gold)}
-.brand{font-family:'Montserrat',var(--body);font-weight:800;letter-spacing:.01em;white-space:nowrap;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.brand{font-family:'Sora',var(--body);font-weight:600;letter-spacing:.01em;white-space:nowrap;color:var(--ink);-webkit-text-fill-color:var(--ink)}
 .mono .brand{letter-spacing:.06em}
 .btn.btn-primary .brand,.btn.btn-primary .brand .via,.pill.on .brand,.pill.on .brand .via{color:inherit;-webkit-text-fill-color:currentColor}
 .mark{display:inline-block;position:relative}
@@ -190,7 +191,7 @@ input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px;flex-shrink
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.toast{animation:none}}
 
-/* Logo exception: the FABRIVIA wordmark keeps its 800 weight because it reproduces the logo. Everything else uses 400 / 500 / 600. */
+/* The FABRIVIA wordmark is set in Sora 600, as in the logo. Everything else uses 400 / 500 / 600. */
 /* One interactive accent: links in the brand crimson */
 .link,.link-more{color:var(--gold);text-underline-offset:3px}
 .link:hover{text-decoration:underline}
